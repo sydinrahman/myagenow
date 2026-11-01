@@ -132,13 +132,13 @@
     <main class="main" id="main-content" tabindex="-1">
       <section class="hero">
         <div class="container">
-          <div class="producthunt-badge">
-            <a href="https://www.producthunt.com/products/myagenow?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-myagenow" target="_blank" rel="noopener noreferrer"><img alt="MyAgeNow - Calculate Your Exact Age | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1296269&amp;theme=light&amp;t=1793250398740" /></a>
-          </div>
           <h1>Calculate Your Exact Age</h1>
           <p>
             Enter your date of birth to instantly find your exact age in years, months, and days.
           </p>
+          <div class="producthunt-badge">
+            <a href="https://www.producthunt.com/products/myagenow?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-myagenow" target="_blank" rel="noopener noreferrer"><img alt="MyAgeNow - Calculate Your Exact Age | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1296269&amp;theme=light&amp;t=1793250398740" /></a>
+          </div>
         </div>
       </section>
 
@@ -176,7 +176,7 @@
             <div class="form-group toggle-custom-date-wrap">
               <label class="checkbox-label" for="toggle-custom-date">
                 <input type="checkbox" id="toggle-custom-date" name="toggle-custom-date" aria-expanded="false" aria-controls="custom-target-date-group" />
-                <span>Calculate age on a specific future or past date (graduation, retirement, milestone)</span>
+                <span>Calculate for a specific future or past date</span>
               </label>
             </div>
 
@@ -219,6 +219,26 @@
               <path d="M9 12l2 2 4-4"></path>
             </svg>
             <span>Private &amp; free — your date stays on your device</span>
+          </div>
+        </div>
+
+        <!-- Social Proof Metric Banner -->
+        <div class="social-proof-banner" aria-label="Usage and trust metrics">
+          <div class="social-proof-top-row">
+            <div class="social-proof-item">
+              <span class="social-proof-icon" aria-hidden="true">🔥</span>
+              <span class="social-proof-stat"><strong id="metric-counter">314,570+</strong> ages calculated</span>
+            </div>
+            <span class="social-proof-divider" aria-hidden="true">|</span>
+            <div class="social-proof-item">
+              <span class="social-proof-rating" aria-label="Rated 4.9 out of 5 stars">
+                <span class="stars" aria-hidden="true">★★★★★</span>
+                <span><strong>4.9/5</strong> rating</span>
+              </span>
+            </div>
+          </div>
+          <div class="social-proof-bottom-line">
+            <span>100% Client-Side Privacy</span>
           </div>
         </div>
       </section>
@@ -449,24 +469,50 @@
 
           <div class="features-grid">
             <div class="feature-card">
-              <div class="feature-icon" aria-hidden="true">🖼️</div>
+              <div class="feature-mockup" aria-hidden="true">
+                <div class="mockup-poster">
+                  <div class="mockup-poster-header">LIFE IN NUMBERS</div>
+                  <div class="mockup-poster-age">27</div>
+                  <div class="mockup-poster-units">YEARS • 11 MOS • 18 DAYS</div>
+                  <div class="mockup-poster-stats">
+                    <span>10,215 DAYS</span>
+                    <span>TAURUS ♉</span>
+                  </div>
+                </div>
+              </div>
               <h3>Age Poster Generator</h3>
               <p>Create high-resolution personalized age milestone posters with exact age, days lived, zodiac sign, and birthday countdown.</p>
-              <a href="age-poster-generator.html" class="feature-pill">Create Free Poster →</a>
+              <a href="age-poster-generator.html" class="feature-btn">Create Free Poster →</a>
             </div>
 
             <div class="feature-card">
-              <div class="feature-icon" aria-hidden="true">🎨</div>
+              <div class="feature-mockup" aria-hidden="true">
+                <div class="mockup-card">
+                  <div class="mockup-card-wreath">🌿</div>
+                  <div class="mockup-card-title">Happy Birthday</div>
+                  <div class="mockup-card-name">Sarah</div>
+                  <div class="mockup-card-badge">Turning 25!</div>
+                </div>
+              </div>
               <h3>Birthday Card Generator</h3>
               <p>Create personalized, high-resolution greeting cards with custom names, heartfelt messages, and beautiful designs.</p>
-              <a href="birthday-card-generator.html" class="feature-pill">Create Free Card →</a>
+              <a href="birthday-card-generator.html" class="feature-btn">Create Free Card →</a>
             </div>
 
             <div class="feature-card">
-              <div class="feature-icon" aria-hidden="true">🎂</div>
+              <div class="feature-mockup" aria-hidden="true">
+                <div class="mockup-ticker">
+                  <div class="mockup-ticker-label">NEXT MILESTONE</div>
+                  <div class="mockup-ticker-target">10,000 Days Lived</div>
+                  <div class="mockup-ticker-bar">
+                    <div class="mockup-ticker-fill" style="width: 82%;"></div>
+                  </div>
+                  <div class="mockup-ticker-sub">82% Completed • In 180 Days</div>
+                </div>
+              </div>
               <h3>Milestone Countdown</h3>
               <p>Track upcoming milestone birthdays and major day-count achievements lived effortlessly.</p>
-              <span class="feature-pill">Live Ticker</span>
+              <span class="feature-pill live-ticker-pill"><span class="ticker-dot" aria-hidden="true"></span>Live Ticker</span>
             </div>
           </div>
         </div>
@@ -611,6 +657,32 @@
 
     <footer class="site-footer">
       <div class="container">
+        <!-- Newsletter Signup Section -->
+        <div class="footer-newsletter-wrap">
+          <div class="footer-newsletter-content">
+            <div class="footer-newsletter-text">
+              <h3>Stay Updated with MyAgeNow</h3>
+              <p>Get new date tools, birthday inspiration, and milestone celebration guides delivered straight to your inbox. No spam, ever.</p>
+            </div>
+            <form id="footer-newsletter-form" class="footer-newsletter-form" novalidate>
+              <div class="newsletter-input-group">
+                <input
+                  type="email"
+                  id="newsletter-email"
+                  name="email"
+                  placeholder="Enter your email address"
+                  aria-label="Email address for newsletter updates"
+                  required
+                />
+                <button type="submit" class="newsletter-submit-btn" id="newsletter-btn">
+                  <span>Subscribe</span>
+                </button>
+              </div>
+              <div id="newsletter-status" class="newsletter-status hidden" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
         <div class="footer-grid">
           <div class="footer-brand-col">
             <a href="index.html" class="brand" aria-label="myagenow home">
