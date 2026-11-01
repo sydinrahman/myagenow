@@ -714,8 +714,20 @@ document.addEventListener('DOMContentLoaded', function () {
       state.template = paramTpl;
     }
 
-    if (paramTheme) {
-      state.colorId = paramTheme;
+    // 🔒 Security: Validate and sanitize theme against the resolved template's allowed palettes to prevent class attribute pollution or unexpected theme state
+    const currentTemplateConfig = TEMPLATE_CONFIG[state.template];
+    if (paramTheme && currentTemplateConfig && currentTemplateConfig.palettes) {
+      const isValidTheme = currentTemplateConfig.palettes.some(p => p.id === paramTheme);
+      if (isValidTheme) {
+        state.colorId = paramTheme;
+      } else {
+        state.colorId = currentTemplateConfig.palettes[0].id;
+      }
+    } else if (currentTemplateConfig && currentTemplateConfig.palettes) {
+      const isValidTheme = currentTemplateConfig.palettes.some(p => p.id === state.colorId);
+      if (!isValidTheme) {
+        state.colorId = currentTemplateConfig.palettes[0].id;
+      }
     }
 
     // Sync template selector UI
