@@ -214,9 +214,15 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // ⚡ Optimization: Track currently rendered decoration template to avoid expensive DOM re-creation
+  // and child element re-allocations on every keystroke input event.
+  let renderedCardTemplate = null;
+
   // Update Decorations Layer in DOM
   function updateDecorationsDOM(templateKey) {
     if (!cardDecorations) return;
+    if (renderedCardTemplate === templateKey) return;
+    renderedCardTemplate = templateKey;
     cardDecorations.replaceChildren();
 
     if (templateKey === 'celebration') {
@@ -451,6 +457,7 @@ document.addEventListener('DOMContentLoaded', function () {
       state.colorId = 'classic';
       state.message = MESSAGE_PRESETS.heartfelt;
       state.sender = 'With love, Alex';
+      renderedCardTemplate = null;
 
       if (recipientInput) recipientInput.value = state.recipient;
       if (bdayDateInput) bdayDateInput.value = '';
