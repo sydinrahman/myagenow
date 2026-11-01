@@ -622,8 +622,14 @@ document.addEventListener('DOMContentLoaded', function () {
     updateDecorationsDOM(state.template, currentPalette);
   }
 
+  // ⚡ Optimization: Track currently rendered decoration template to prevent clearing and rebuilding
+  // decorative DOM nodes and triggering reflow/layout recalculations on every keystroke input event.
+  let renderedPosterTemplate = null;
+
   function updateDecorationsDOM(templateKey, palette) {
     if (!posterDecorations) return;
+    if (renderedPosterTemplate === templateKey) return;
+    renderedPosterTemplate = templateKey;
     posterDecorations.replaceChildren();
 
     if (templateKey === 'luxury-dark') {
@@ -792,6 +798,7 @@ document.addEventListener('DOMContentLoaded', function () {
       state.title = 'LIFE IN NUMBERS';
       state.template = 'minimal-blue';
       state.colorId = 'cobalt';
+      renderedPosterTemplate = null;
 
       if (posterNameInput) posterNameInput.value = state.name;
       if (posterDobInput) posterDobInput.value = state.dob;
