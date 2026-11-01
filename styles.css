@@ -2603,9 +2603,15 @@ label {
   border-radius: 0.4rem;
 }
 
-.clear-search-btn:hover {
+.clear-search-btn:hover,
+.clear-search-btn:focus-visible {
   color: var(--text);
   background: var(--surface-muted);
+}
+
+.clear-search-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .category-pills {
@@ -2631,6 +2637,11 @@ label {
   border-color: var(--primary);
   color: var(--primary);
   background: var(--primary-soft);
+}
+
+.category-pill:focus-visible {
+  outline: 3px solid var(--primary-dark);
+  outline-offset: 2px;
 }
 
 .category-pill.active {
