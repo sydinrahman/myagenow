@@ -400,6 +400,10 @@ document.addEventListener('DOMContentLoaded', function () {
   if (bdayMessageInput) {
     bdayMessageInput.addEventListener('input', function () {
       state.message = bdayMessageInput.value;
+      presetButtons.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       updateCardPreview();
     });
   }
@@ -438,6 +442,11 @@ document.addEventListener('DOMContentLoaded', function () {
       const presetKey = btn.getAttribute('data-preset');
       if (presetKey && MESSAGE_PRESETS[presetKey]) {
         state.message = MESSAGE_PRESETS[presetKey];
+        presetButtons.forEach(b => {
+          const isSelected = b === btn;
+          b.classList.toggle('active', isSelected);
+          b.setAttribute('aria-pressed', String(isSelected));
+        });
         if (bdayMessageInput) {
           bdayMessageInput.value = state.message;
           bdayMessageInput.focus();
@@ -470,6 +479,12 @@ document.addEventListener('DOMContentLoaded', function () {
         const isMin = b.getAttribute('data-template') === 'minimal';
         b.classList.toggle('active', isMin);
         b.setAttribute('aria-checked', String(isMin));
+      });
+
+      presetButtons.forEach(b => {
+        const isDefault = b.getAttribute('data-preset') === 'heartfelt';
+        b.classList.toggle('active', isDefault);
+        b.setAttribute('aria-pressed', String(isDefault));
       });
 
       renderColorPalettes();
