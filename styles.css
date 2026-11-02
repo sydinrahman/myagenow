@@ -412,6 +412,12 @@ button, input, select, textarea {
   outline-offset: 2px;
 }
 
+.inline-action.is-success {
+  border-color: rgba(22, 163, 74, 0.5);
+  color: var(--success);
+  background: var(--success-soft);
+}
+
 .label-row {
   display: flex;
   align-items: center;
