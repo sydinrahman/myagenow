@@ -674,12 +674,33 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  let todayQuickBtnTimeout = null;
   if (todayQuickBtn) {
     todayQuickBtn.addEventListener('click', function () {
       if (targetDateInput) targetDateInput.value = toDateInputValue(new Date());
       if (dobInput && dobInput.value) {
         performCalculation(false);
       }
+
+      const origText = 'Use Today';
+      const origLabel = todayQuickBtn.getAttribute('aria-label') || 'Set target date to today';
+
+      if (todayQuickBtnTimeout) {
+        clearTimeout(todayQuickBtnTimeout);
+      }
+
+      todayQuickBtn.textContent = '✓ Today Set';
+      todayQuickBtn.setAttribute('aria-label', 'Target date set to today');
+      todayQuickBtn.classList.add('is-success');
+      if (copyLiveStatus) copyLiveStatus.textContent = 'Target date set to today';
+
+      todayQuickBtnTimeout = setTimeout(function () {
+        todayQuickBtn.textContent = origText;
+        todayQuickBtn.setAttribute('aria-label', origLabel);
+        todayQuickBtn.classList.remove('is-success');
+        if (copyLiveStatus) copyLiveStatus.textContent = '';
+        todayQuickBtnTimeout = null;
+      }, 1800);
     });
   }
 
