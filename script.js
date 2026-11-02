@@ -1,8 +1,43 @@
+// Configuration Flags & Constants
+// Set to true when upvotes/milestone warrants featuring the badge
+const SHOW_PRODUCT_HUNT_BADGE = false;
+
+// Real ages calculated metric: this figure must be a verified, authentic counter / real figure
+const TOTAL_AGES_CALCULATED = '343,578+';
+
+// Newsletter Subscription Service Endpoint
+// Configure with a valid API endpoint (e.g. '/api/subscribe' or external webhook) when ready
+const NEWSLETTER_ENDPOINT = null;
+
 document.addEventListener('DOMContentLoaded', function () {
 
+  // Initialize stats strip counter from configuration constant
+  const statsAgesCount = document.getElementById('stats-ages-count');
+  if (statsAgesCount) {
+    statsAgesCount.textContent = `${TOTAL_AGES_CALCULATED} ages calculated`;
+  }
+
+  // Toggle Product Hunt badge visibility based on configuration flag
+  const phBadge = document.getElementById('producthunt-badge');
+  if (phBadge) {
+    if (!SHOW_PRODUCT_HUNT_BADGE) {
+      phBadge.classList.add('hidden');
+    } else {
+      phBadge.classList.remove('hidden');
+    }
+  }
+
   // Cached DOM element references
-  const dobInput = document.getElementById('dob-input');
-  const targetDateInput = document.getElementById('target-date-input');
+  const dobDayInput = document.getElementById('dob-day');
+  const dobMonthSelect = document.getElementById('dob-month');
+  const dobYearInput = document.getElementById('dob-year');
+  const dobInlineError = document.getElementById('dob-inline-error');
+
+  const targetDayInput = document.getElementById('target-day');
+  const targetMonthSelect = document.getElementById('target-month');
+  const targetYearInput = document.getElementById('target-year');
+  const targetInlineError = document.getElementById('target-inline-error');
+
   const toggleCustomDate = document.getElementById('toggle-custom-date');
   const customTargetGroup = document.getElementById('custom-target-date-group');
   const calculateBtn = document.getElementById('calculate-btn');
@@ -140,23 +175,136 @@ document.addEventListener('DOMContentLoaded', function () {
     return formatDateForInput(date);
   }
 
-  function showError(message) {
+  function showError(message, fieldError) {
     if (!errorBox || !errorMessage) return;
     errorMessage.textContent = message;
     errorBox.classList.remove('hidden');
-    if (dobInput) {
-      dobInput.setAttribute('aria-invalid', 'true');
-      dobInput.setAttribute('aria-describedby', 'error-message dob-helper');
-      dobInput.focus();
+
+    if (dobInlineError && fieldError) {
+      dobInlineError.textContent = fieldError;
+      dobInlineError.classList.remove('hidden');
     }
   }
 
   function hideError() {
     if (errorBox) errorBox.classList.add('hidden');
-    if (dobInput) {
-      dobInput.removeAttribute('aria-invalid');
-      dobInput.setAttribute('aria-describedby', 'dob-helper');
+    if (dobInlineError) {
+      dobInlineError.textContent = '';
+      dobInlineError.classList.add('hidden');
     }
+    if (targetInlineError) {
+      targetInlineError.textContent = '';
+      targetInlineError.classList.add('hidden');
+    }
+    [dobDayInput, dobMonthSelect, dobYearInput, targetDayInput, targetMonthSelect, targetYearInput].forEach(el => {
+      if (el) el.removeAttribute('aria-invalid');
+    });
+  }
+
+  // Helper to validate and parse three-part date
+  function getDateFromFields(dayEl, monthEl, yearEl) {
+    if (!dayEl || !monthEl || !yearEl) return { valid: false, error: 'Incomplete date fields.' };
+    const dayStr = dayEl.value.trim();
+    const monthStr = monthEl.value.trim();
+    const yearStr = yearEl.value.trim();
+
+    if (!dayStr && !monthStr && !yearStr) {
+      return { empty: true, valid: false, error: 'Please enter a date.' };
+    }
+
+    if (!dayStr) return { field: dayEl, valid: false, error: 'Please enter a day (1-31).' };
+    if (!monthStr) return { field: monthEl, valid: false, error: 'Please select a month.' };
+    if (!yearStr) return { field: yearEl, valid: false, error: 'Please enter a 4-digit year.' };
+
+    const day = parseInt(dayStr, 10);
+    const month = parseInt(monthStr, 10);
+    const year = parseInt(yearStr, 10);
+
+    if (isNaN(day) || day < 1 || day > 31) {
+      return { field: dayEl, valid: false, error: 'Enter a valid day between 1 and 31.' };
+    }
+    if (isNaN(month) || month < 1 || month > 12) {
+      return { field: monthEl, valid: false, error: 'Please select a valid month.' };
+    }
+    if (isNaN(year) || yearStr.length !== 4 || year < 1900 || year > 2100) {
+      return { field: yearEl, valid: false, error: 'Enter a valid 4-digit year between 1900 and 2100.' };
+    }
+
+    const daysInMonth = getDaysInMonth(year, month - 1);
+    if (day > daysInMonth) {
+      const monthName = MONTH_NAMES[month - 1];
+      if (month === 2) {
+        return { field: dayEl, valid: false, error: isLeapYear(year) ? 'February has only 29 days in this leap year.' : `${year} is not a leap year. February has only 28 days.` };
+      }
+      return { field: dayEl, valid: false, error: `${monthName} has only ${daysInMonth} days.` };
+    }
+
+    const dateObj = new Date(year, month - 1, day);
+    return { valid: true, date: dateObj, year, month, day };
+  }
+
+  function setDateToFields(dateObj, dayEl, monthEl, yearEl) {
+    if (!dateObj || !dayEl || !monthEl || !yearEl) return;
+    dayEl.value = String(dateObj.getDate()).padStart(2, '0');
+    monthEl.value = String(dateObj.getMonth() + 1);
+    yearEl.value = String(dateObj.getFullYear());
+  }
+
+  function clearFields(dayEl, monthEl, yearEl) {
+    if (dayEl) dayEl.value = '';
+    if (monthEl) monthEl.value = '';
+    if (yearEl) yearEl.value = '';
+  }
+
+  function setupDateInputGroup(dayInput, monthSelect, yearInput, onComplete) {
+    if (!dayInput || !monthSelect || !yearInput) return;
+
+    // Day input handlers
+    dayInput.addEventListener('input', function (e) {
+      hideError();
+      dayInput.value = dayInput.value.replace(/[^0-9]/g, '');
+      const val = dayInput.value;
+
+      // Auto-advance logic:
+      // If 2 digits, or 1 digit if 4-9 (since no day begins with 4-9)
+      if (val.length === 2) {
+        monthSelect.focus();
+      } else if (val.length === 1 && parseInt(val, 10) >= 4) {
+        dayInput.value = '0' + val;
+        monthSelect.focus();
+      }
+    });
+
+    // Month select handlers
+    monthSelect.addEventListener('change', function () {
+      hideError();
+      if (monthSelect.value) {
+        yearInput.focus();
+      }
+      if (onComplete) onComplete();
+    });
+
+    // Year input handlers
+    yearInput.addEventListener('input', function (e) {
+      hideError();
+      yearInput.value = yearInput.value.replace(/[^0-9]/g, '');
+      if (yearInput.value.length === 4) {
+        if (onComplete) onComplete();
+      }
+    });
+
+    // Backspace navigation without trapping keys
+    monthSelect.addEventListener('keydown', function (e) {
+      if (e.key === 'Backspace' && !monthSelect.value) {
+        dayInput.focus();
+      }
+    });
+
+    yearInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Backspace' && yearInput.value === '') {
+        monthSelect.focus();
+      }
+    });
   }
 
   function isLeapYear(year) {
@@ -429,23 +577,47 @@ document.addEventListener('DOMContentLoaded', function () {
   function performCalculation(shouldScrollToResults) {
     hideError();
 
-    if (!dobInput || !dobInput.value) {
-      showError('Please enter your date of birth.');
+    const dobParsed = getDateFromFields(dobDayInput, dobMonthSelect, dobYearInput);
+    if (!dobParsed.valid) {
+      showError(dobParsed.error || 'Please enter a valid date of birth.', dobParsed.error);
+      if (dobParsed.field) {
+        dobParsed.field.setAttribute('aria-invalid', 'true');
+        dobParsed.field.focus();
+      }
       return;
     }
 
-    const dobValue = dobInput.value;
-    const targetValue = targetDateInput && targetDateInput.value ? targetDateInput.value : toDateInputValue(new Date());
-    const dobDate = parseDateInput(dobValue);
-    const targetDate = parseDateInput(targetValue);
+    let targetDate;
+    let targetFormattedValue = '';
 
-    if (!dobDate || !targetDate) {
-      showError('Please select valid dates.');
-      return;
+    if (toggleCustomDate && toggleCustomDate.checked) {
+      const targetParsed = getDateFromFields(targetDayInput, targetMonthSelect, targetYearInput);
+      if (!targetParsed.valid) {
+        showError(targetParsed.error || 'Please enter a valid target date.', targetParsed.error);
+        if (targetParsed.field) {
+          targetParsed.field.setAttribute('aria-invalid', 'true');
+          targetParsed.field.focus();
+        }
+        return;
+      }
+      targetDate = targetParsed.date;
+      targetFormattedValue = formatDateForInput(targetDate);
+    } else {
+      targetDate = new Date();
+      targetFormattedValue = formatDateForInput(targetDate);
     }
+
+    const dobDate = dobParsed.date;
+    const dobFormattedValue = formatDateForInput(dobDate);
 
     if (dobDate > targetDate) {
-      showError('Birth date cannot be after the calculation date.');
+      const isTargetToday = !toggleCustomDate || !toggleCustomDate.checked;
+      const msg = isTargetToday ? 'Birth date cannot be in the future.' : 'Birth date cannot be after the calculation date.';
+      showError(msg, msg);
+      if (dobDayInput) {
+        dobDayInput.setAttribute('aria-invalid', 'true');
+        dobDayInput.focus();
+      }
       return;
     }
 
@@ -560,6 +732,11 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       }
 
+      // Show reset button once a calculation has run
+      if (resetBtn) {
+        resetBtn.classList.add('is-visible');
+      }
+
       if (shouldScrollToResults && resultsSection) {
         resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         resultsSection.focus({ preventScroll: true });
@@ -567,9 +744,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
       // 🔒 Security: Sanitize URL query state by constructing a clean URLSearchParams instance with strictly allowed fields ('dob' and optionally 'target') to prevent URL parameter pollution
       const cleanParams = new URLSearchParams();
-      cleanParams.set('dob', dobValue);
-      if (toggleCustomDate && toggleCustomDate.checked && targetDateInput.value && parseDateInput(targetDateInput.value)) {
-        cleanParams.set('target', targetDateInput.value);
+      cleanParams.set('dob', dobFormattedValue);
+      if (toggleCustomDate && toggleCustomDate.checked && targetFormattedValue) {
+        cleanParams.set('target', targetFormattedValue);
       }
       const newUrl = `${window.location.pathname}?${cleanParams.toString()}`;
       window.history.replaceState({}, '', newUrl);
@@ -579,7 +756,18 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   const today = new Date();
-  const todayFormatted = toDateInputValue(today);
+
+  // Initialize target date fields with today's date
+  setDateToFields(today, targetDayInput, targetMonthSelect, targetYearInput);
+
+  // Setup auto-advance and interactive handlers for both field groups
+  setupDateInputGroup(dobDayInput, dobMonthSelect, dobYearInput);
+  setupDateInputGroup(targetDayInput, targetMonthSelect, targetYearInput);
+
+  // Auto-focus first field on page load
+  if (dobDayInput) {
+    dobDayInput.focus();
+  }
 
   if (toggleCustomDate && customTargetGroup) {
     toggleCustomDate.addEventListener('change', function () {
@@ -587,30 +775,19 @@ document.addEventListener('DOMContentLoaded', function () {
       toggleCustomDate.setAttribute('aria-expanded', String(isChecked));
       if (isChecked) {
         customTargetGroup.classList.remove('hidden');
-        if (!targetDateInput.value) {
-          targetDateInput.value = todayFormatted;
+        if (!targetDayInput.value || !targetMonthSelect.value || !targetYearInput.value) {
+          setDateToFields(new Date(), targetDayInput, targetMonthSelect, targetYearInput);
         }
-        if (targetDateInput) targetDateInput.focus();
+        if (targetDayInput) targetDayInput.focus();
       } else {
         customTargetGroup.classList.add('hidden');
-        targetDateInput.value = todayFormatted;
-        if (dobInput && dobInput.value) {
+        setDateToFields(new Date(), targetDayInput, targetMonthSelect, targetYearInput);
+        const dobParsed = getDateFromFields(dobDayInput, dobMonthSelect, dobYearInput);
+        if (dobParsed.valid) {
           performCalculation(false);
         }
       }
     });
-  }
-
-  if (targetDateInput) {
-    targetDateInput.value = todayFormatted;
-    targetDateInput.setAttribute('max', '2100-12-31');
-    targetDateInput.setAttribute('min', '1900-01-01');
-  }
-
-  if (dobInput) {
-    dobInput.value = '';
-    dobInput.setAttribute('max', todayFormatted);
-    dobInput.setAttribute('min', '1900-01-01');
   }
 
   // Restore URL parameters if present (e.g., ?dob=2000-05-15&target=2026-09-08)
@@ -619,9 +796,12 @@ document.addEventListener('DOMContentLoaded', function () {
   const paramTarget = urlParams.get('target');
 
   if (paramDob && parseDateInput(paramDob)) {
-    if (dobInput) dobInput.value = paramDob;
+    const parsedDob = parseDateInput(paramDob);
+    setDateToFields(parsedDob, dobDayInput, dobMonthSelect, dobYearInput);
+
     if (paramTarget && parseDateInput(paramTarget)) {
-      if (targetDateInput) targetDateInput.value = paramTarget;
+      const parsedTarget = parseDateInput(paramTarget);
+      setDateToFields(parsedTarget, targetDayInput, targetMonthSelect, targetYearInput);
       if (toggleCustomDate) {
         toggleCustomDate.checked = true;
         toggleCustomDate.setAttribute('aria-expanded', 'true');
@@ -636,24 +816,19 @@ document.addEventListener('DOMContentLoaded', function () {
     ageForm.addEventListener('submit', function (event) {
       event.preventDefault();
 
-      if (!dobInput || !dobInput.value) {
-        showError('Please enter your date of birth.');
-        return;
-      }
-
       if (calculateBtn && calculateBtn.classList.contains('loading')) {
         return; // Prevent multi-clicks while loading
       }
 
-      // ⚡ Optimization: Perform age calculation immediately on form submission without artificial 1500ms delay
       performCalculation(true);
     });
   }
 
   if (resetBtn) {
     resetBtn.addEventListener('click', function () {
-      if (dobInput) dobInput.value = '';
-      if (targetDateInput) targetDateInput.value = toDateInputValue(new Date());
+      clearFields(dobDayInput, dobMonthSelect, dobYearInput);
+      setDateToFields(new Date(), targetDayInput, targetMonthSelect, targetYearInput);
+
       if (toggleCustomDate) {
         toggleCustomDate.checked = false;
         toggleCustomDate.setAttribute('aria-expanded', 'false');
@@ -668,17 +843,21 @@ document.addEventListener('DOMContentLoaded', function () {
         resultsSection.hidden = true;
         resultsSection.classList.remove('is-visible');
       }
+      // Hide reset button again
+      resetBtn.classList.remove('is-visible');
+
       // 🔒 Security: Reset URL state strictly to the canonical pathname without preserving extraneous or untrusted query parameters
       window.history.replaceState({}, '', window.location.pathname);
-      if (dobInput) dobInput.focus();
+      if (dobDayInput) dobDayInput.focus();
     });
   }
 
   let todayQuickBtnTimeout = null;
   if (todayQuickBtn) {
     todayQuickBtn.addEventListener('click', function () {
-      if (targetDateInput) targetDateInput.value = toDateInputValue(new Date());
-      if (dobInput && dobInput.value) {
+      setDateToFields(new Date(), targetDayInput, targetMonthSelect, targetYearInput);
+      const dobParsed = getDateFromFields(dobDayInput, dobMonthSelect, dobYearInput);
+      if (dobParsed.valid) {
         performCalculation(false);
       }
 
@@ -704,25 +883,12 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  [dobInput, targetDateInput].forEach(function (input) {
+  // Clear errors when any input field changes
+  [dobDayInput, dobMonthSelect, dobYearInput, targetDayInput, targetMonthSelect, targetYearInput].forEach(function (input) {
     if (!input) return;
     input.addEventListener('input', function () {
       if (errorBox && !errorBox.classList.contains('hidden')) {
         hideError();
-      }
-    });
-    input.addEventListener('click', function () {
-      if (typeof input.showPicker === 'function') {
-        try {
-          input.showPicker();
-        } catch (error) {
-          // Programmatic picker fallback
-        }
-      }
-    });
-    input.addEventListener('change', function () {
-      if (dobInput && dobInput.value) {
-        performCalculation(false);
       }
     });
   });
@@ -938,6 +1104,79 @@ document.addEventListener('DOMContentLoaded', function () {
   if (printBtn) {
     printBtn.addEventListener('click', function () {
       window.print();
+    });
+  }
+
+  // Newsletter Subscription Form Handler
+  const newsletterForm = document.getElementById('newsletter-form');
+  const newsletterEmail = document.getElementById('newsletter-email');
+  const newsletterStatus = document.getElementById('newsletter-status');
+  const newsletterSubmitBtn = document.getElementById('newsletter-submit-btn');
+
+  if (newsletterForm && newsletterEmail && newsletterStatus) {
+    newsletterForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const emailVal = newsletterEmail.value.trim();
+      newsletterStatus.className = 'newsletter-status hidden';
+      newsletterStatus.textContent = '';
+      newsletterEmail.removeAttribute('aria-invalid');
+
+      // Email format validation (standard RFC 5322 simplified pattern)
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailVal || !emailRegex.test(emailVal)) {
+        newsletterEmail.setAttribute('aria-invalid', 'true');
+        newsletterStatus.className = 'newsletter-status is-error';
+        newsletterStatus.textContent = 'Please enter a valid email address.';
+        newsletterEmail.focus();
+        return;
+      }
+
+      // If no backend endpoint configured, show honest status rather than faking success
+      if (!NEWSLETTER_ENDPOINT) {
+        newsletterStatus.className = 'newsletter-status is-info';
+        newsletterStatus.textContent = 'Newsletter subscriptions are currently opening soon. We have not saved your email yet.';
+        return;
+      }
+
+      // Loading state
+      if (newsletterSubmitBtn) {
+        newsletterSubmitBtn.disabled = true;
+        newsletterSubmitBtn.textContent = 'Subscribing...';
+      }
+
+      fetch(NEWSLETTER_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: emailVal })
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error('Subscription service error');
+          return res.json();
+        })
+        .then(function () {
+          newsletterStatus.className = 'newsletter-status is-success';
+          newsletterStatus.textContent = 'Thank you for subscribing! Check your inbox for updates.';
+          newsletterEmail.value = '';
+        })
+        .catch(function () {
+          newsletterStatus.className = 'newsletter-status is-error';
+          newsletterStatus.textContent = 'Unable to subscribe at this moment. Please try again later.';
+        })
+        .finally(function () {
+          if (newsletterSubmitBtn) {
+            newsletterSubmitBtn.disabled = false;
+            newsletterSubmitBtn.textContent = 'Subscribe';
+          }
+        });
+    });
+
+    newsletterEmail.addEventListener('input', function () {
+      if (!newsletterStatus.classList.contains('hidden')) {
+        newsletterStatus.className = 'newsletter-status hidden';
+        newsletterStatus.textContent = '';
+        newsletterEmail.removeAttribute('aria-invalid');
+      }
     });
   }
 
