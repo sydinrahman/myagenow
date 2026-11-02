@@ -16,27 +16,27 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta http-equiv="X-Frame-Options" content="DENY" />
-    <title>myagenow – Calculate Your Exact Age</title>
+    <title>Age Calculator: Find Your Exact Age | myagenow</title>
     <meta
       name="description"
-      content="myagenow calculates your exact age in years, months, and days, including your birthday countdown, zodiac sign, and life milestones."
+      content="Free online age calculator: find your exact age in years, months, and days. Includes birthday countdown, zodiac sign, and lifetime milestone stats with 100% client-side privacy."
     />
-    <meta name="keywords" content="age calculator, exact age, birthday countdown, date of birth, age in years months days, zodiac calculator, milestones" />
+    <meta name="keywords" content="age calculator, find your exact age, calculate age, exact age calculator, birthday countdown, date of birth, age in years months days, zodiac calculator, milestones" />
     <meta name="author" content="myagenow" />
     <link rel="canonical" href="https://myagenow.today/" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:title" content="myagenow – Calculate Your Exact Age" />
-    <meta property="og:description" content="Use myagenow to find your exact age in years, months, and days, see your next birthday countdown, zodiac sign, and life milestones." />
+    <meta property="og:title" content="Age Calculator: Find Your Exact Age | myagenow" />
+    <meta property="og:description" content="Use our free age calculator to find your exact age in years, months, and days with birthday countdown and life milestones." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://myagenow.today/" />
     <meta property="og:image" content="https://myagenow.today/og-image.svg" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="myagenow – Calculate Your Exact Age" />
-    <meta name="twitter:description" content="Calculate your exact age in years, months, and days with zero data tracking." />
+    <meta name="twitter:title" content="Age Calculator: Find Your Exact Age | myagenow" />
+    <meta name="twitter:description" content="Free online age calculator: find your exact age in years, months, and days with zero data tracking." />
     <meta name="twitter:image" content="https://myagenow.today/og-image.svg" />
 
     <!-- Structured Data -->
@@ -132,10 +132,10 @@
     <main class="main" id="main-content" tabindex="-1">
       <section class="hero">
         <div class="container">
-          <div class="producthunt-badge">
+          <div class="producthunt-badge" id="producthunt-badge">
             <a href="https://www.producthunt.com/products/myagenow?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-myagenow" target="_blank" rel="noopener noreferrer"><img alt="MyAgeNow - Calculate Your Exact Age | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1296269&amp;theme=light&amp;t=1793250398740" /></a>
           </div>
-          <h1>Calculate Your Exact Age</h1>
+          <h1>Age Calculator: Find Your Exact Age</h1>
           <p>
             Enter your date of birth to instantly find your exact age in years, months, and days.
           </p>
@@ -159,18 +159,69 @@
           </div>
 
           <form id="age-form" novalidate>
-            <div class="form-group">
-              <label for="dob-input">Date of Birth <span class="required">*</span></label>
-              <div class="date-field">
-                <input id="dob-input" name="dob" type="date" aria-required="true" aria-describedby="dob-helper" placeholder="Select your date of birth" />
-                <span class="field-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="18" height="18" rx="2"></rect>
-                    <path d="M8 2v4M16 2v4M3 10h18"></path>
-                  </svg>
-                </span>
+            <div class="form-group" id="dob-group">
+              <label id="dob-main-label">Date of Birth <span class="required" aria-hidden="true">*</span></label>
+              <div class="three-part-date-grid" role="group" aria-labelledby="dob-main-label" id="dob-date-group">
+                <div class="date-col date-col-day">
+                  <label for="dob-day" class="field-sublabel">Day</label>
+                  <input
+                    id="dob-day"
+                    name="dob-day"
+                    type="text"
+                    inputmode="numeric"
+                    pattern="[0-9]*"
+                    maxlength="2"
+                    placeholder="DD"
+                    aria-label="Birth day (DD)"
+                    aria-required="true"
+                    aria-describedby="dob-helper"
+                    autocomplete="bday-day"
+                  />
+                </div>
+                <div class="date-col date-col-month">
+                  <label for="dob-month" class="field-sublabel">Month</label>
+                  <select
+                    id="dob-month"
+                    name="dob-month"
+                    aria-label="Birth month"
+                    aria-required="true"
+                    aria-describedby="dob-helper"
+                    autocomplete="bday-month"
+                  >
+                    <option value="">Month</option>
+                    <option value="1">January (01)</option>
+                    <option value="2">February (02)</option>
+                    <option value="3">March (03)</option>
+                    <option value="4">April (04)</option>
+                    <option value="5">May (05)</option>
+                    <option value="6">June (06)</option>
+                    <option value="7">July (07)</option>
+                    <option value="8">August (08)</option>
+                    <option value="9">September (09)</option>
+                    <option value="10">October (10)</option>
+                    <option value="11">November (11)</option>
+                    <option value="12">December (12)</option>
+                  </select>
+                </div>
+                <div class="date-col date-col-year">
+                  <label for="dob-year" class="field-sublabel">Year</label>
+                  <input
+                    id="dob-year"
+                    name="dob-year"
+                    type="text"
+                    inputmode="numeric"
+                    pattern="[0-9]*"
+                    maxlength="4"
+                    placeholder="YYYY"
+                    aria-label="Birth year (YYYY)"
+                    aria-required="true"
+                    aria-describedby="dob-helper"
+                    autocomplete="bday-year"
+                  />
+                </div>
               </div>
-              <span class="form-note" id="dob-helper">Calculated using your browser's local calendar dates.</span>
+              <span class="field-inline-error hidden" id="dob-inline-error" role="alert"></span>
+              <span class="form-note" id="dob-helper">Select day, month, and year (DD/MM/YYYY)</span>
             </div>
 
             <div class="form-group toggle-custom-date-wrap">
@@ -182,25 +233,67 @@
 
             <div class="form-group custom-target-date-group hidden" id="custom-target-date-group">
               <div class="label-row">
-                <label for="target-date-input">Age at Date (Target Date)</label>
+                <label id="target-main-label">Age at Date (Target Date)</label>
                 <button class="inline-action" id="today-quick-select" type="button" aria-label="Set target date to today" title="Set target date to today">Use Today</button>
               </div>
-              <div class="date-field">
-                <input id="target-date-input" name="target-date" type="date" />
-                <span class="field-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="4" width="18" height="18" rx="2"></rect>
-                    <path d="M8 2v4M16 2v4M3 10h18"></path>
-                  </svg>
-                </span>
+              <div class="three-part-date-grid" role="group" aria-labelledby="target-main-label" id="target-date-group">
+                <div class="date-col date-col-day">
+                  <label for="target-day" class="field-sublabel">Day</label>
+                  <input
+                    id="target-day"
+                    name="target-day"
+                    type="text"
+                    inputmode="numeric"
+                    pattern="[0-9]*"
+                    maxlength="2"
+                    placeholder="DD"
+                    aria-label="Target day (DD)"
+                  />
+                </div>
+                <div class="date-col date-col-month">
+                  <label for="target-month" class="field-sublabel">Month</label>
+                  <select
+                    id="target-month"
+                    name="target-month"
+                    aria-label="Target month"
+                  >
+                    <option value="">Month</option>
+                    <option value="1">January (01)</option>
+                    <option value="2">February (02)</option>
+                    <option value="3">March (03)</option>
+                    <option value="4">April (04)</option>
+                    <option value="5">May (05)</option>
+                    <option value="6">June (06)</option>
+                    <option value="7">July (07)</option>
+                    <option value="8">August (08)</option>
+                    <option value="9">September (09)</option>
+                    <option value="10">October (10)</option>
+                    <option value="11">November (11)</option>
+                    <option value="12">December (12)</option>
+                  </select>
+                </div>
+                <div class="date-col date-col-year">
+                  <label for="target-year" class="field-sublabel">Year</label>
+                  <input
+                    id="target-year"
+                    name="target-year"
+                    type="text"
+                    inputmode="numeric"
+                    pattern="[0-9]*"
+                    maxlength="4"
+                    placeholder="YYYY"
+                    aria-label="Target year (YYYY)"
+                  />
+                </div>
               </div>
+              <span class="field-inline-error hidden" id="target-inline-error" role="alert"></span>
             </div>
 
             <div id="error-box" class="error-box hidden" role="alert" aria-live="polite">
               <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
                 <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
               </svg>
-              <span id="error-message">Please choose a valid birth date in the past.</span>
+              <span id="error-message">Please enter a valid date.</span>
             </div>
 
             <button class="primary-btn" id="calculate-btn" type="submit">
@@ -218,8 +311,20 @@
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
               <path d="M9 12l2 2 4-4"></path>
             </svg>
-            <span>Private &amp; free — your date stays on your device</span>
+            <span>Private &amp; free, your date stays on your device</span>
           </div>
+        </div>
+
+        <!-- Compact Stats Strip below calculator card -->
+        <div class="stats-strip" id="stats-strip">
+          <div class="stats-strip-primary">
+            <span class="stats-strip-number" id="stats-ages-count">343,578+ ages calculated</span>
+            <span class="stats-strip-sep" aria-hidden="true">|</span>
+            <span class="stats-strip-privacy">100% client-side privacy</span>
+          </div>
+          <p class="stats-strip-subline">
+            Calculations run in your browser. Your date of birth is never stored.
+          </p>
         </div>
       </section>
 
@@ -449,24 +554,53 @@
 
           <div class="features-grid">
             <div class="feature-card">
-              <div class="feature-icon" aria-hidden="true">🖼️</div>
+              <div class="feature-preview-wrap" aria-hidden="true">
+                <div class="mock-preview mock-poster-preview">
+                  <div class="mock-poster-inner">
+                    <span class="mock-poster-kicker">MILESTONE POSTER</span>
+                    <span class="mock-poster-age">27</span>
+                    <span class="mock-poster-sub">YEARS • MONTHS • DAYS</span>
+                  </div>
+                </div>
+              </div>
               <h3>Age Poster Generator</h3>
               <p>Create high-resolution personalized age milestone posters with exact age, days lived, zodiac sign, and birthday countdown.</p>
               <a href="age-poster-generator.html" class="feature-pill">Create Free Poster →</a>
             </div>
 
             <div class="feature-card">
-              <div class="feature-icon" aria-hidden="true">🎨</div>
+              <div class="feature-preview-wrap" aria-hidden="true">
+                <div class="mock-preview mock-bday-preview">
+                  <div class="mock-bday-inner">
+                    <span class="mock-bday-icon">🎂</span>
+                    <span class="mock-bday-headline">Happy Birthday, Sarah!</span>
+                    <span class="mock-bday-sub">Wishing you a year of pure happiness &amp; memories</span>
+                  </div>
+                </div>
+              </div>
               <h3>Birthday Card Generator</h3>
               <p>Create personalized, high-resolution greeting cards with custom names, heartfelt messages, and beautiful designs.</p>
               <a href="birthday-card-generator.html" class="feature-pill">Create Free Card →</a>
             </div>
 
             <div class="feature-card">
-              <div class="feature-icon" aria-hidden="true">🎂</div>
+              <div class="feature-preview-wrap" aria-hidden="true">
+                <div class="mock-preview mock-milestone-preview">
+                  <div class="mock-milestone-inner">
+                    <div class="mock-milestone-header">
+                      <span class="mock-milestone-label">Day-Count Progress</span>
+                      <span class="mock-milestone-badge">91%</span>
+                    </div>
+                    <div class="mock-progress-bar">
+                      <div class="mock-progress-fill" style="width: 91%;"></div>
+                    </div>
+                    <span class="mock-milestone-text"><strong>10,000 days lived</strong></span>
+                  </div>
+                </div>
+              </div>
               <h3>Milestone Countdown</h3>
               <p>Track upcoming milestone birthdays and major day-count achievements lived effortlessly.</p>
-              <span class="feature-pill">Live Ticker</span>
+              <a href="#age-form" class="feature-pill">Live Ticker →</a>
             </div>
           </div>
         </div>
@@ -611,6 +745,40 @@
 
     <footer class="site-footer">
       <div class="container">
+        <!-- Newsletter Subscription Box -->
+        <section class="newsletter-section" aria-labelledby="newsletter-title">
+          <div class="newsletter-box">
+            <div class="newsletter-header">
+              <span class="newsletter-icon" aria-hidden="true">✉️</span>
+              <div>
+                <h3 id="newsletter-title">Stay Updated with New Tools</h3>
+                <p class="newsletter-desc">Get notified when new generators, calculators, and milestone features launch.</p>
+              </div>
+            </div>
+            <form id="newsletter-form" class="newsletter-form" novalidate>
+              <div class="newsletter-input-group">
+                <label for="newsletter-email" class="sr-only">Email address</label>
+                <input
+                  type="email"
+                  id="newsletter-email"
+                  name="email"
+                  placeholder="Enter your email address"
+                  aria-required="true"
+                  aria-describedby="newsletter-privacy-note newsletter-status"
+                  autocomplete="email"
+                />
+                <button type="submit" id="newsletter-submit-btn" class="newsletter-btn">
+                  <span>Subscribe</span>
+                </button>
+              </div>
+              <div id="newsletter-status" class="newsletter-status hidden" role="alert" aria-live="polite"></div>
+              <p id="newsletter-privacy-note" class="newsletter-subline">
+                We use your email only to send updates. Unsubscribe anytime.
+              </p>
+            </form>
+          </div>
+        </section>
+
         <div class="footer-grid">
           <div class="footer-brand-col">
             <a href="index.html" class="brand" aria-label="myagenow home">
@@ -622,6 +790,7 @@
 
           <div class="footer-col">
             <span class="footer-col-title">Tools</span>
+            <a href="index.html">Age Calculator</a>
             <a href="age-poster-generator.html">Age Poster Generator</a>
             <a href="birthday-card-generator.html">Birthday Card Generator</a>
           </div>
