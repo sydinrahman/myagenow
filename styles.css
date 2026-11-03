@@ -4156,3 +4156,24 @@ code {
     grid-template-columns: 1fr;
   }
 }
+
+@media print {
+  @page { margin: 1cm; size: auto; }
+  body { background: #fff !important; color: #000 !important; }
+  .site-header, .mobile-drawer, .hero, .calculator-card, .stats-strip,
+  .editor-panel, .how-it-works-section, .why-choose-section, .blog-section,
+  .faq-section, .site-footer, .results-actions, .card-action-bar,
+  .privacy-note, .skip-link, .live-announcer {
+    display: none !important;
+  }
+  .results-card, .card-preview-viewport, .age-poster, .birthday-card {
+    display: block !important;
+    visibility: visible !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    box-shadow: none !important;
+    margin: 0 auto !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}

@@ -25,3 +25,7 @@
 ## 2026-11-15 - High-Resolution HTML5 Canvas 2D Export with CSS Aspect Ratio Synchronization
 **Learning:** When building printable or shareable greeting cards with instant live previews, maintaining a synchronized 4:5 aspect ratio between CSS (`aspect-ratio: 4 / 5`) and the off-screen HTML5 Canvas (1200×1500px) ensures that line wraps, typography proportions, and border ornaments look identical in both the on-screen preview and the exported high-resolution PNG download without external dependencies.
 **Action:** Design preview cards using fixed aspect ratio containers and implement high-resolution canvas text-wrapping with matching proportional line-heights and font hierarchies.
+
+## 2026-11-20 - Clean Print Media Stylesheet for Document & Poster Generators
+**Learning:** In utility and document generator web apps offering a "Print" action button, omitting `@media print` rules forces the entire page chrome (headers, footers, form inputs, toolbars, FAQs) into the print preview and physical paper output. Applying a concise `@media print` stylesheet that hides UI chrome while applying `page-break-inside: avoid;`, `break-inside: avoid;`, and `print-color-adjust: exact;` cleanly isolates the generated document for printing and PDF export.
+**Action:** Always provide dedicated `@media print` rules whenever print actions or printable cards/posters are present, suppressing UI controls and preserving exact background colors/borders.
