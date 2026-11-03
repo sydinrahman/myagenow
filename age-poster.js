@@ -661,7 +661,16 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // --- Update Shareable URL Query Parameters ---
+  // ⚡ Optimization: Debounce URL history serialization on text input events to prevent synchronous
+  // URLSearchParams allocations and window.history.replaceState() calls on every single keystroke.
+  let updateUrlDebounceTimer = null;
+
   function updateShareableURL() {
+    if (updateUrlDebounceTimer) {
+      clearTimeout(updateUrlDebounceTimer);
+      updateUrlDebounceTimer = null;
+    }
+
     const params = new URLSearchParams();
     if (state.name && state.name.trim() !== 'Alex') {
       params.set('name', state.name.trim());
@@ -690,6 +699,13 @@ document.addEventListener('DOMContentLoaded', function () {
     const queryStr = params.toString();
     const newUrl = queryStr ? `${window.location.pathname}?${queryStr}` : window.location.pathname;
     window.history.replaceState({}, '', newUrl);
+  }
+
+  function debouncedUpdateShareableURL() {
+    if (updateUrlDebounceTimer) {
+      clearTimeout(updateUrlDebounceTimer);
+    }
+    updateUrlDebounceTimer = setTimeout(updateShareableURL, 200);
   }
 
   // Load state from URL parameters
@@ -749,7 +765,7 @@ document.addEventListener('DOMContentLoaded', function () {
     posterNameInput.addEventListener('input', function () {
       state.name = posterNameInput.value;
       updatePosterPreview();
-      updateShareableURL();
+      debouncedUpdateShareableURL();
     });
   }
 
@@ -764,7 +780,7 @@ document.addEventListener('DOMContentLoaded', function () {
     posterDobInput.addEventListener('input', function () {
       state.dob = posterDobInput.value;
       updatePosterPreview();
-      updateShareableURL();
+      debouncedUpdateShareableURL();
     });
     posterDobInput.addEventListener('click', function () {
       if (typeof posterDobInput.showPicker === 'function') {
@@ -777,7 +793,7 @@ document.addEventListener('DOMContentLoaded', function () {
     posterTitleInput.addEventListener('input', function () {
       state.title = posterTitleInput.value;
       updatePosterPreview();
-      updateShareableURL();
+      debouncedUpdateShareableURL();
     });
   }
 
@@ -839,6 +855,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Copy Link Action
   if (copyPosterLinkBtn) {
     copyPosterLinkBtn.addEventListener('click', function () {
+      updateShareableURL();
       const fullUrl = window.location.href;
       navigator.clipboard.writeText(fullUrl).then(() => {
         const origNodes = Array.from(copyPosterLinkBtn.childNodes).map(n => n.cloneNode(true));
