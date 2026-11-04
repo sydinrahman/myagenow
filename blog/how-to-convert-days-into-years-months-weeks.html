@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5749BF37MP"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-5749BF37MP');
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://api.producthunt.com https://images.unsplash.com https://plus.unsplash.com; frame-src 'none'; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'self';" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <meta http-equiv="X-Frame-Options" content="DENY" />
+    <title>How to Convert Days into Years, Months, and Weeks | myagenow</title>
+    <meta name="description" content="Learn how to convert days into years, months, and weeks with exact division formulas, worked examples, quick conversion charts, and Excel formulas." />
+    <meta name="keywords" content="convert days into years, convert days to months, convert days to weeks, days conversion chart, days into years months days calculator" />
+    <meta name="author" content="myagenow" />
+    <link rel="canonical" href="https://myagenow.today/blog/how-to-convert-days-into-years-months-weeks.html" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:title" content="How to Convert Days into Years, Months, and Weeks | myagenow" />
+    <meta property="og:description" content="Learn how to convert days into years, months, and weeks with exact division formulas, worked examples, quick conversion charts, and Excel formulas." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://myagenow.today/blog/how-to-convert-days-into-years-months-weeks.html" />
+    <meta property="og:image" content="https://myagenow.today/og-image.svg" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How to Convert Days into Years, Months, and Weeks | myagenow" />
+    <meta name="twitter:description" content="Learn how to convert days into years, months, and weeks with exact division formulas, worked examples, quick conversion charts, and Excel formulas." />
+    <meta name="twitter:image" content="https://myagenow.today/og-image.svg" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": "How to Convert Days into Years, Months, and Weeks",
+          "description": "Learn how to convert days into years, months, and weeks with exact division formulas, worked examples, quick conversion charts, and Excel formulas.",
+          "datePublished": "2026-11-04",
+          "author": {
+            "@type": "Organization",
+            "name": "myagenow"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "myagenow",
+            "url": "https://myagenow.today/"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I convert days into weeks?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Divide the days by 7. The whole number is the weeks and the remainder is the extra days. For example, 100 days is 14 weeks and 2 days."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I convert days into years?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Divide the days by 365.25, which accounts for leap years. For example, 1,000 days is about 2.74 years."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I convert days into months?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Divide the days by 30.44, the average month length. For example, 90 days is about 3 months. It's an approximation because real months have 28 to 31 days."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How many weeks are in 100 days?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "100 days is 14 weeks and 2 days, because 14 × 7 = 98 with 2 days left over."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why isn't converting days to months exact?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Months aren't all the same length, so how many days make a month depends on which month you start from. An exact answer needs a start date. A date calculator can use one."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How many years is 10,000 days?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "10,000 days is about 27.4 years, or roughly 27 years and 4 to 5 months."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+    <style>
+      .table-responsive {
+        overflow-x: auto;
+        margin: 1.5rem 0;
+        -webkit-overflow-scrolling: touch;
+      }
+      .benchmark-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 0.95rem;
+      }
+      .benchmark-table th, .benchmark-table td {
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid var(--border-color, #e2e8f0);
+      }
+      .benchmark-table th {
+        background-color: var(--surface-subtle, #f8fafc);
+        font-weight: 700;
+        color: var(--text-primary, #0f172a);
+      }
+      .benchmark-table tr:hover {
+        background-color: rgba(2, 132, 199, 0.03);
+      }
+      .math-step-box {
+        background: var(--surface-subtle, #f8fafc);
+        border: 1px solid var(--border-color, #e2e8f0);
+        border-left: 4px solid var(--primary-blue, #0284c7);
+        padding: 1.25rem 1.5rem;
+        border-radius: 0 10px 10px 0;
+        margin: 1.25rem 0;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+      .formula-highlight {
+        font-weight: 700;
+        color: var(--primary-blue, #0284c7);
+      }
+    </style>
+    <script src="../navigation.js" defer></script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header class="site-header">
+      <div class="container">
+        <a href="../index.html" class="brand" aria-label="myagenow home">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span class="brand-name">myagenow</span>
+        </a>
+
+        <button class="menu-button" id="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+          <div class="nav-dropdown" id="nav-tools-dropdown">
+            <button class="nav-dropdown-btn" id="tools-menu-btn" type="button" aria-expanded="false" aria-haspopup="true">
+              <span>Tools</span>
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+              </svg>
+            </button>
+            <div class="nav-dropdown-menu" role="menu" aria-label="Tools submenu">
+              <a href="../age-poster-generator.html" class="nav-dropdown-item" role="menuitem">Age Poster Generator</a>
+              <a href="../birthday-card-generator.html" class="nav-dropdown-item" role="menuitem">Birthday Card Generator</a>
+            </div>
+          </div>
+          <a href="../index.html#features">Features</a>
+          <a href="../index.html#how-it-works">How It Works</a>
+          <a href="../index.html#faq">FAQ</a>
+          <a href="../blog.html" class="active">Blog</a>
+          <a href="../about.html">About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1" class="page-shell">
+      <div class="legal-container">
+        <article class="blog-post-card">
+          <header class="blog-post-header">
+            <div class="badge-pill">
+              <span class="dot" aria-hidden="true"></span>
+              Calculators &amp; Math
+            </div>
+            <h1>How to Convert Days into Years, Months, and Weeks</h1>
+            <p class="blog-post-meta">
+              Published <strong>November 4, 2026</strong> · <strong>6 min read</strong>
+            </p>
+          </header>
+
+          <figure class="article-hero-media">
+            <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1200&q=80" alt="Calendar with clock and notepad for converting days into years, months, and weeks" class="article-hero-img" loading="eager" width="1200" height="675" />
+            <figcaption class="article-hero-caption">Learn the exact formulas to break any number of days into meaningful calendar units: years, months, and weeks.</figcaption>
+          </figure>
+
+          <div class="blog-post-content">
+            <p>
+              You have a number of days, and you want to know what that looks like in a unit people actually use. Maybe it's a 90-day visa, a 180-day notice period, a baby who is 200 days old, or a 1,000-day milestone you just noticed. "500 days" doesn't mean much until you can say "about a year and four months."
+            </p>
+            <p>
+              Converting days is easy once you know which number to divide by. There's one catch with months and years, so this guide covers that too, along with a quick chart and a few worked examples you can copy.
+            </p>
+
+            <details class="blog-toc" open>
+              <summary>In this guide</summary>
+              <ol>
+                <li><a href="#quick-formulas">The Quick Answer: Three Formulas</a></li>
+                <li><a href="#convert-days-to-weeks">How to Convert Days into Weeks</a></li>
+                <li><a href="#convert-days-to-months">How to Convert Days into Months</a></li>
+                <li><a href="#convert-days-to-years">How to Convert Days into Years</a></li>
+                <li><a href="#break-days-into-years-months-days">How to Break Days into Years, Months, and Days All at Once</a></li>
+                <li><a href="#conversion-chart">Days Conversion Chart (Quick Reference)</a></li>
+                <li><a href="#why-never-perfectly-exact">Why Converting Days to Months Is Never Perfectly Exact</a></li>
+                <li><a href="#real-life-use-cases">Real-Life Times You'll Need This</a></li>
+                <li><a href="#excel-google-sheets">Doing It in Excel or Google Sheets</a></li>
+                <li><a href="#skip-the-math">Skip the Math Entirely</a></li>
+                <li><a href="#quick-recap">Quick Recap</a></li>
+                <li><a href="#faq">Frequently Asked Questions</a></li>
+              </ol>
+            </details>
+
+            <h2 id="quick-formulas">The Quick Answer: Three Formulas</h2>
+            <div class="table-responsive">
+              <table class="benchmark-table">
+                <thead>
+                  <tr>
+                    <th>Convert to</th>
+                    <th>Formula</th>
+                    <th>Exact or approximate?</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Weeks</strong></td>
+                    <td><code>days ÷ 7</code></td>
+                    <td>Exact</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Months</strong></td>
+                    <td><code>days ÷ 30.44</code></td>
+                    <td>Approximate</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Years</strong></td>
+                    <td><code>days ÷ 365.25</code></td>
+                    <td>Approximate</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Weeks are the easy one because every week has exactly 7 days. Months and years are slightly uneven, which is why the formulas use averages. The next sections show how each one works.
+            </p>
+
+            <h2 id="convert-days-to-weeks">How to Convert Days into Weeks</h2>
+            <p>
+              Divide by 7. The whole number is your weeks, and whatever is left over is your extra days.
+            </p>
+            <div class="math-step-box">
+              <strong>Example: 100 days</strong><br /><br />
+              100 ÷ 7 = 14, with a remainder of 2<br />
+              14 × 7 = 98, and 100 − 98 = 2<br />
+              <strong>100 days = 14 weeks and 2 days</strong>
+            </div>
+            <p>
+              If you only need the decimal, 100 ÷ 7 is about 14.29 weeks.
+            </p>
+
+            <h2 id="convert-days-to-months">How to Convert Days into Months</h2>
+            <p>
+              Divide by 30.44. That figure is the average length of a month: 365.2425 days in an average year, divided by 12.
+            </p>
+            <div class="math-step-box">
+              <strong>Example: 90 days</strong><br /><br />
+              90 ÷ 30.44 = 2.96<br />
+              <strong>90 days is about 3 months</strong>
+            </div>
+            <p>
+              For quick mental math, rounding to 30 days per month is fine for short periods. Over longer stretches the small error adds up, so use 30.44 if you want to be closer.
+            </p>
+
+            <h2 id="convert-days-to-years">How to Convert Days into Years</h2>
+            <p>
+              Divide by 365.25. The extra quarter day accounts for leap years, which come around once every four years.
+            </p>
+            <div class="math-step-box">
+              <strong>Example: 1,000 days</strong><br /><br />
+              1,000 ÷ 365.25 = 2.74<br />
+              <strong>1,000 days is about 2.74 years, or roughly 2 years and 9 months</strong>
+            </div>
+            <p>
+              Short on time? Using 365 works for a rough answer under a few years. For longer spans, 365.25 is the better choice.
+            </p>
+
+            <h2 id="break-days-into-years-months-days">How to Break Days into Years, Months, and Days All at Once</h2>
+            <p>
+              Often you want one combined answer, like "2 years, 2 months, and 9 days," rather than three separate numbers. Work from the biggest unit down:
+            </p>
+            <ol>
+              <li>Divide by 365.25 and keep the whole number as your years.</li>
+              <li>Multiply those years by 365.25 and subtract from your total. That's the days left over.</li>
+              <li>Divide the leftover days by 30.44 and keep the whole number as your months.</li>
+              <li>Whatever days remain after that are your days.</li>
+            </ol>
+            <div class="math-step-box">
+              <strong>Example: 800 days</strong><br /><br />
+              800 ÷ 365.25 = 2.19, so 2 years (2 × 365.25 = 730.5)<br />
+              800 − 730.5 = 69.5 days left<br />
+              69.5 ÷ 30.44 = 2.28, so 2 months (2 × 30.44 = 60.88)<br />
+              69.5 − 60.88 ≈ 8.6, so about 9 days<br />
+              <strong>800 days ≈ 2 years, 2 months, and 9 days</strong>
+            </div>
+            <p>
+              Treat that as an estimate. To get an exact answer between two real dates, a date calculator does the counting for you and handles every month length correctly.
+            </p>
+
+            <h2 id="conversion-chart">Days Conversion Chart (Quick Reference)</h2>
+            <p>Here are the most common day counts, already converted:</p>
+            <div class="table-responsive">
+              <table class="benchmark-table">
+                <thead>
+                  <tr>
+                    <th>Days</th>
+                    <th>Weeks</th>
+                    <th>Months (approx.)</th>
+                    <th>Years (approx.)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>30</strong></td>
+                    <td>4 weeks, 2 days</td>
+                    <td>1</td>
+                    <td>0.08</td>
+                  </tr>
+                  <tr>
+                    <td><strong>60</strong></td>
+                    <td>8 weeks, 4 days</td>
+                    <td>2</td>
+                    <td>0.16</td>
+                  </tr>
+                  <tr>
+                    <td><strong>90</strong></td>
+                    <td>12 weeks, 6 days</td>
+                    <td>3</td>
+                    <td>0.25</td>
+                  </tr>
+                  <tr>
+                    <td><strong>180</strong></td>
+                    <td>25 weeks, 5 days</td>
+                    <td>5.9</td>
+                    <td>0.49</td>
+                  </tr>
+                  <tr>
+                    <td><strong>365</strong></td>
+                    <td>52 weeks, 1 day</td>
+                    <td>12</td>
+                    <td>1</td>
+                  </tr>
+                  <tr>
+                    <td><strong>500</strong></td>
+                    <td>71 weeks, 3 days</td>
+                    <td>16.4</td>
+                    <td>1.37</td>
+                  </tr>
+                  <tr>
+                    <td><strong>730</strong></td>
+                    <td>104 weeks, 2 days</td>
+                    <td>24</td>
+                    <td>2</td>
+                  </tr>
+                  <tr>
+                    <td><strong>1,000</strong></td>
+                    <td>142 weeks, 6 days</td>
+                    <td>32.9</td>
+                    <td>2.74</td>
+                  </tr>
+                  <tr>
+                    <td><strong>5,000</strong></td>
+                    <td>714 weeks, 2 days</td>
+                    <td>164.3</td>
+                    <td>13.69</td>
+                  </tr>
+                  <tr>
+                    <td><strong>10,000</strong></td>
+                    <td>1,428 weeks, 4 days</td>
+                    <td>328.5</td>
+                    <td>27.38</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p>
+              <em>Fun detail:</em> 365 days is 52 weeks plus one day. That single extra day is why your birthday lands on a different weekday each year.
+            </p>
+
+            <h2 id="why-never-perfectly-exact">Why Converting Days to Months Is Never Perfectly Exact</h2>
+            <p>
+              This is the catch mentioned earlier. Months are different lengths: February has 28 or 29 days, some months have 30, and others have 31. So "30 days" isn't always "one month."
+            </p>
+            <ul>
+              <li>30 days after 1 April is 1 May, which is exactly one month.</li>
+              <li>30 days after 1 January is 31 January, one day short of a month.</li>
+            </ul>
+            <p>
+              Same number of days, different result. The averages above are a good estimate when you don't have dates. When you do have a start date and an end date, skip the estimate and use an exact <a href="../index.html">age and date calculator</a>, which counts real calendar months, leap years included.
+            </p>
+
+            <h2 id="real-life-use-cases">Real-Life Times You'll Need This</h2>
+            <ul>
+              <li><strong>Visa and travel limits:</strong> A 90-day stay is about 13 weeks, or 3 months.</li>
+              <li><strong>Notice periods and contracts:</strong> 60 or 90 days is easier to plan around once you see it in weeks or months.</li>
+              <li><strong>Babies and pets:</strong> Age is often tracked in days at first, then weeks, then months.</li>
+              <li><strong>Projects and deadlines:</strong> "We have 120 days" feels clearer as "about 17 weeks."</li>
+              <li><strong>Milestones:</strong> Many people like marking their 1,000th or 10,000th day alive. Your <a href="age-in-days.html">age in days</a> shows exactly when yours arrives.</li>
+            </ul>
+
+            <h2 id="excel-google-sheets">Doing It in Excel or Google Sheets</h2>
+            <p>If your day count is in cell <code>A1</code>, these formulas do the job:</p>
+            <ul>
+              <li><strong>Whole weeks:</strong> <code>=INT(A1/7)</code></li>
+              <li><strong>Leftover days:</strong> <code>=MOD(A1,7)</code></li>
+              <li><strong>Approximate months:</strong> <code>=A1/30.44</code></li>
+              <li><strong>Approximate years:</strong> <code>=A1/365.25</code></li>
+            </ul>
+            <p>
+              If you have two actual dates instead of a day count, <code>=DATEDIF(start, end, "y")</code> gives whole years and <code>=DATEDIF(start, end, "ym")</code> gives the months left after that. See our complete guide on <a href="calculate-age-excel-google-sheets.html">how to calculate age in Excel and Google Sheets</a> for more details.
+            </p>
+
+            <h2 id="skip-the-math">Skip the Math Entirely</h2>
+            <p>
+              Enter any two dates, or your date of birth, and get the exact difference in years, months, weeks, and days.
+            </p>
+
+            <!-- Standardized CTA Callout -->
+            <div class="blog-cta-wrap" id="cta-callout">
+              <h3>Try the Calculator</h3>
+              <p>
+                Enter any two dates or your date of birth to get the exact difference in years, months, weeks, and days—with leap years and variable month lengths handled automatically.
+              </p>
+              <div class="blog-cta-actions">
+                <a href="../index.html" class="primary-btn inline-btn">
+                  <span>Try the Calculator</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+                <a href="calculate-age-between-two-dates.html" class="secondary-pill-btn">
+                  <span>Age Between Two Dates &rarr;</span>
+                </a>
+              </div>
+            </div>
+
+            <h2 id="quick-recap">Quick Recap</h2>
+            <ul>
+              <li><strong>Weeks:</strong> <code>days ÷ 7</code> (exact).</li>
+              <li><strong>Months:</strong> <code>days ÷ 30.44</code> (approximate).</li>
+              <li><strong>Years:</strong> <code>days ÷ 365.25</code> (approximate).</li>
+              <li><strong>Combined answer:</strong> start with years, then months, then leftover days.</li>
+              <li>For exact results between two real dates, use a calculator instead of averages.</li>
+            </ul>
+            <p>
+              Curious how this applies to your own age? Take a look at <a href="../index.html">how old you'll be in 2050</a> for another quick way to look ahead.
+            </p>
+
+            <h2 id="faq">Frequently Asked Questions</h2>
+            <div class="faq-accordion">
+              <h3>How do I convert days into weeks?</h3>
+              <p>
+                Divide the days by 7. The whole number is the weeks and the remainder is the extra days. For example, 100 days is 14 weeks and 2 days.
+              </p>
+
+              <h3>How do I convert days into years?</h3>
+              <p>
+                Divide the days by 365.25, which accounts for leap years. For example, 1,000 days is about 2.74 years.
+              </p>
+
+              <h3>How do I convert days into months?</h3>
+              <p>
+                Divide the days by 30.44, the average month length. For example, 90 days is about 3 months. It's an approximation because real months have 28 to 31 days.
+              </p>
+
+              <h3>How many weeks are in 100 days?</h3>
+              <p>
+                100 days is 14 weeks and 2 days, because 14 × 7 = 98 with 2 days left over.
+              </p>
+
+              <h3>Why isn't converting days to months exact?</h3>
+              <p>
+                Months aren't all the same length, so how many days make a month depends on which month you start from. An exact answer needs a start date. A date calculator can use one.
+              </p>
+
+              <h3>How many years is 10,000 days?</h3>
+              <p>
+                10,000 days is about 27.4 years, or roughly 27 years and 4 to 5 months.
+              </p>
+            </div>
+
+            <h2>Related Articles &amp; Time Guides</h2>
+            <p>Explore more helpful age calculation guides and date math insights:</p>
+            <ul>
+              <li><a href="calculate-age-between-two-dates.html">How to Calculate Age Between Two Dates</a></li>
+              <li><a href="age-in-days.html">How Many Days Have You Been Alive?</a></li>
+              <li><a href="the-math-behind-leap-years.html">The Math Behind Leap Years: Why Calendars Need Adjusting</a></li>
+              <li><a href="calculate-age-excel-google-sheets.html">How to Calculate Age in Excel &amp; Google Sheets</a></li>
+            </ul>
+
+            <!-- Related Articles Section -->
+            <section class="related-articles-section" aria-label="Related articles">
+              <div class="related-articles-header">
+                <span class="dot" aria-hidden="true"></span>
+                <h3>Related Articles</h3>
+              </div>
+              <div class="related-articles-grid">
+                <article class="blog-card related-card">
+                  <div class="blog-card-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1435527173128-983b87201f4d?auto=format&fit=crop&w=1200&q=80" alt="Pocket watch and calendar for calculating time between dates" class="blog-card-img" loading="lazy" width="600" height="338" />
+                  </div>
+                  <div class="blog-card-badge">Calculators &amp; Math</div>
+                  <h4><a href="calculate-age-between-two-dates.html">How to Calculate Age Between Two Dates</a></h4>
+                  <p>Learn how to calculate the exact difference between two dates in years, months, and days.</p>
+                  <div class="blog-card-meta">
+                    <span class="blog-card-date">October 8, 2026</span>
+                    <a href="calculate-age-between-two-dates.html" class="blog-card-link">Read article &rarr;</a>
+                  </div>
+                </article>
+
+                <article class="blog-card related-card">
+                  <div class="blog-card-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1200&q=80" alt="Scenic sunrise representing total days lived" class="blog-card-img" loading="lazy" width="600" height="338" />
+                  </div>
+                  <div class="blog-card-badge">Life Milestones</div>
+                  <h4><a href="age-in-days.html">How Many Days Have You Been Alive?</a></h4>
+                  <p>Discover how to calculate the total number of days you have lived, accounting for leap years.</p>
+                  <div class="blog-card-meta">
+                    <span class="blog-card-date">October 10, 2026</span>
+                    <a href="age-in-days.html" class="blog-card-link">Read article &rarr;</a>
+                  </div>
+                </article>
+
+                <article class="blog-card related-card">
+                  <div class="blog-card-image-wrap">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" alt="Spreadsheet data on laptop screen showing date formulas and calculations" class="blog-card-img" loading="lazy" width="600" height="338" />
+                  </div>
+                  <div class="blog-card-badge">Calculators &amp; Math</div>
+                  <h4><a href="calculate-age-excel-google-sheets.html">How to Accurately Calculate Someone's Age in Excel or Google Sheets</a></h4>
+                  <p>Learn the exact DATEDIF, EDATE, and TODAY formulas that hold up in Excel and Google Sheets.</p>
+                  <div class="blog-card-meta">
+                    <span class="blog-card-date">October 27, 2026</span>
+                    <a href="calculate-age-excel-google-sheets.html" class="blog-card-link">Read article &rarr;</a>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <div class="article-share-bar">
+              <span class="article-share-label">Share article:</span>
+              <button type="button" class="share-pill-btn" id="share-twitter">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                X / Twitter
+              </button>
+              <button type="button" class="share-pill-btn" id="share-facebook">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                Facebook
+              </button>
+              <button type="button" class="share-pill-btn" id="share-copy-link">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                Copy Link
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <a href="../index.html" class="brand" aria-label="myagenow home">
+              <span class="brand-mark" aria-hidden="true">M</span>
+              <span class="brand-name">myagenow</span>
+            </a>
+            <p class="footer-desc">Free, private and accurate age and birthday tools.</p>
+          </div>
+
+          <div class="footer-col">
+            <span class="footer-col-title">Tools</span>
+            <a href="../age-poster-generator.html">Age Poster Generator</a>
+            <a href="../birthday-card-generator.html">Birthday Card Generator</a>
+          </div>
+
+          <div class="footer-col">
+            <span class="footer-col-title">Resources</span>
+            <a href="../index.html#how-it-works">How It Works</a>
+            <a href="../index.html#faq">FAQ</a>
+            <a href="../blog.html">Blog</a>
+          </div>
+
+          <div class="footer-col">
+            <span class="footer-col-title">Company</span>
+            <a href="../about.html">About</a>
+            <a href="../contact.html">Contact</a>
+            <a href="../privacy.html">Privacy Policy</a>
+            <a href="../terms.html">Terms</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-copyright">© 2026 MyAgeNow. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const twitterBtn = document.getElementById('share-twitter');
+        const copyBtn = document.getElementById('share-copy-link');
+
+        if (twitterBtn) {
+          twitterBtn.addEventListener('click', function() {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent("Check out this article: How to Convert Days into Years, Months, and Weeks on myagenow!");
+            window.open(`https://twitter.com/intent/tweet?url=${url}&text=${text}`, '_blank', 'noopener,noreferrer');
+          });
+        }
+
+        if (copyBtn) {
+          copyBtn.addEventListener('click', function() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+              copyBtn.textContent = 'Copied!';
+              setTimeout(() => { copyBtn.textContent = 'Copy Link'; }, 2000);
+            });
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
