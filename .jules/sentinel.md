@@ -1,5 +1,10 @@
 # Sentinel Journal - Security Learnings
 
+## 2026-11-05 - Consistent Framing and Clickjacking Security Headers Across New Generator Pages
+**Vulnerability:** Adding new interactive web tools or landing pages without carrying over standard security defense headers (such as `X-Frame-Options: DENY`) leaves specific entry points vulnerable to inconsistent browser security policies and clickjacking risks compared to the rest of the application.
+**Learning:** During feature additions and template rollouts, security meta tags present on the primary application pages (`index.html`, blog posts, legal pages) were inadvertently omitted from new generator sub-pages (`age-poster-generator.html` and `birthday-card-generator.html`).
+**Prevention:** Maintain an automated or checklist-driven audit verifying that all static HTML entry points include the complete standard security header suite (`Content-Security-Policy`, `referrer`, `X-Content-Type-Options`, `X-Frame-Options`) whenever new pages are created.
+
 ## 2026-11-04 - Restricting Unused CSP frame-src Directives to 'none'
 **Vulnerability:** Allowing arbitrary external domains (such as `https://www.google.com`) or `'self'` in the Content Security Policy `frame-src` directive when the application does not load or embed any `<iframe>` elements widens the attack surface for frame injection, malicious embeds, or inadvertent resource loading.
 **Learning:** CSP policies carried over from generic templates often retain framing permissions intended for embeds (like Google Maps or Recaptcha) even when the site uses zero frames. Adhering to the principle of least privilege requires explicitly restricting unused resource types.
