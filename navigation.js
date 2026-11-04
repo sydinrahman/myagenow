@@ -4,6 +4,171 @@ document.addEventListener('DOMContentLoaded', function () {
   const toolsMenuBtn = document.getElementById('tools-menu-btn');
   const toolsDropdown = document.getElementById('nav-tools-dropdown');
 
+  // Detect if current page is nested in blog subdirectory
+  const isBlogSubdir = window.location.pathname.includes('/blog/') || (!window.location.pathname.startsWith('http') && window.location.pathname.split('/').slice(-2, -1)[0] === 'blog');
+  const pathPrefix = isBlogSubdir ? '../' : '';
+
+  // 1. Hydrate Shared Tools Dropdown with 7 items and icons
+  if (toolsDropdown) {
+    const existingMenu = toolsDropdown.querySelector('.nav-dropdown-menu');
+    if (existingMenu) {
+      const toolItems = [
+        { href: `${pathPrefix}index.html`, label: 'Age Calculator', icon: '🎂' },
+        { href: `${pathPrefix}age-poster-generator.html`, label: 'Age Poster Generator', icon: '🖼️' },
+        { href: `${pathPrefix}birthday-card-generator.html`, label: 'Birthday Card Generator', icon: '💌' },
+        { href: `${pathPrefix}blog/how-many-days-until-my-birthday.html`, label: 'Birthday Countdown', icon: '⏳' },
+        { href: `${pathPrefix}blog/zodiac-by-birthday.html`, label: 'Zodiac Sign Finder', icon: '✨' },
+        { href: `${pathPrefix}blog/age-in-days.html`, label: 'Days Lived Calculator', icon: '☀️' },
+        { href: `${pathPrefix}index.html#features`, label: 'Milestone Tracker', icon: '🏆' }
+      ];
+
+      existingMenu.replaceChildren();
+      const currentPath = window.location.pathname.split('/').pop() || 'index.html';
+
+      toolItems.forEach(item => {
+        const a = document.createElement('a');
+        a.href = item.href;
+        a.className = 'nav-dropdown-item';
+        a.setAttribute('role', 'menuitem');
+
+        const itemFilename = item.href.split('/').pop().split('#')[0];
+        if (currentPath === itemFilename && !item.href.includes('#')) {
+          a.classList.add('active');
+        }
+
+        const iconSpan = document.createElement('span');
+        iconSpan.className = 'nav-item-icon';
+        iconSpan.setAttribute('aria-hidden', 'true');
+        iconSpan.textContent = item.icon;
+
+        const textSpan = document.createElement('span');
+        textSpan.className = 'nav-item-label';
+        textSpan.textContent = item.label;
+
+        a.appendChild(iconSpan);
+        a.appendChild(textSpan);
+        existingMenu.appendChild(a);
+      });
+    }
+  }
+
+  // 2. Hydrate Shared Footer (4 Columns + Trust Line)
+  const siteFooter = document.querySelector('.site-footer');
+  if (siteFooter) {
+    const footerGrid = siteFooter.querySelector('.footer-grid');
+    if (footerGrid) {
+      footerGrid.replaceChildren();
+
+      // Col 1: Brand + Description + Trust line
+      const brandCol = document.createElement('div');
+      brandCol.className = 'footer-brand-col';
+
+      const brandLink = document.createElement('a');
+      brandLink.href = `${pathPrefix}index.html`;
+      brandLink.className = 'brand';
+      brandLink.setAttribute('aria-label', 'myagenow home');
+
+      const brandMark = document.createElement('span');
+      brandMark.className = 'brand-mark';
+      brandMark.setAttribute('aria-hidden', 'true');
+      brandMark.textContent = 'M';
+
+      const brandName = document.createElement('span');
+      brandName.className = 'brand-name';
+      brandName.textContent = 'myagenow';
+
+      brandLink.appendChild(brandMark);
+      brandLink.appendChild(brandName);
+
+      const brandDesc = document.createElement('p');
+      brandDesc.className = 'footer-desc';
+      brandDesc.textContent = 'Free, private and accurate age, date calculation, and milestone keepsake tools.';
+
+      const trustLine = document.createElement('div');
+      trustLine.className = 'footer-trust-line';
+      trustLine.textContent = '🔒 Free, private, no sign-up';
+
+      brandCol.appendChild(brandLink);
+      brandCol.appendChild(brandDesc);
+      brandCol.appendChild(trustLine);
+      footerGrid.appendChild(brandCol);
+
+      // Col 2: Tools (All 7 tools)
+      const toolsCol = document.createElement('div');
+      toolsCol.className = 'footer-col';
+
+      const toolsTitle = document.createElement('span');
+      toolsTitle.className = 'footer-col-title';
+      toolsTitle.textContent = 'Tools';
+      toolsCol.appendChild(toolsTitle);
+
+      const footerTools = [
+        { href: `${pathPrefix}index.html`, label: 'Age Calculator' },
+        { href: `${pathPrefix}age-poster-generator.html`, label: 'Age Poster Generator' },
+        { href: `${pathPrefix}birthday-card-generator.html`, label: 'Birthday Card Generator' },
+        { href: `${pathPrefix}blog/how-many-days-until-my-birthday.html`, label: 'Birthday Countdown Guide' },
+        { href: `${pathPrefix}blog/zodiac-by-birthday.html`, label: 'Zodiac Sign Finder Guide' },
+        { href: `${pathPrefix}blog/age-in-days.html`, label: 'Days Lived Calculator Guide' },
+        { href: `${pathPrefix}index.html#features`, label: 'Milestone Tracker' }
+      ];
+
+      footerTools.forEach(t => {
+        const a = document.createElement('a');
+        a.href = t.href;
+        a.textContent = t.label;
+        toolsCol.appendChild(a);
+      });
+      footerGrid.appendChild(toolsCol);
+
+      // Col 3: Resources
+      const resourcesCol = document.createElement('div');
+      resourcesCol.className = 'footer-col';
+
+      const resTitle = document.createElement('span');
+      resTitle.className = 'footer-col-title';
+      resTitle.textContent = 'Resources';
+      resourcesCol.appendChild(resTitle);
+
+      const resources = [
+        { href: `${pathPrefix}index.html#how-it-works`, label: 'How It Works' },
+        { href: `${pathPrefix}index.html#faq`, label: 'FAQ' },
+        { href: `${pathPrefix}blog.html`, label: 'Blog' }
+      ];
+
+      resources.forEach(r => {
+        const a = document.createElement('a');
+        a.href = r.href;
+        a.textContent = r.label;
+        resourcesCol.appendChild(a);
+      });
+      footerGrid.appendChild(resourcesCol);
+
+      // Col 4: Company
+      const companyCol = document.createElement('div');
+      companyCol.className = 'footer-col';
+
+      const compTitle = document.createElement('span');
+      compTitle.className = 'footer-col-title';
+      compTitle.textContent = 'Company';
+      companyCol.appendChild(compTitle);
+
+      const company = [
+        { href: `${pathPrefix}about.html`, label: 'About' },
+        { href: `${pathPrefix}contact.html`, label: 'Contact' },
+        { href: `${pathPrefix}privacy.html`, label: 'Privacy Policy' },
+        { href: `${pathPrefix}terms.html`, label: 'Terms' }
+      ];
+
+      company.forEach(c => {
+        const a = document.createElement('a');
+        a.href = c.href;
+        a.textContent = c.label;
+        companyCol.appendChild(a);
+      });
+      footerGrid.appendChild(companyCol);
+    }
+  }
+
   // ⚡ Optimization: Pre-allocate and cache MediaQueryList to eliminate matchMedia parsing on every call and resize event
   const mobileMediaQuery = window.matchMedia('(max-width: 768px)');
 

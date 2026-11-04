@@ -16,10 +16,10 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta http-equiv="X-Frame-Options" content="DENY" />
-    <title>Free Birthday Card Maker - Create Custom Birthday Cards | MyAgeNow</title>
+    <title>Free Birthday Card Maker - Create Greeting Cards | MyAgeNow</title>
     <meta
       name="description"
-      content="Create beautiful personalized birthday cards for free. Add a name, write a message, choose a design, and download or share your birthday card."
+      content="Create beautiful personalized birthday cards for free. Add a name, milestone age, and heartfelt wishes, then download or share your card instantly."
     />
     <meta name="keywords" content="birthday card generator, free birthday card maker, personalized birthday card, download birthday card, custom greeting card, online card maker" />
     <meta name="author" content="myagenow" />
@@ -132,8 +132,13 @@
               </svg>
             </button>
             <div class="nav-dropdown-menu" role="menu" aria-label="Tools submenu">
-              <a href="age-poster-generator.html" class="nav-dropdown-item" role="menuitem">Age Poster Generator</a>
-              <a href="birthday-card-generator.html" class="nav-dropdown-item active" role="menuitem">Birthday Card Generator</a>
+              <a href="index.html" class="nav-dropdown-item" role="menuitem"><span class="nav-item-icon" aria-hidden="true">🎂</span><span class="nav-item-label">Age Calculator</span></a>
+              <a href="age-poster-generator.html" class="nav-dropdown-item" role="menuitem"><span class="nav-item-icon" aria-hidden="true">🖼️</span><span class="nav-item-label">Age Poster Generator</span></a>
+              <a href="birthday-card-generator.html" class="nav-dropdown-item" role="menuitem"><span class="nav-item-icon" aria-hidden="true">💌</span><span class="nav-item-label">Birthday Card Generator</span></a>
+              <a href="blog/how-many-days-until-my-birthday.html" class="nav-dropdown-item" role="menuitem"><span class="nav-item-icon" aria-hidden="true">⏳</span><span class="nav-item-label">Birthday Countdown</span></a>
+              <a href="blog/zodiac-by-birthday.html" class="nav-dropdown-item" role="menuitem"><span class="nav-item-icon" aria-hidden="true">✨</span><span class="nav-item-label">Zodiac Sign Finder</span></a>
+              <a href="blog/age-in-days.html" class="nav-dropdown-item" role="menuitem"><span class="nav-item-icon" aria-hidden="true">☀️</span><span class="nav-item-label">Days Lived Calculator</span></a>
+              <a href="index.html#features" class="nav-dropdown-item" role="menuitem"><span class="nav-item-icon" aria-hidden="true">🏆</span><span class="nav-item-label">Milestone Tracker</span></a>
             </div>
           </div>
           <a href="index.html#features">Features</a>
@@ -219,11 +224,15 @@
               </div>
 
               <div class="form-group toggle-age-wrap">
-                <label class="checkbox-label" for="show-age-toggle">
-                  <input type="checkbox" id="show-age-toggle" name="show-age-toggle" />
-                  <span>Show turning age milestone badge on card</span>
-                </label>
-                <div id="age-calc-preview" class="age-calc-badge hidden" aria-live="polite">
+                <div class="toggle-switch-wrapper">
+                  <label class="toggle-switch-label" for="show-age-toggle">
+                    <span>Show turning age milestone badge</span>
+                    <input type="checkbox" id="show-age-toggle" name="show-age-toggle" class="toggle-switch-input" aria-describedby="age-toggle-helper" />
+                    <span class="toggle-slider" aria-hidden="true"></span>
+                  </label>
+                  <span class="toggle-helper-text" id="age-toggle-helper">Calculates upcoming age from the birth date and adds a celebratory milestone star.</span>
+                </div>
+                <div id="age-calc-preview" class="age-calc-badge hidden" aria-live="polite" style="margin-top: 0.4rem;">
                   <span id="calculated-age-text">Turning 25!</span>
                 </div>
               </div>
@@ -294,34 +303,48 @@
                 </div>
               </div>
 
-              <!-- 5. Message Presets -->
+              <!-- 5. Message Tone & Content -->
               <div class="form-group">
-                <div class="label-row">
+                <label id="tone-select-label">Message Tone</label>
+                <div class="tone-selector-grid" id="tone-selector-container" role="radiogroup" aria-labelledby="tone-select-label">
+                  <button type="button" class="tone-btn active" data-tone="heartfelt" role="radio" aria-checked="true">
+                    <span>❤️</span>
+                    <span>Heartfelt</span>
+                  </button>
+                  <button type="button" class="tone-btn" data-tone="funny" role="radio" aria-checked="false">
+                    <span>😄</span>
+                    <span>Funny</span>
+                  </button>
+                  <button type="button" class="tone-btn" data-tone="short" role="radio" aria-checked="false">
+                    <span>⚡</span>
+                    <span>Short</span>
+                  </button>
+                  <button type="button" class="tone-btn" data-tone="poetic" role="radio" aria-checked="false">
+                    <span>✨</span>
+                    <span>Poetic</span>
+                  </button>
+                  <button type="button" class="tone-btn hidden" data-tone="milestone" id="milestone-tone-btn" role="radio" aria-checked="false">
+                    <span>🏆</span>
+                    <span>Milestone</span>
+                  </button>
+                </div>
+
+                <div class="label-row" style="margin-bottom: 0.35rem;">
                   <label for="birthday-message">Personalized Message</label>
-                  <span class="character-count" id="char-counter">0 / 280</span>
                 </div>
 
-                <div class="preset-pills-wrap" aria-label="Quick message presets">
-                  <span class="presets-intro">Example messages:</span>
-                  <div class="preset-buttons" role="group" aria-label="Birthday message ideas">
-                    <button type="button" class="preset-btn active" data-preset="heartfelt" aria-pressed="true">Warm &amp; Heartfelt</button>
-                    <button type="button" class="preset-btn" data-preset="short" aria-pressed="false">Short &amp; Sweet</button>
-                    <button type="button" class="preset-btn" data-preset="cheerful" aria-pressed="false">Fun &amp; Cheerful</button>
-                    <button type="button" class="preset-btn" data-preset="milestone" aria-pressed="false">Milestone &amp; Inspiring</button>
-                    <button type="button" class="preset-btn" data-preset="poetic" aria-pressed="false">Poetic &amp; Elegant</button>
-                    <button type="button" class="preset-btn" data-preset="witty" aria-pressed="false">Witty &amp; Playful</button>
-                  </div>
+                <div class="textarea-wrapper">
+                  <textarea
+                    id="birthday-message"
+                    name="birthday-message"
+                    rows="4"
+                    maxlength="280"
+                    aria-describedby="msg-helper"
+                    placeholder="Write your heartfelt birthday wishes..."
+                  >Wishing you a year filled with wonderful adventures, endless laughter, and boundless joy. May all your dreams take flight this year! Happy Birthday!</textarea>
+                  <span class="sticky-char-counter" id="char-counter">0 / 280</span>
                 </div>
-
-                <textarea
-                  id="birthday-message"
-                  name="birthday-message"
-                  rows="4"
-                  maxlength="280"
-                  aria-describedby="msg-helper"
-                  placeholder="Write your heartfelt birthday wishes..."
-                >Wishing you a year filled with wonderful adventures, endless laughter, and boundless joy. May all your dreams take flight this year! Happy Birthday!</textarea>
-                <span class="form-note" id="msg-helper">You can customize the message freely or click any example above to replace it.</span>
+                <span class="form-note" id="msg-helper">Choose a tone to generate wishes, or edit and write your own custom message.</span>
               </div>
 
               <!-- 6. Sender / Sign-off (Optional) -->
@@ -441,9 +464,88 @@
                 </svg>
                 <span>Zero tracking — generated 100% locally on your device</span>
               </div>
+
+              <!-- Cross Link Card -->
+              <div class="cross-link-card" id="card-cross-link-card">
+                <div class="cross-link-card-content">
+                  <span class="cross-link-icon" aria-hidden="true">🖼️</span>
+                  <div>
+                    <h3 class="cross-link-title">Make an age poster for this person</h3>
+                    <p class="cross-link-desc">Turn their exact age, days lived, and zodiac into a framed keepsake poster.</p>
+                  </div>
+                </div>
+                <a href="age-poster-generator.html" class="cross-link-btn" id="card-to-poster-link">
+                  <span>Create Age Poster →</span>
+                </a>
+              </div>
             </div>
           </div>
 
+        </div>
+      </section>
+
+      <!-- Sample Cards Gallery Section -->
+      <section class="sample-gallery-section" aria-labelledby="sample-cards-title">
+        <div class="sample-gallery-wrap">
+          <div class="sample-gallery-header">
+            <span class="kicker">Inspiration Gallery</span>
+            <h2 id="sample-cards-title">Sample Birthday Cards</h2>
+            <p>Explore gorgeous pre-made greeting card styles. Tap any card design to immediately customize it.</p>
+          </div>
+
+          <div class="sample-cards-grid">
+            <article class="sample-card-item">
+              <div class="sample-thumb-wrap" style="background: linear-gradient(135deg, #fbfaf8, #e3dfd7); color: #2d4a3e;">
+                <div style="text-align: center; padding: 1rem;">
+                  <span style="font-size: 2.2rem; display: block; margin-bottom: 0.25rem;">🌿</span>
+                  <strong style="font-size: 1.1rem; display: block;">Sage Minimal</strong>
+                  <span style="font-size: 0.78rem; opacity: 0.85;">Earthy • Heartfelt</span>
+                </div>
+              </div>
+              <h3>Sage &amp; Botanical</h3>
+              <p>Understated elegance with subtle botanical laurels and warm serif typography.</p>
+              <button type="button" class="use-design-btn" data-apply-template="minimal" data-apply-theme="classic" data-apply-tone="heartfelt">Use this design</button>
+            </article>
+
+            <article class="sample-card-item">
+              <div class="sample-thumb-wrap" style="background: linear-gradient(135deg, #e11d48, #f59e0b); color: #ffffff;">
+                <div style="text-align: center; padding: 1rem;">
+                  <span style="font-size: 2.2rem; display: block; margin-bottom: 0.25rem;">🎉</span>
+                  <strong style="font-size: 1.1rem; display: block;">Festive Fiesta</strong>
+                  <span style="font-size: 0.78rem; opacity: 0.85;">Balloons • Cheerful</span>
+                </div>
+              </div>
+              <h3>Celebration Party</h3>
+              <p>High-energy balloons, confetti flourishes, and joyful vibrant color palettes.</p>
+              <button type="button" class="use-design-btn" data-apply-template="celebration" data-apply-theme="vibrant" data-apply-tone="funny">Use this design</button>
+            </article>
+
+            <article class="sample-card-item">
+              <div class="sample-thumb-wrap" style="background: linear-gradient(135deg, #0b0f17, #24132e); color: #d4af37;">
+                <div style="text-align: center; padding: 1rem;">
+                  <span style="font-size: 2.2rem; display: block; margin-bottom: 0.25rem;">✨</span>
+                  <strong style="font-size: 1.1rem; display: block;">Royal Noir &amp; Gold</strong>
+                  <span style="font-size: 0.78rem; opacity: 0.85;">Luxury • Poetic</span>
+                </div>
+              </div>
+              <h3>Luxury Black &amp; Gold</h3>
+              <p>Sophisticated dark aesthetic with golden geometric borders and regal accents.</p>
+              <button type="button" class="use-design-btn" data-apply-template="luxury" data-apply-theme="noir" data-apply-tone="poetic">Use this design</button>
+            </article>
+
+            <article class="sample-card-item">
+              <div class="sample-thumb-wrap" style="background: linear-gradient(135deg, #fff1f2, #fecdd3); color: #e11d48;">
+                <div style="text-align: center; padding: 1rem;">
+                  <span style="font-size: 2.2rem; display: block; margin-bottom: 0.25rem;">🧁</span>
+                  <strong style="font-size: 1.1rem; display: block;">Sweet Strawberry</strong>
+                  <span style="font-size: 0.78rem; opacity: 0.85;">Playful • Short &amp; Sweet</span>
+                </div>
+              </div>
+              <h3>Cute &amp; Playful</h3>
+              <p>Whimsical handwritten fonts, cupcakes, and sweet pastel cheerful vibes.</p>
+              <button type="button" class="use-design-btn" data-apply-template="playful" data-apply-theme="cupcake" data-apply-tone="short">Use this design</button>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -601,13 +703,19 @@
               <span class="brand-mark" aria-hidden="true">M</span>
               <span class="brand-name">myagenow</span>
             </a>
-            <p class="footer-desc">Free, private and accurate age and birthday tools.</p>
+            <p class="footer-desc">Free, private and accurate age, date calculation, and milestone keepsake tools.</p>
+            <div class="footer-trust-line">🔒 Free, private, no sign-up</div>
           </div>
 
           <div class="footer-col">
             <span class="footer-col-title">Tools</span>
+            <a href="index.html">Age Calculator</a>
             <a href="age-poster-generator.html">Age Poster Generator</a>
             <a href="birthday-card-generator.html">Birthday Card Generator</a>
+            <a href="blog/how-many-days-until-my-birthday.html">Birthday Countdown Guide</a>
+            <a href="blog/zodiac-by-birthday.html">Zodiac Sign Finder Guide</a>
+            <a href="blog/age-in-days.html">Days Lived Calculator Guide</a>
+            <a href="index.html#features">Milestone Tracker</a>
           </div>
 
           <div class="footer-col">
@@ -631,5 +739,8 @@
         </div>
       </div>
     </footer>
+
+    <!-- Live Toast Container -->
+    <div class="app-toast-container" id="app-toast-container" aria-live="polite"></div>
   </body>
 </html>

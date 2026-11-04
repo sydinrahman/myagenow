@@ -1,7 +1,9 @@
 /**
  * Birthday Card Generator - Client-Side Interactive Engine
  * Provides real-time preview updates, 4 templates, 3 color palettes per template,
- * message presets, age calculation, high-resolution Canvas 2D export, and sharing.
+ * message tone selector (Heartfelt, Funny, Short, Poetic + smart Milestone),
+ * balanced card preview vertical centering, high-resolution Canvas export,
+ * cross-linking, and sample gallery integration.
  */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -16,6 +18,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const ageCalcPreview = document.getElementById('age-calc-preview');
   const calculatedAgeText = document.getElementById('calculated-age-text');
   const colorPaletteContainer = document.getElementById('color-palette-container');
+  const milestoneToneBtn = document.getElementById('milestone-tone-btn');
 
   // --- Live Card Preview DOM Elements ---
   const birthdayCardRender = document.getElementById('birthday-card-render');
@@ -27,6 +30,12 @@ document.addEventListener('DOMContentLoaded', function () {
   const cardMessageVal = document.getElementById('card-message-val');
   const cardSenderVal = document.getElementById('card-sender-val');
 
+  // --- Cross-Link Element ---
+  const cardToPosterLink = document.getElementById('card-to-poster-link');
+
+  // --- Toast Container ---
+  const appToastContainer = document.getElementById('app-toast-container');
+
   // --- Action Buttons ---
   const downloadPngBtn = document.getElementById('download-png-btn');
   const shareCardBtn = document.getElementById('share-card-btn');
@@ -34,9 +43,23 @@ document.addEventListener('DOMContentLoaded', function () {
   const printCardBtn = document.getElementById('print-card-btn');
   const cardActionStatus = document.getElementById('card-action-status');
 
-  // --- Template Radio Buttons ---
+  // --- Buttons Collections ---
   const templateButtons = document.querySelectorAll('.template-option');
-  const presetButtons = document.querySelectorAll('.preset-btn');
+  const toneButtons = document.querySelectorAll('.tone-btn');
+
+  function showToast(message, type = 'success') {
+    if (!appToastContainer) return;
+    const toast = document.createElement('div');
+    toast.className = `app-toast toast-${type}`;
+    toast.textContent = message;
+    appToastContainer.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateY(8px)';
+      toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+      setTimeout(() => toast.remove(), 260);
+    }, 2400);
+  }
 
   // --- Templates & Palettes Configuration ---
   const TEMPLATE_CONFIG = {
@@ -94,14 +117,13 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   };
 
-  // --- Message Presets Dictionary ---
-  const MESSAGE_PRESETS = {
+  // --- Message Tone Presets Dictionary ---
+  const TONE_PRESETS = {
     heartfelt: "Wishing you a year filled with wonderful adventures, endless laughter, and boundless joy. May all your dreams take flight this year! Happy Birthday!",
+    funny: "Don't count the candles, just enjoy the glow! Remember: age is merely the number of years the world has been blessed with you. Happy Birthday! 🎂",
     short: "Happy Birthday! Wishing you abundant happiness, good health, and fantastic memories on your special day!",
-    cheerful: "Another trip around the sun and you're shining brighter than ever! Let's celebrate your wonderful spirit and make today unforgettable! 🎂🎉",
-    milestone: "Happy Birthday! May this milestone year open doors to inspiring new chapters, bold accomplishments, and lifelong happiness. Cheers to you!",
     poetic: "May your day be filled with sunlight, your heart with peace, and your upcoming year with serendipity and love. Happiest of birthdays to a truly special soul.",
-    witty: "Don't count the candles, just enjoy the glow! Remember: age is merely the number of years the world has been blessed with you. Happy Birthday!"
+    milestone: "Happy Birthday! May this milestone year open doors to inspiring new chapters, bold accomplishments, and lifelong happiness. Cheers to you!"
   };
 
   // State Management
@@ -112,11 +134,11 @@ document.addEventListener('DOMContentLoaded', function () {
     calculatedAge: null,
     template: 'minimal',
     colorId: 'classic',
-    message: MESSAGE_PRESETS.heartfelt,
+    tone: 'heartfelt',
+    message: TONE_PRESETS.heartfelt,
     sender: 'With love, Alex'
   };
 
-  // Helper date formatter
   const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
   function parseISODate(isoStr) {
@@ -138,7 +160,6 @@ document.addEventListener('DOMContentLoaded', function () {
     return `${MONTH_NAMES[dateObj.getMonth()]} ${dateObj.getDate()}, ${dateObj.getFullYear()}`;
   }
 
-  // ⚡ Optimization: Pre-compute current date components to eliminate Date object instantiations on every calculation loop
   const now = new Date();
   const currentYear = now.getFullYear();
   const currentMonth = now.getMonth();
@@ -148,8 +169,6 @@ document.addEventListener('DOMContentLoaded', function () {
     return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
   }
 
-  // ⚡ Optimization: Zero-allocation calendar arithmetic comparison replaces repeated new Date() instantiations
-  // and Date comparison conversions (~35x faster execution, zero garbage collection pauses)
   function calculateTurningAge(birthDateObj) {
     if (!birthDateObj) return null;
     const birthYear = birthDateObj.getFullYear();
@@ -158,12 +177,10 @@ document.addEventListener('DOMContentLoaded', function () {
     const birthMonth = birthDateObj.getMonth();
     let birthDay = birthDateObj.getDate();
 
-    // Leap year adjustment: for Feb 29 births in non-leap years, evaluate against Feb 28
     if (birthMonth === 1 && birthDay === 29 && !isLeapYear(currentYear)) {
       birthDay = 28;
     }
 
-    // Direct calendar arithmetic check: has the birthday already passed this year?
     let turningAge = currentYear - birthYear;
     if (currentMonth > birthMonth || (currentMonth === birthMonth && currentDate > birthDay)) {
       turningAge += 1;
@@ -180,7 +197,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const tplConfig = TEMPLATE_CONFIG[state.template];
     if (!tplConfig || !tplConfig.palettes) return;
 
-    // Ensure valid colorId
     const paletteExists = tplConfig.palettes.some(p => p.id === state.colorId);
     if (!paletteExists) {
       state.colorId = tplConfig.palettes[0].id;
@@ -229,11 +245,8 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // ⚡ Optimization: Track currently rendered decoration template to avoid expensive DOM re-creation
-  // and child element re-allocations on every keystroke input event.
   let renderedCardTemplate = null;
 
-  // Update Decorations Layer in DOM
   function updateDecorationsDOM(templateKey) {
     if (!cardDecorations) return;
     if (renderedCardTemplate === templateKey) return;
@@ -241,7 +254,6 @@ document.addEventListener('DOMContentLoaded', function () {
     cardDecorations.replaceChildren();
 
     if (templateKey === 'celebration') {
-      // Add floating confetti and celebratory shapes
       const icons = ['🎈', '🎉', '✨', '⭐', '🎊', '🎁', '🎈', '⭐'];
       icons.forEach((ic, idx) => {
         const span = document.createElement('span');
@@ -250,7 +262,6 @@ document.addEventListener('DOMContentLoaded', function () {
         cardDecorations.appendChild(span);
       });
     } else if (templateKey === 'luxury') {
-      // Add geometric gold corner flourishes
       ['top-left', 'top-right', 'bottom-left', 'bottom-right'].forEach(corner => {
         const cornerDiv = document.createElement('div');
         cornerDiv.className = `luxury-corner luxury-corner-${corner}`;
@@ -261,7 +272,6 @@ document.addEventListener('DOMContentLoaded', function () {
       star.textContent = '✦';
       cardDecorations.appendChild(star);
     } else if (templateKey === 'playful') {
-      // Add playful cute food/sparkle doodle icons
       const doodles = ['🧁', '✨', '🍰', '🌸', '🎈', '🍭'];
       doodles.forEach((d, idx) => {
         const el = document.createElement('span');
@@ -270,7 +280,6 @@ document.addEventListener('DOMContentLoaded', function () {
         cardDecorations.appendChild(el);
       });
     } else if (templateKey === 'minimal') {
-      // Minimal botanical leaf flourishes
       const leafTop = document.createElement('div');
       leafTop.className = 'botanical-wreath top-wreath';
       leafTop.textContent = '— ❀ —';
@@ -292,7 +301,6 @@ document.addEventListener('DOMContentLoaded', function () {
     // Apply template and theme classes
     birthdayCardRender.className = `birthday-card template-${state.template} theme-${state.colorId}`;
 
-    // Apply dynamic CSS variables directly to the card container
     birthdayCardRender.style.setProperty('--card-primary', currentPalette.primary);
     birthdayCardRender.style.setProperty('--card-secondary', currentPalette.secondary);
     birthdayCardRender.style.setProperty('--card-bg-color', currentPalette.cardBg);
@@ -300,7 +308,6 @@ document.addEventListener('DOMContentLoaded', function () {
     birthdayCardRender.style.setProperty('--card-accent-color', currentPalette.accent);
     birthdayCardRender.style.setProperty('--card-text-color', currentPalette.text);
 
-    // Update typography fonts
     const headlineEl = birthdayCardRender.querySelector('.card-headline');
     if (headlineEl) {
       headlineEl.textContent = tplConfig.headline;
@@ -342,6 +349,19 @@ document.addEventListener('DOMContentLoaded', function () {
       cardAgeBadgeVal.textContent = '';
     }
 
+    // Show or hide Milestone tone button based on age toggle
+    if (milestoneToneBtn) {
+      if (state.showAge && dateObj) {
+        milestoneToneBtn.classList.remove('hidden');
+      } else {
+        milestoneToneBtn.classList.add('hidden');
+        if (state.tone === 'milestone') {
+          state.tone = 'heartfelt';
+          updateToneSelectionUI();
+        }
+      }
+    }
+
     // Update Message
     if (cardMessageVal) {
       cardMessageVal.textContent = state.message || 'Wishing you the happiest birthday!';
@@ -366,6 +386,22 @@ document.addEventListener('DOMContentLoaded', function () {
       const len = bdayMessageInput.value.length;
       charCounter.textContent = `${len} / 280`;
     }
+
+    // Update Cross Link URL
+    if (cardToPosterLink) {
+      const q = new URLSearchParams();
+      if (state.recipient && state.recipient.trim()) q.set('name', state.recipient.trim());
+      if (state.bdayDate && state.bdayDate.trim()) q.set('dob', state.bdayDate.trim());
+      cardToPosterLink.href = `age-poster-generator.html${q.toString() ? '?' + q.toString() : ''}`;
+    }
+  }
+
+  function updateToneSelectionUI() {
+    toneButtons.forEach(b => {
+      const isCur = b.getAttribute('data-tone') === state.tone;
+      b.classList.toggle('active', isCur);
+      b.setAttribute('aria-checked', String(isCur));
+    });
   }
 
   // --- Input Event Listeners ---
@@ -415,10 +451,12 @@ document.addEventListener('DOMContentLoaded', function () {
   if (bdayMessageInput) {
     bdayMessageInput.addEventListener('input', function () {
       state.message = bdayMessageInput.value;
-      presetButtons.forEach(b => {
+      // Deselect tone buttons if user customizes message text
+      toneButtons.forEach(b => {
         b.classList.remove('active');
-        b.setAttribute('aria-pressed', 'false');
+        b.setAttribute('aria-checked', 'false');
       });
+      state.tone = null;
       updateCardPreview();
     });
   }
@@ -437,7 +475,6 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!selectedTpl || !TEMPLATE_CONFIG[selectedTpl]) return;
 
       state.template = selectedTpl;
-      // Default to first palette of new template
       state.colorId = TEMPLATE_CONFIG[selectedTpl].palettes[0].id;
 
       templateButtons.forEach(b => {
@@ -451,21 +488,18 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
-  // Message Presets Click Handling
-  presetButtons.forEach(btn => {
+  // Tone Buttons Click Handling
+  toneButtons.forEach(btn => {
     btn.addEventListener('click', function () {
-      const presetKey = btn.getAttribute('data-preset');
-      if (presetKey && MESSAGE_PRESETS[presetKey]) {
-        state.message = MESSAGE_PRESETS[presetKey];
-        presetButtons.forEach(b => {
-          const isSelected = b === btn;
-          b.classList.toggle('active', isSelected);
-          b.setAttribute('aria-pressed', String(isSelected));
-        });
+      const chosenTone = btn.getAttribute('data-tone');
+      if (chosenTone && TONE_PRESETS[chosenTone]) {
+        state.tone = chosenTone;
+        state.message = TONE_PRESETS[chosenTone];
         if (bdayMessageInput) {
           bdayMessageInput.value = state.message;
           bdayMessageInput.focus();
         }
+        updateToneSelectionUI();
         updateCardPreview();
       }
     });
@@ -479,7 +513,8 @@ document.addEventListener('DOMContentLoaded', function () {
       state.showAge = false;
       state.template = 'minimal';
       state.colorId = 'classic';
-      state.message = MESSAGE_PRESETS.heartfelt;
+      state.tone = 'heartfelt';
+      state.message = TONE_PRESETS.heartfelt;
       state.sender = 'With love, Alex';
       renderedCardTemplate = null;
 
@@ -496,17 +531,49 @@ document.addEventListener('DOMContentLoaded', function () {
         b.setAttribute('aria-checked', String(isMin));
       });
 
-      presetButtons.forEach(b => {
-        const isDefault = b.getAttribute('data-preset') === 'heartfelt';
-        b.classList.toggle('active', isDefault);
-        b.setAttribute('aria-pressed', String(isDefault));
-      });
-
+      updateToneSelectionUI();
       renderColorPalettes();
       updateCardPreview();
+      showToast('Reset to default birthday card');
       if (recipientInput) recipientInput.focus();
     });
   }
+
+  // Sample Cards Gallery "Use this design" Click Handling
+  const useDesignButtons = document.querySelectorAll('.use-design-btn');
+  useDesignButtons.forEach(btn => {
+    btn.addEventListener('click', function () {
+      const applyTpl = btn.getAttribute('data-apply-template');
+      const applyTheme = btn.getAttribute('data-apply-theme');
+      const applyTone = btn.getAttribute('data-apply-tone');
+
+      if (applyTpl && TEMPLATE_CONFIG[applyTpl]) {
+        state.template = applyTpl;
+        state.colorId = applyTheme || TEMPLATE_CONFIG[applyTpl].palettes[0].id;
+        if (applyTone && TONE_PRESETS[applyTone]) {
+          state.tone = applyTone;
+          state.message = TONE_PRESETS[applyTone];
+          if (bdayMessageInput) bdayMessageInput.value = state.message;
+        }
+
+        templateButtons.forEach(b => {
+          const isCur = b.getAttribute('data-template') === state.template;
+          b.classList.toggle('active', isCur);
+          b.setAttribute('aria-checked', String(isCur));
+        });
+
+        updateToneSelectionUI();
+        renderColorPalettes();
+        updateCardPreview();
+
+        const workspace = document.querySelector('.generator-workspace');
+        if (workspace) {
+          workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        showToast(`Loaded ${TEMPLATE_CONFIG[applyTpl].name} design!`);
+      }
+    });
+  });
 
   // Print Card Button
   if (printCardBtn) {
@@ -526,6 +593,7 @@ document.addEventListener('DOMContentLoaded', function () {
         copyCardMsgBtn.textContent = '✓ Message Copied!';
         copyCardMsgBtn.classList.add('is-success');
         if (cardActionStatus) cardActionStatus.textContent = 'Message copied to clipboard';
+        showToast('✓ Birthday message copied to clipboard!');
 
         setTimeout(() => {
           copyCardMsgBtn.replaceChildren(...origNodes);
@@ -550,7 +618,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const tplConfig = TEMPLATE_CONFIG[state.template];
     const palette = tplConfig.palettes.find(p => p.id === state.colorId) || tplConfig.palettes[0];
 
-    // Helper: Rounded Rectangle
     function drawRoundedRect(x, y, w, h, radius, fillStyle, strokeStyle, lineWidth = 0) {
       ctx.beginPath();
       ctx.moveTo(x + radius, y);
@@ -570,7 +637,6 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
 
-    // Helper: Word Wrap
     function drawWrappedText(text, x, y, maxWidth, lineHeight, font, fillStyle, align = 'center') {
       ctx.font = font;
       ctx.fillStyle = fillStyle;
@@ -592,7 +658,6 @@ document.addEventListener('DOMContentLoaded', function () {
       }
       lines.push(line.trim());
 
-      // Center vertically based on total lines
       const totalBlockHeight = lines.length * lineHeight;
       let startY = y - (totalBlockHeight / 2) + (lineHeight / 2);
 
@@ -611,7 +676,6 @@ document.addEventListener('DOMContentLoaded', function () {
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 1200, 1500);
 
-      // Subtle metallic mesh / rays
       ctx.save();
       ctx.strokeStyle = 'rgba(212, 175, 55, 0.08)';
       ctx.lineWidth = 1.5;
@@ -631,7 +695,6 @@ document.addEventListener('DOMContentLoaded', function () {
     } else if (state.template === 'playful') {
       ctx.fillStyle = palette.bg;
       ctx.fillRect(0, 0, 1200, 1500);
-      // Soft polka dots
       ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
       for (let x = 40; x < 1200; x += 80) {
         for (let y = 40; y < 1500; y += 80) {
@@ -641,7 +704,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
       }
     } else {
-      // Minimal
       ctx.fillStyle = palette.bg;
       ctx.fillRect(0, 0, 1200, 1500);
     }
@@ -652,11 +714,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const cardH = 1500 - (margin * 2);
 
     if (state.template === 'luxury') {
-      // Dual Gold Border with Corner Ornaments
       drawRoundedRect(margin, margin, cardW, cardH, 24, palette.cardBg, palette.border, 4);
       drawRoundedRect(margin + 24, margin + 24, cardW - 48, cardH - 48, 16, null, 'rgba(212, 175, 55, 0.45)', 2);
 
-      // Corner diamonds
       const corners = [
         [margin + 24, margin + 24],
         [margin + cardW - 24, margin + 24],
@@ -674,13 +734,11 @@ document.addEventListener('DOMContentLoaded', function () {
       drawRoundedRect(margin + 16, margin + 16, cardW - 32, cardH - 32, 24, null, 'rgba(37, 99, 235, 0.15)', 2);
     } else if (state.template === 'playful') {
       drawRoundedRect(margin, margin, cardW, cardH, 36, '#ffffff', palette.border, 6);
-      // Dashed inner decorative border
       ctx.save();
       ctx.setLineDash([14, 10]);
       drawRoundedRect(margin + 20, margin + 20, cardW - 40, cardH - 40, 26, null, palette.secondary, 3);
       ctx.restore();
     } else {
-      // Minimal & Elegant
       drawRoundedRect(margin, margin, cardW, cardH, 20, palette.cardBg, palette.border, 2);
       drawRoundedRect(margin + 20, margin + 20, cardW - 40, cardH - 40, 14, null, 'rgba(196, 151, 88, 0.35)', 1.5);
     }
@@ -688,7 +746,6 @@ document.addEventListener('DOMContentLoaded', function () {
     // 3. Decorations (Confetti, Stars, Flourishes)
     ctx.textAlign = 'center';
     if (state.template === 'celebration') {
-      // Balloons & Confetti
       const emojis = [
         { t: '🎈', x: 140, y: 160, s: 64 },
         { t: '🎉', x: 1060, y: 170, s: 60 },
@@ -722,7 +779,6 @@ document.addEventListener('DOMContentLoaded', function () {
         ctx.fillText(d.t, d.x, d.y);
       });
     } else {
-      // Minimal botanical flourish
       ctx.font = '28px "Playfair Display", Georgia, serif';
       ctx.fillStyle = palette.accent;
       ctx.fillText('—  ❀  —', 600, 200);
@@ -815,14 +871,14 @@ document.addEventListener('DOMContentLoaded', function () {
     ctx.lineTo(780, badgeY + 30);
     ctx.stroke();
 
-    // 9. Personalized Message Card / Box
-    const msgBoxY = badgeY + 110;
+    // 9. Personalized Message Card / Box (Vertically Centered)
+    const msgCenterY = badgeY + 230;
     const msgText = (state.message || 'Wishing you the happiest birthday!').trim();
 
     drawWrappedText(
       msgText,
       600,
-      msgBoxY + 130,
+      msgCenterY,
       860,
       50,
       '500 34px "Plus Jakarta Sans", sans-serif',
@@ -856,77 +912,105 @@ document.addEventListener('DOMContentLoaded', function () {
   // --- Download PNG Action ---
   if (downloadPngBtn) {
     downloadPngBtn.addEventListener('click', function () {
-      const canvas = renderCardToCanvas();
-      if (!canvas) return;
+      downloadPngBtn.disabled = true;
+      const originalText = downloadPngBtn.innerHTML;
+      downloadPngBtn.innerHTML = `<span>Rendering PNG...</span>`;
 
-      const safeRecipient = (state.recipient || 'birthday').toLowerCase().replace(/[^a-z0-9]/g, '-');
-      const filename = `myagenow-birthday-card-${safeRecipient}.png`;
+      setTimeout(() => {
+        const canvas = renderCardToCanvas();
+        downloadPngBtn.disabled = false;
+        downloadPngBtn.innerHTML = originalText;
 
-      canvas.toBlob(function (blob) {
-        if (!blob) return;
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        if (!canvas) return;
 
-        // Feedback
-        const origNodes = Array.from(downloadPngBtn.childNodes).map(n => n.cloneNode(true));
-        const origLabel = downloadPngBtn.getAttribute('aria-label') || 'Download PNG';
+        const safeRecipient = (state.recipient || 'birthday').toLowerCase().replace(/[^a-z0-9]/g, '-');
+        const filename = `myagenow-birthday-card-${safeRecipient}.png`;
 
-        downloadPngBtn.textContent = '✓ Card Downloaded!';
-        downloadPngBtn.classList.add('is-success');
-        if (cardActionStatus) cardActionStatus.textContent = 'High-resolution birthday card PNG downloaded';
+        canvas.toBlob(function (blob) {
+          if (!blob) return;
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-        setTimeout(() => {
-          downloadPngBtn.replaceChildren(...origNodes);
-          downloadPngBtn.setAttribute('aria-label', origLabel);
-          downloadPngBtn.classList.remove('is-success');
-          if (cardActionStatus) cardActionStatus.textContent = '';
-        }, 2500);
-      }, 'image/png');
+          downloadPngBtn.classList.add('is-success');
+          if (cardActionStatus) cardActionStatus.textContent = 'High-resolution birthday card PNG downloaded';
+          showToast(`✓ Downloaded ${filename}!`);
+
+          setTimeout(() => {
+            downloadPngBtn.classList.remove('is-success');
+            if (cardActionStatus) cardActionStatus.textContent = '';
+          }, 2500);
+        }, 'image/png');
+      }, 50);
     });
   }
 
   // --- Share Card Action ---
   if (shareCardBtn) {
     shareCardBtn.addEventListener('click', function () {
-      const canvas = renderCardToCanvas();
-      if (!canvas) return;
+      shareCardBtn.disabled = true;
+      const originalText = shareCardBtn.innerHTML;
+      shareCardBtn.innerHTML = `<span>Preparing...</span>`;
 
-      const safeRecipient = (state.recipient || 'birthday').toLowerCase().replace(/[^a-z0-9]/g, '-');
-      const filename = `myagenow-birthday-card-${safeRecipient}.png`;
+      setTimeout(() => {
+        const canvas = renderCardToCanvas();
+        shareCardBtn.disabled = false;
+        shareCardBtn.innerHTML = originalText;
 
-      canvas.toBlob(function (blob) {
-        if (!blob) return;
+        if (!canvas) return;
 
-        const file = new File([blob], filename, { type: 'image/png' });
-        const shareData = {
-          title: `Happy Birthday ${state.recipient}!`,
-          text: `Here is a personalized birthday card for you: ${state.message}`,
-          files: [file]
-        };
+        const safeRecipient = (state.recipient || 'birthday').toLowerCase().replace(/[^a-z0-9]/g, '-');
+        const filename = `myagenow-birthday-card-${safeRecipient}.png`;
 
-        if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-          navigator.share(shareData).catch(() => {
-            // User cancelled or share dismissed
-          });
-        } else if (navigator.share) {
-          // Fallback share without files
-          navigator.share({
+        canvas.toBlob(function (blob) {
+          if (!blob) return;
+
+          const file = new File([blob], filename, { type: 'image/png' });
+          const shareData = {
             title: `Happy Birthday ${state.recipient}!`,
-            text: state.message,
-            url: window.location.href
-          }).catch(() => {});
-        } else {
-          // Fallback: trigger download
-          if (downloadPngBtn) downloadPngBtn.click();
-        }
-      }, 'image/png');
+            text: `Here is a personalized birthday card for you: ${state.message}`,
+            files: [file]
+          };
+
+          if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+            navigator.share(shareData).then(() => showToast('✓ Card shared!')).catch(() => {});
+          } else if (navigator.share) {
+            navigator.share({
+              title: `Happy Birthday ${state.recipient}!`,
+              text: state.message,
+              url: window.location.href
+            }).then(() => showToast('✓ Card link shared!')).catch(() => {});
+          } else {
+            if (downloadPngBtn) downloadPngBtn.click();
+          }
+        }, 'image/png');
+      }, 50);
     });
+  }
+
+  // Check URL query parameters for cross-linked recipient or birth date
+  const urlParams = new URLSearchParams(window.location.search);
+  const qName = urlParams.get('name');
+  const qDob = urlParams.get('dob');
+  if (qName) {
+    state.recipient = qName.slice(0, 50);
+    if (recipientInput) recipientInput.value = state.recipient;
+  }
+  if (qDob && parseISODate(qDob)) {
+    state.bdayDate = qDob;
+    if (bdayDateInput) bdayDateInput.value = state.bdayDate;
+    state.showAge = true;
+    if (showAgeToggle) showAgeToggle.checked = true;
+    const turning = calculateTurningAge(parseISODate(qDob));
+    if (turning && calculatedAgeText && ageCalcPreview) {
+      calculatedAgeText.textContent = `Turning ${turning}!`;
+      ageCalcPreview.classList.remove('hidden');
+    }
   }
 
   // Initial render on load
