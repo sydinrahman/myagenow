@@ -626,15 +626,31 @@
           };
         }
 
+        function clearSearch() {
+          if (searchInput && searchInput.value) {
+            searchInput.value = '';
+            filterArticles();
+          }
+          if (searchInput) searchInput.focus();
+        }
+
         if (searchInput) {
           searchInput.addEventListener('input', debounce(filterArticles, 150));
+          searchInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && searchInput.value) {
+              e.preventDefault();
+              clearSearch();
+            }
+          });
         }
 
         if (clearBtn) {
-          clearBtn.addEventListener('click', function() {
-            if (searchInput) searchInput.value = '';
-            filterArticles();
-            if (searchInput) searchInput.focus();
+          clearBtn.addEventListener('click', clearSearch);
+          clearBtn.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+              e.preventDefault();
+              clearSearch();
+            }
           });
         }
       });
