@@ -16,10 +16,10 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta http-equiv="X-Frame-Options" content="DENY" />
-    <title>Age Poster Generator - Create Your Personal Age Poster | MyAgeNow</title>
+    <title>Free Age Poster Generator - Life in Numbers | MyAgeNow</title>
     <meta
       name="description"
-      content="Create a personalized age poster for free. Display your exact age, days lived, zodiac sign, and birthday countdown in a beautiful downloadable design."
+      content="Create a personalized age poster for free. Display your exact age, days lived, zodiac sign, and birthday countdown in a high-resolution print-ready design."
     />
     <meta name="keywords" content="age poster generator, personal age poster, age milestone poster, life in numbers poster, exact age poster, birthday poster maker, download age poster" />
     <meta name="author" content="myagenow" />
@@ -132,8 +132,13 @@
               </svg>
             </button>
             <div class="nav-dropdown-menu" role="menu" aria-label="Tools submenu">
-              <a href="age-poster-generator.html" class="nav-dropdown-item active" role="menuitem">Age Poster Generator</a>
-              <a href="birthday-card-generator.html" class="nav-dropdown-item" role="menuitem">Birthday Card Generator</a>
+              <a href="index.html" class="nav-dropdown-item" role="menuitem"><span class="nav-item-icon" aria-hidden="true">🎂</span><span class="nav-item-label">Age Calculator</span></a>
+              <a href="age-poster-generator.html" class="nav-dropdown-item" role="menuitem"><span class="nav-item-icon" aria-hidden="true">🖼️</span><span class="nav-item-label">Age Poster Generator</span></a>
+              <a href="birthday-card-generator.html" class="nav-dropdown-item" role="menuitem"><span class="nav-item-icon" aria-hidden="true">💌</span><span class="nav-item-label">Birthday Card Generator</span></a>
+              <a href="blog/how-many-days-until-my-birthday.html" class="nav-dropdown-item" role="menuitem"><span class="nav-item-icon" aria-hidden="true">⏳</span><span class="nav-item-label">Birthday Countdown</span></a>
+              <a href="blog/zodiac-by-birthday.html" class="nav-dropdown-item" role="menuitem"><span class="nav-item-icon" aria-hidden="true">✨</span><span class="nav-item-label">Zodiac Sign Finder</span></a>
+              <a href="blog/age-in-days.html" class="nav-dropdown-item" role="menuitem"><span class="nav-item-icon" aria-hidden="true">☀️</span><span class="nav-item-label">Days Lived Calculator</span></a>
+              <a href="index.html#features" class="nav-dropdown-item" role="menuitem"><span class="nav-item-icon" aria-hidden="true">🏆</span><span class="nav-item-label">Milestone Tracker</span></a>
             </div>
           </div>
           <a href="index.html#features">Features</a>
@@ -313,6 +318,25 @@
                   <!-- Populated dynamically based on chosen template -->
                 </div>
               </div>
+
+              <!-- 6. Output Size Selection -->
+              <div class="form-group">
+                <label id="poster-size-label">Output Dimensions &amp; Ratio</label>
+                <div class="size-selector-group" role="radiogroup" aria-labelledby="poster-size-label">
+                  <button type="button" class="size-option-btn active" role="radio" aria-checked="true" data-size="portrait" id="size-btn-portrait">
+                    <span>Portrait 4:5</span>
+                    <span class="size-subtext">1200×1500px</span>
+                  </button>
+                  <button type="button" class="size-option-btn" role="radio" aria-checked="false" data-size="story" id="size-btn-story">
+                    <span>Story 9:16</span>
+                    <span class="size-subtext">1080×1920px</span>
+                  </button>
+                  <button type="button" class="size-option-btn" role="radio" aria-checked="false" data-size="a4" id="size-btn-a4">
+                    <span>A4 Print</span>
+                    <span class="size-subtext">1240×1754px</span>
+                  </button>
+                </div>
+              </div>
             </form>
           </div>
 
@@ -324,11 +348,25 @@
                   <span class="status-dot"></span>
                   <span>Live Poster Preview</span>
                 </div>
-                <span class="aspect-pill">Portrait 4:5 (1200×1500)</span>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                  <button type="button" class="preview-zoom-btn" id="preview-zoom-btn" aria-label="Open poster preview in fullscreen zoom modal" title="Zoom / Fullscreen preview">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="15 3 21 3 21 9"></polyline>
+                      <polyline points="9 21 3 21 3 15"></polyline>
+                      <line x1="21" y1="3" x2="14" y2="10"></line>
+                      <line x1="3" y1="21" x2="10" y2="14"></line>
+                    </svg>
+                  </button>
+                  <span class="aspect-pill" id="poster-aspect-pill">Portrait 4:5 (1200×1500)</span>
+                </div>
               </div>
 
               <!-- Live Render Viewport -->
-              <div class="card-preview-viewport poster-preview-viewport" id="poster-preview-viewport" aria-label="Live preview of your customized personal age poster">
+              <div class="card-preview-viewport poster-preview-viewport ratio-portrait" id="poster-preview-viewport" aria-label="Live preview of your customized personal age poster">
+                <div class="sample-preview-badge" id="sample-preview-badge" role="status">
+                  <span aria-hidden="true">✨</span>
+                  <span>Sample Preview</span>
+                </div>
                 <div class="age-poster template-minimal-blue theme-cobalt" id="age-poster-render">
                   <!-- Decorative Background / Frame Layers -->
                   <div class="poster-bg-layer" aria-hidden="true"></div>
@@ -446,9 +484,88 @@
                 </svg>
                 <span>Zero tracking — generated 100% locally in your browser</span>
               </div>
+
+              <!-- Cross Link Card -->
+              <div class="cross-link-card" id="poster-cross-link-card">
+                <div class="cross-link-card-content">
+                  <span class="cross-link-icon" aria-hidden="true">💌</span>
+                  <div>
+                    <h3 class="cross-link-title">Make a birthday card for this person</h3>
+                    <p class="cross-link-desc">Celebrate with a personalized, high-resolution greeting card.</p>
+                  </div>
+                </div>
+                <a href="birthday-card-generator.html" class="cross-link-btn" id="poster-to-card-link">
+                  <span>Create Birthday Card →</span>
+                </a>
+              </div>
             </div>
           </div>
 
+        </div>
+      </section>
+
+      <!-- Sample Posters Gallery Section -->
+      <section class="sample-gallery-section" aria-labelledby="sample-posters-title">
+        <div class="sample-gallery-wrap">
+          <div class="sample-gallery-header">
+            <span class="kicker">Inspiration Gallery</span>
+            <h2 id="sample-posters-title">Sample Age Posters</h2>
+            <p>Explore popular curated design combinations. Tap any template to immediately load it into your generator.</p>
+          </div>
+
+          <div class="sample-cards-grid">
+            <article class="sample-card-item">
+              <div class="sample-thumb-wrap" style="background: linear-gradient(135deg, #1d4ed8, #0f172a); color: #ffffff;">
+                <div style="text-align: center; padding: 1rem;">
+                  <span style="font-size: 2.2rem; display: block; margin-bottom: 0.25rem;">💎</span>
+                  <strong style="font-size: 1.1rem; display: block;">Cobalt Minimal</strong>
+                  <span style="font-size: 0.78rem; opacity: 0.85;">25 Years • Taurus</span>
+                </div>
+              </div>
+              <h3>Cobalt Minimal</h3>
+              <p>Clean modern lines with high-contrast cobalt blue typography on bright porcelain.</p>
+              <button type="button" class="use-design-btn" data-apply-template="minimal-blue" data-apply-theme="cobalt">Use this design</button>
+            </article>
+
+            <article class="sample-card-item">
+              <div class="sample-thumb-wrap" style="background: linear-gradient(135deg, #090d16, #1e1b4b); color: #d4af37;">
+                <div style="text-align: center; padding: 1rem;">
+                  <span style="font-size: 2.2rem; display: block; margin-bottom: 0.25rem;">✨</span>
+                  <strong style="font-size: 1.1rem; display: block;">Noir &amp; Gold Luxury</strong>
+                  <span style="font-size: 0.78rem; opacity: 0.85;">30 Years • Leo</span>
+                </div>
+              </div>
+              <h3>Noir &amp; Gold</h3>
+              <p>Opulent pitch-black backdrop with radiant gold frames and metallic serif titles.</p>
+              <button type="button" class="use-design-btn" data-apply-template="luxury-dark" data-apply-theme="gold-noir">Use this design</button>
+            </article>
+
+            <article class="sample-card-item">
+              <div class="sample-thumb-wrap" style="background: linear-gradient(135deg, #ea580c, #db2777); color: #ffffff;">
+                <div style="text-align: center; padding: 1rem;">
+                  <span style="font-size: 2.2rem; display: block; margin-bottom: 0.25rem;">🎨</span>
+                  <strong style="font-size: 1.1rem; display: block;">Sunset Burst</strong>
+                  <span style="font-size: 0.78rem; opacity: 0.85;">21 Years • Gemini</span>
+                </div>
+              </div>
+              <h3>Sunset Burst</h3>
+              <p>Vibrant orange and pink gradient energy, ideal for milestone celebrations.</p>
+              <button type="button" class="use-design-btn" data-apply-template="colorful" data-apply-theme="sunset-burst">Use this design</button>
+            </article>
+
+            <article class="sample-card-item">
+              <div class="sample-thumb-wrap" style="background: linear-gradient(135deg, #fbfaf8, #e7e5e4); color: #292524;">
+                <div style="text-align: center; padding: 1rem;">
+                  <span style="font-size: 2.2rem; display: block; margin-bottom: 0.25rem;">🏛️</span>
+                  <strong style="font-size: 1.1rem; display: block;">Warm Sand Editorial</strong>
+                  <span style="font-size: 0.78rem; opacity: 0.85;">50 Years • Libra</span>
+                </div>
+              </div>
+              <h3>Editorial Warm Sand</h3>
+              <p>Classic bookish aesthetic with sophisticated Playfair Display serif typography.</p>
+              <button type="button" class="use-design-btn" data-apply-template="editorial" data-apply-theme="warm-sand">Use this design</button>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -627,13 +744,19 @@
               <span class="brand-mark" aria-hidden="true">M</span>
               <span class="brand-name">myagenow</span>
             </a>
-            <p class="footer-desc">Free, private and accurate age and birthday tools.</p>
+            <p class="footer-desc">Free, private and accurate age, date calculation, and milestone keepsake tools.</p>
+            <div class="footer-trust-line">🔒 Free, private, no sign-up</div>
           </div>
 
           <div class="footer-col">
             <span class="footer-col-title">Tools</span>
+            <a href="index.html">Age Calculator</a>
             <a href="age-poster-generator.html">Age Poster Generator</a>
             <a href="birthday-card-generator.html">Birthday Card Generator</a>
+            <a href="blog/how-many-days-until-my-birthday.html">Birthday Countdown Guide</a>
+            <a href="blog/zodiac-by-birthday.html">Zodiac Sign Finder Guide</a>
+            <a href="blog/age-in-days.html">Days Lived Calculator Guide</a>
+            <a href="index.html#features">Milestone Tracker</a>
           </div>
 
           <div class="footer-col">
@@ -657,5 +780,24 @@
         </div>
       </div>
     </footer>
+
+    <!-- Fullscreen Zoom Preview Modal -->
+    <div class="preview-modal-backdrop" id="preview-modal" role="dialog" aria-modal="true" aria-label="Fullscreen poster preview">
+      <div class="preview-modal-content">
+        <button type="button" class="preview-modal-close-btn" id="preview-modal-close-btn" aria-label="Close fullscreen preview">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+          <span>Close (Esc)</span>
+        </button>
+        <div class="card-preview-viewport preview-modal-viewport" id="modal-poster-viewport">
+          <!-- Cloned or synced live poster rendered here -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Toast Container -->
+    <div class="app-toast-container" id="app-toast-container" aria-live="polite"></div>
   </body>
 </html>

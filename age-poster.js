@@ -1,8 +1,8 @@
 /**
  * Age Poster Generator - Client-Side Interactive Engine
- * Provides real-time preview updates, 4 original templates with 3 color palettes each,
- * accurate chronological age calculation, high-resolution 1200×1500 Canvas 2D export,
- * Web Share API integration, and shareable URL query parameters.
+ * Provides real-time preview updates, 4 original templates with 5 color palettes each,
+ * accurate chronological age calculation, multi-ratio Canvas export (4:5, 9:16, A4),
+ * fullscreen zoom modal, sample preview indicator, cross-linking, and sample gallery integration.
  */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const posterColorPaletteContainer = document.getElementById('poster-color-palette-container');
 
   // --- Live Preview DOM Elements ---
+  const posterPreviewViewport = document.getElementById('poster-preview-viewport');
   const agePosterRender = document.getElementById('age-poster-render');
   const posterDecorations = document.getElementById('poster-decorations');
   const posterTitleVal = document.getElementById('poster-title-val');
@@ -29,6 +30,23 @@ document.addEventListener('DOMContentLoaded', function () {
   const posterZodiacVal = document.getElementById('poster-zodiac-val');
   const posterMilestoneCountdownVal = document.getElementById('poster-milestone-countdown-val');
   const posterDateStampVal = document.getElementById('poster-date-stamp-val');
+  const posterAspectPill = document.getElementById('poster-aspect-pill');
+  const samplePreviewBadge = document.getElementById('sample-preview-badge');
+
+  // --- Zoom Modal Elements ---
+  const previewZoomBtn = document.getElementById('preview-zoom-btn');
+  const previewModal = document.getElementById('preview-modal');
+  const previewModalCloseBtn = document.getElementById('preview-modal-close-btn');
+  const modalPosterViewport = document.getElementById('modal-poster-viewport');
+
+  // --- Cross-Link Link ---
+  const posterToCardLink = document.getElementById('poster-to-card-link');
+
+  // --- Toast Container ---
+  const appToastContainer = document.getElementById('app-toast-container');
+
+  // --- Size Selector Buttons ---
+  const sizeOptionButtons = document.querySelectorAll('.size-option-btn');
 
   // --- Action Buttons ---
   const downloadPosterPngBtn = document.getElementById('download-poster-png-btn');
@@ -44,6 +62,21 @@ document.addEventListener('DOMContentLoaded', function () {
   const numberFormatter = new Intl.NumberFormat('en-US');
   function formatNumber(val) {
     return typeof val === 'number' ? numberFormatter.format(val) : val;
+  }
+
+  // Toast helper
+  function showToast(message, type = 'success') {
+    if (!appToastContainer) return;
+    const toast = document.createElement('div');
+    toast.className = `app-toast toast-${type}`;
+    toast.textContent = message;
+    appToastContainer.appendChild(toast);
+    setTimeout(() => {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateY(8px)';
+      toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+      setTimeout(() => toast.remove(), 260);
+    }, 2400);
   }
 
   // Constants
@@ -98,7 +131,14 @@ document.addEventListener('DOMContentLoaded', function () {
     return day < ZODIAC_CUTOFFS[month] ? entry.before : entry.after;
   }
 
-  // --- Templates & Color Palettes Configuration ---
+  // Size Specifications
+  const SIZE_CONFIG = {
+    portrait: { label: 'Portrait 4:5', width: 1200, height: 1500, ratioClass: 'ratio-portrait', pill: 'Portrait 4:5 (1200×1500)' },
+    story: { label: 'Story 9:16', width: 1080, height: 1920, ratioClass: 'ratio-story', pill: 'Story 9:16 (1080×1920)' },
+    a4: { label: 'A4 Print', width: 1240, height: 1754, ratioClass: 'ratio-a4', pill: 'A4 Print (1240×1754)' }
+  };
+
+  // --- Templates & Color Palettes Configuration (5 per template) ---
   const TEMPLATE_CONFIG = {
     'minimal-blue': {
       name: 'Minimal Blue',
@@ -144,6 +184,32 @@ document.addEventListener('DOMContentLoaded', function () {
           text: '#1e1b4b',
           statCardBg: '#ede9fe',
           statCardBorder: '#c4b5fd'
+        },
+        {
+          id: 'sky-frost',
+          label: 'Sky Frost',
+          primary: '#0369a1',
+          secondary: '#0ea5e9',
+          accent: '#38bdf8',
+          bg: '#f0fdfa',
+          cardBg: '#ffffff',
+          border: '#bbf7d0',
+          text: '#0c4a6e',
+          statCardBg: '#e0f2fe',
+          statCardBorder: '#7dd3fc'
+        },
+        {
+          id: 'slate-ice',
+          label: 'Slate Ice',
+          primary: '#334155',
+          secondary: '#475569',
+          accent: '#2563eb',
+          bg: '#f1f5f9',
+          cardBg: '#ffffff',
+          border: '#cbd5e1',
+          text: '#0f172a',
+          statCardBg: '#f8fafc',
+          statCardBorder: '#94a3b8'
         }
       ]
     },
@@ -191,6 +257,32 @@ document.addEventListener('DOMContentLoaded', function () {
           text: '#faf5ff',
           statCardBg: 'rgba(236, 199, 101, 0.08)',
           statCardBorder: 'rgba(201, 152, 54, 0.4)'
+        },
+        {
+          id: 'ruby-noir',
+          label: 'Ruby & Gold',
+          primary: '#f59e0b',
+          secondary: '#f87171',
+          accent: '#ef4444',
+          bg: '#1a0507',
+          cardBg: '#2d0c11',
+          border: '#d97706',
+          text: '#fff1f2',
+          statCardBg: 'rgba(245, 158, 11, 0.09)',
+          statCardBorder: 'rgba(217, 119, 6, 0.4)'
+        },
+        {
+          id: 'sapphire-noir',
+          label: 'Sapphire & Gold',
+          primary: '#fbbf24',
+          secondary: '#60a5fa',
+          accent: '#3b82f6',
+          bg: '#040b19',
+          cardBg: '#0c1a35',
+          border: '#d97706',
+          text: '#eff6ff',
+          statCardBg: 'rgba(251, 191, 36, 0.09)',
+          statCardBorder: 'rgba(217, 119, 6, 0.4)'
         }
       ]
     },
@@ -238,6 +330,32 @@ document.addEventListener('DOMContentLoaded', function () {
           text: '#0f172a',
           statCardBg: '#e6fffa',
           statCardBorder: '#99f6e4'
+        },
+        {
+          id: 'lime-punch',
+          label: 'Lime & Teal',
+          primary: '#059669',
+          secondary: '#65a30d',
+          accent: '#14b8a6',
+          bg: '#f7fee7',
+          cardBg: '#ffffff',
+          border: '#bef264',
+          text: '#14532d',
+          statCardBg: '#ecfccb',
+          statCardBorder: '#a3e635'
+        },
+        {
+          id: 'berry-crush',
+          label: 'Berry Crush',
+          primary: '#be185d',
+          secondary: '#a21caf',
+          accent: '#f43f5e',
+          bg: '#fff1f2',
+          cardBg: '#ffffff',
+          border: '#fbcfe8',
+          text: '#4c0519',
+          statCardBg: '#fce7f3',
+          statCardBorder: '#f472b6'
         }
       ]
     },
@@ -285,6 +403,32 @@ document.addEventListener('DOMContentLoaded', function () {
           text: '#292524',
           statCardBg: '#ffedd5',
           statCardBorder: '#fdba74'
+        },
+        {
+          id: 'parchment',
+          label: 'Antique Parchment',
+          primary: '#3b2f2f',
+          secondary: '#5c4033',
+          accent: '#8b5a2b',
+          bg: '#faf6ee',
+          cardBg: '#ffffff',
+          border: '#e8dcce',
+          text: '#2c1e19',
+          statCardBg: '#f5ede3',
+          statCardBorder: '#d8c2ad'
+        },
+        {
+          id: 'slate-monochrome',
+          label: 'Charcoal & Bone',
+          primary: '#18181b',
+          secondary: '#52525b',
+          accent: '#71717a',
+          bg: '#fafafa',
+          cardBg: '#ffffff',
+          border: '#e4e4e7',
+          text: '#09090b',
+          statCardBg: '#f4f4f5',
+          statCardBorder: '#d4d4d8'
         }
       ]
     }
@@ -296,8 +440,20 @@ document.addEventListener('DOMContentLoaded', function () {
     dob: '1998-05-15',
     title: 'LIFE IN NUMBERS',
     template: 'minimal-blue',
-    colorId: 'cobalt'
+    colorId: 'cobalt',
+    size: 'portrait',
+    isSample: true
   };
+
+  // Dismiss sample badge upon user typing/customization
+  function userEditedInput() {
+    if (state.isSample) {
+      state.isSample = false;
+      if (samplePreviewBadge) {
+        samplePreviewBadge.classList.add('hidden');
+      }
+    }
+  }
 
   // Safe Date Parser
   function parseISODate(isoStr) {
@@ -329,7 +485,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // Next Landmark Milestone Calculator
   function calculateNextMilestone(birthYear, currentAgeYears, targetUtc, birthMonth, birthDay) {
-    // Find next landmark milestone age > currentAgeYears
     let nextMilestoneAge = null;
     for (let i = 0; i < LANDMARK_MILESTONES.length; i++) {
       if (LANDMARK_MILESTONES[i] > currentAgeYears) {
@@ -338,7 +493,6 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
 
-    // If already beyond 100, step in increments of 5
     if (nextMilestoneAge === null) {
       nextMilestoneAge = Math.floor(currentAgeYears / 5) * 5 + 5;
     }
@@ -493,6 +647,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
       btn.addEventListener('click', function () {
         state.colorId = palette.id;
+        userEditedInput();
         updatePaletteSelectionUI();
         updatePosterPreview();
         updateShareableURL();
@@ -510,6 +665,29 @@ document.addEventListener('DOMContentLoaded', function () {
       btn.classList.toggle('active', isSelected);
       btn.setAttribute('aria-checked', String(isSelected));
     });
+  }
+
+  // Update Aspect Ratio Viewport Classes
+  function updateSizeSelectionUI() {
+    sizeOptionButtons.forEach(btn => {
+      const isCur = btn.getAttribute('data-size') === state.size;
+      btn.classList.toggle('active', isCur);
+      btn.setAttribute('aria-checked', String(isCur));
+    });
+
+    const sz = SIZE_CONFIG[state.size] || SIZE_CONFIG.portrait;
+    if (posterAspectPill) {
+      posterAspectPill.textContent = sz.pill;
+    }
+
+    if (posterPreviewViewport) {
+      posterPreviewViewport.classList.remove('ratio-portrait', 'ratio-story', 'ratio-a4');
+      posterPreviewViewport.classList.add(sz.ratioClass);
+    }
+    if (modalPosterViewport) {
+      modalPosterViewport.classList.remove('ratio-portrait', 'ratio-story', 'ratio-a4');
+      modalPosterViewport.classList.add(sz.ratioClass);
+    }
   }
 
   // Update Poster Preview DOM
@@ -620,10 +798,21 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Update Template Specific Decorations
     updateDecorationsDOM(state.template, currentPalette);
+
+    // Update Cross-Link URL with current person's name & dob
+    if (posterToCardLink) {
+      const q = new URLSearchParams();
+      if (state.name && state.name.trim()) q.set('name', state.name.trim());
+      if (state.dob && state.dob.trim()) q.set('dob', state.dob.trim());
+      posterToCardLink.href = `birthday-card-generator.html${q.toString() ? '?' + q.toString() : ''}`;
+    }
+
+    // If modal is open, sync modal clone
+    if (previewModal && previewModal.classList.contains('is-open') && modalPosterViewport) {
+      modalPosterViewport.replaceChildren(agePosterRender.cloneNode(true));
+    }
   }
 
-  // ⚡ Optimization: Track currently rendered decoration template to prevent clearing and rebuilding
-  // decorative DOM nodes and triggering reflow/layout recalculations on every keystroke input event.
   let renderedPosterTemplate = null;
 
   function updateDecorationsDOM(templateKey, palette) {
@@ -661,8 +850,6 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // --- Update Shareable URL Query Parameters ---
-  // ⚡ Optimization: Debounce URL history serialization on text input events to prevent synchronous
-  // URLSearchParams allocations and window.history.replaceState() calls on every single keystroke.
   let updateUrlDebounceTimer = null;
 
   function updateShareableURL() {
@@ -672,28 +859,23 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     const params = new URLSearchParams();
-    if (state.name && state.name.trim() !== 'Alex') {
-      params.set('name', state.name.trim());
-    } else if (state.name) {
+    if (state.name) {
       params.set('name', state.name.trim());
     }
-
-    if (state.dob && state.dob !== '1998-05-15') {
-      params.set('dob', state.dob);
-    } else if (state.dob) {
+    if (state.dob) {
       params.set('dob', state.dob);
     }
-
     if (state.title && state.title.trim() !== 'LIFE IN NUMBERS') {
       params.set('title', state.title.trim());
     }
-
     if (state.template && state.template !== 'minimal-blue') {
       params.set('tpl', state.template);
     }
-
     if (state.colorId) {
       params.set('theme', state.colorId);
+    }
+    if (state.size && state.size !== 'portrait') {
+      params.set('size', state.size);
     }
 
     const queryStr = params.toString();
@@ -716,27 +898,37 @@ document.addEventListener('DOMContentLoaded', function () {
     const paramTitle = params.get('title');
     const paramTpl = params.get('tpl');
     const paramTheme = params.get('theme');
+    const paramSize = params.get('size');
 
     if (paramName !== null) {
       state.name = paramName.slice(0, 50);
       if (posterNameInput) posterNameInput.value = state.name;
+      state.isSample = false;
+      if (samplePreviewBadge) samplePreviewBadge.classList.add('hidden');
     }
 
     if (paramDob && parseISODate(paramDob)) {
       state.dob = paramDob;
       if (posterDobInput) posterDobInput.value = state.dob;
+      state.isSample = false;
+      if (samplePreviewBadge) samplePreviewBadge.classList.add('hidden');
     }
 
     if (paramTitle !== null) {
       state.title = paramTitle.slice(0, 40);
       if (posterTitleInput) posterTitleInput.value = state.title;
+      state.isSample = false;
+      if (samplePreviewBadge) samplePreviewBadge.classList.add('hidden');
     }
 
     if (paramTpl && TEMPLATE_CONFIG[paramTpl]) {
       state.template = paramTpl;
     }
 
-    // 🔒 Security: Validate and sanitize theme against the resolved template's allowed palettes to prevent class attribute pollution or unexpected theme state
+    if (paramSize && SIZE_CONFIG[paramSize]) {
+      state.size = paramSize;
+    }
+
     const currentTemplateConfig = TEMPLATE_CONFIG[state.template];
     if (paramTheme && currentTemplateConfig && currentTemplateConfig.palettes) {
       const isValidTheme = currentTemplateConfig.palettes.some(p => p.id === paramTheme);
@@ -758,19 +950,21 @@ document.addEventListener('DOMContentLoaded', function () {
       btn.classList.toggle('active', isCur);
       btn.setAttribute('aria-checked', String(isCur));
     });
+
+    updateSizeSelectionUI();
   }
 
   // --- Input Event Handlers ---
   if (posterNameInput) {
     posterNameInput.addEventListener('input', function () {
       state.name = posterNameInput.value;
+      userEditedInput();
       updatePosterPreview();
       debouncedUpdateShareableURL();
     });
   }
 
   if (posterDobInput) {
-    // Set max to today
     const now = new Date();
     const m = String(now.getMonth() + 1).padStart(2, '0');
     const d = String(now.getDate()).padStart(2, '0');
@@ -779,6 +973,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     posterDobInput.addEventListener('input', function () {
       state.dob = posterDobInput.value;
+      userEditedInput();
       updatePosterPreview();
       debouncedUpdateShareableURL();
     });
@@ -792,6 +987,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (posterTitleInput) {
     posterTitleInput.addEventListener('input', function () {
       state.title = posterTitleInput.value;
+      userEditedInput();
       updatePosterPreview();
       debouncedUpdateShareableURL();
     });
@@ -818,6 +1014,18 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 
+  // Size Selector Click Handling
+  sizeOptionButtons.forEach(btn => {
+    btn.addEventListener('click', function () {
+      const selectedSize = btn.getAttribute('data-size');
+      if (!selectedSize || !SIZE_CONFIG[selectedSize]) return;
+
+      state.size = selectedSize;
+      updateSizeSelectionUI();
+      updateShareableURL();
+    });
+  });
+
   // Reset Button
   if (posterResetBtn) {
     posterResetBtn.addEventListener('click', function () {
@@ -826,8 +1034,11 @@ document.addEventListener('DOMContentLoaded', function () {
       state.title = 'LIFE IN NUMBERS';
       state.template = 'minimal-blue';
       state.colorId = 'cobalt';
+      state.size = 'portrait';
+      state.isSample = true;
       renderedPosterTemplate = null;
 
+      if (samplePreviewBadge) samplePreviewBadge.classList.remove('hidden');
       if (posterNameInput) posterNameInput.value = state.name;
       if (posterDobInput) posterDobInput.value = state.dob;
       if (posterTitleInput) posterTitleInput.value = state.title;
@@ -838,12 +1049,80 @@ document.addEventListener('DOMContentLoaded', function () {
         b.setAttribute('aria-checked', String(isMin));
       });
 
+      updateSizeSelectionUI();
       renderColorPalettes();
       updatePosterPreview();
       updateShareableURL();
+      showToast('Reset to sample poster data');
       if (posterNameInput) posterNameInput.focus();
     });
   }
+
+  // Zoom / Fullscreen Modal Logic
+  if (previewZoomBtn && previewModal) {
+    previewZoomBtn.addEventListener('click', function () {
+      if (!modalPosterViewport || !agePosterRender) return;
+      modalPosterViewport.replaceChildren(agePosterRender.cloneNode(true));
+      previewModal.classList.add('is-open');
+      if (previewModalCloseBtn) previewModalCloseBtn.focus();
+    });
+  }
+
+  function closeZoomModal() {
+    if (previewModal && previewModal.classList.contains('is-open')) {
+      previewModal.classList.remove('is-open');
+      if (previewZoomBtn) previewZoomBtn.focus();
+    }
+  }
+
+  if (previewModalCloseBtn) {
+    previewModalCloseBtn.addEventListener('click', closeZoomModal);
+  }
+
+  if (previewModal) {
+    previewModal.addEventListener('click', function (e) {
+      if (e.target === previewModal) {
+        closeZoomModal();
+      }
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && previewModal && previewModal.classList.contains('is-open')) {
+      closeZoomModal();
+    }
+  });
+
+  // Sample Gallery "Use this design" buttons
+  const useDesignButtons = document.querySelectorAll('.use-design-btn');
+  useDesignButtons.forEach(btn => {
+    btn.addEventListener('click', function () {
+      const applyTpl = btn.getAttribute('data-apply-template');
+      const applyTheme = btn.getAttribute('data-apply-theme');
+
+      if (applyTpl && TEMPLATE_CONFIG[applyTpl]) {
+        state.template = applyTpl;
+        state.colorId = applyTheme || TEMPLATE_CONFIG[applyTpl].palettes[0].id;
+
+        templateButtons.forEach(b => {
+          const isCurrent = b.getAttribute('data-template') === state.template;
+          b.classList.toggle('active', isCurrent);
+          b.setAttribute('aria-checked', String(isCurrent));
+        });
+
+        renderColorPalettes();
+        updatePosterPreview();
+        updateShareableURL();
+
+        // Scroll back up to generator smoothly
+        const workspace = document.querySelector('.generator-workspace');
+        if (workspace) {
+          workspace.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        showToast(`Loaded ${TEMPLATE_CONFIG[applyTpl].name} template!`);
+      }
+    });
+  });
 
   // Print Poster
   if (printPosterBtn) {
@@ -864,6 +1143,7 @@ document.addEventListener('DOMContentLoaded', function () {
         copyPosterLinkBtn.textContent = '✓ Link Copied!';
         copyPosterLinkBtn.classList.add('is-success');
         if (posterActionStatus) posterActionStatus.textContent = 'Shareable poster link copied to clipboard';
+        showToast('✓ Shareable poster link copied to clipboard!');
 
         setTimeout(() => {
           copyPosterLinkBtn.replaceChildren(...origNodes);
@@ -877,7 +1157,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // --- High-Resolution 1200×1500 Canvas Renderer ---
+  // --- Dynamic Multi-Resolution Canvas Renderer ---
   function renderPosterToCanvas() {
     const parsedDob = parseISODate(state.dob);
     if (!parsedDob) return null;
@@ -889,11 +1169,16 @@ document.addEventListener('DOMContentLoaded', function () {
       return null;
     }
 
+    const sz = SIZE_CONFIG[state.size] || SIZE_CONFIG.portrait;
     const canvas = document.createElement('canvas');
-    canvas.width = 1200;
-    canvas.height = 1500;
+    canvas.width = sz.width;
+    canvas.height = sz.height;
     const ctx = canvas.getContext('2d');
     if (!ctx) return null;
+
+    const W = sz.width;
+    const H = sz.height;
+    const centerX = W / 2;
 
     const tplConfig = TEMPLATE_CONFIG[state.template];
     const palette = tplConfig.palettes.find(p => p.id === state.colorId) || tplConfig.palettes[0];
@@ -918,7 +1203,6 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
 
-    // Helper: Draw Text with Font Resizing for long titles or names
     function drawFitText(text, x, y, maxWidth, initialSize, fontName, weight = '700', fillStyle = '#000', align = 'center') {
       let fontSize = initialSize;
       ctx.textAlign = align;
@@ -934,33 +1218,31 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // 1. Draw Canvas Background
     if (state.template === 'luxury-dark') {
-      const grad = ctx.createLinearGradient(0, 0, 1200, 1500);
+      const grad = ctx.createLinearGradient(0, 0, W, H);
       grad.addColorStop(0, palette.bg);
       grad.addColorStop(0.5, palette.cardBg);
       grad.addColorStop(1, palette.bg);
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 1200, 1500);
+      ctx.fillRect(0, 0, W, H);
 
-      // Fine metallic ray lines
       ctx.save();
       ctx.strokeStyle = 'rgba(212, 175, 55, 0.07)';
       ctx.lineWidth = 1.5;
-      for (let i = 0; i < 1200; i += 75) {
+      for (let i = 0; i < W; i += 75) {
         ctx.beginPath();
         ctx.moveTo(i, 0);
-        ctx.lineTo(1200 - i, 1500);
+        ctx.lineTo(W - i, H);
         ctx.stroke();
       }
       ctx.restore();
     } else if (state.template === 'colorful') {
-      const grad = ctx.createLinearGradient(0, 0, 1200, 1500);
+      const grad = ctx.createLinearGradient(0, 0, W, H);
       grad.addColorStop(0, palette.bg);
       grad.addColorStop(0.5, '#ffffff');
       grad.addColorStop(1, palette.bg);
       ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 1200, 1500);
+      ctx.fillRect(0, 0, W, H);
 
-      // Soft decorative circles
       ctx.save();
       ctx.fillStyle = `${palette.accent}15`;
       ctx.beginPath();
@@ -968,33 +1250,30 @@ document.addEventListener('DOMContentLoaded', function () {
       ctx.fill();
       ctx.fillStyle = `${palette.secondary}12`;
       ctx.beginPath();
-      ctx.arc(1050, 1320, 260, 0, Math.PI * 2);
+      ctx.arc(W - 150, H - 180, 260, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     } else if (state.template === 'editorial') {
       ctx.fillStyle = palette.bg;
-      ctx.fillRect(0, 0, 1200, 1500);
+      ctx.fillRect(0, 0, W, H);
 
-      // Elegant parchment texture border lines
       ctx.strokeStyle = `${palette.accent}25`;
       ctx.lineWidth = 1;
-      ctx.strokeRect(30, 30, 1140, 1440);
+      ctx.strokeRect(30, 30, W - 60, H - 60);
     } else {
-      // Minimal Blue
       ctx.fillStyle = palette.bg;
-      ctx.fillRect(0, 0, 1200, 1500);
+      ctx.fillRect(0, 0, W, H);
     }
 
     // 2. Poster Outer Card / Inner Frame
     const margin = 48;
-    const posterW = 1200 - (margin * 2);
-    const posterH = 1500 - (margin * 2);
+    const posterW = W - (margin * 2);
+    const posterH = H - (margin * 2);
 
     if (state.template === 'luxury-dark') {
       drawRoundedRect(margin, margin, posterW, posterH, 24, palette.cardBg, palette.border, 4);
       drawRoundedRect(margin + 20, margin + 20, posterW - 40, posterH - 40, 16, null, 'rgba(212, 175, 55, 0.45)', 2);
 
-      // Corner diamonds
       const corners = [
         [margin + 20, margin + 20],
         [margin + posterW - 20, margin + 20],
@@ -1008,10 +1287,9 @@ document.addEventListener('DOMContentLoaded', function () {
         ctx.fill();
       });
 
-      // Starburst top decoration
       ctx.font = '36px "Cinzel", Georgia, serif';
       ctx.textAlign = 'center';
-      ctx.fillText('✦', 600, 125);
+      ctx.fillText('✦', centerX, margin + 65);
     } else if (state.template === 'colorful') {
       drawRoundedRect(margin, margin, posterW, posterH, 32, '#ffffff', palette.border, 5);
       drawRoundedRect(margin + 16, margin + 16, posterW - 32, posterH - 32, 24, null, `${palette.primary}25`, 2);
@@ -1019,99 +1297,74 @@ document.addEventListener('DOMContentLoaded', function () {
       drawRoundedRect(margin, margin, posterW, posterH, 16, palette.cardBg, palette.border, 2);
       drawRoundedRect(margin + 18, margin + 18, posterW - 36, posterH - 36, 12, null, `${palette.accent}40`, 1.5);
     } else {
-      // Minimal Blue
       drawRoundedRect(margin, margin, posterW, posterH, 24, '#ffffff', palette.border, 3);
       drawRoundedRect(margin + 16, margin + 16, posterW - 32, posterH - 32, 18, null, `${palette.primary}20`, 1.5);
     }
 
-    // 3. Top Header Bar
+    // Relative vertical layout positioning based on canvas height
+    const scaleY = H / 1500;
+    const contentTop = margin + (60 * scaleY);
+
     ctx.textAlign = 'center';
 
     // Kicker
     ctx.font = '700 22px "Plus Jakarta Sans", sans-serif';
     ctx.letterSpacing = '5px';
     ctx.fillStyle = palette.accent;
-    ctx.fillText(tplConfig.kicker, 600, 180);
+    ctx.fillText(tplConfig.kicker, centerX, contentTop + 40);
     ctx.letterSpacing = '0px';
 
     // Poster Title
     const titleText = (state.title && state.title.trim()) ? state.title.trim() : 'LIFE IN NUMBERS';
-    if (state.template === 'luxury-dark') {
-      drawFitText(titleText, 600, 270, 960, 68, '"Cinzel", Georgia, serif', '800', palette.primary);
-    } else if (state.template === 'editorial') {
-      drawFitText(titleText, 600, 270, 960, 72, '"Playfair Display", Georgia, serif', '800', palette.primary);
-    } else if (state.template === 'colorful') {
-      drawFitText(titleText, 600, 270, 960, 68, '"Space Grotesk", sans-serif', '800', palette.primary);
-    } else {
-      drawFitText(titleText, 600, 270, 960, 68, '"Plus Jakarta Sans", sans-serif', '800', palette.primary);
-    }
+    const fontH = state.template === 'luxury-dark' ? '"Cinzel", Georgia, serif' :
+                  state.template === 'editorial' ? '"Playfair Display", Georgia, serif' :
+                  state.template === 'colorful' ? '"Space Grotesk", sans-serif' : '"Plus Jakarta Sans", sans-serif';
+    drawFitText(titleText, centerX, contentTop + 120, posterW - 120, 68, fontH, '800', palette.primary);
 
     // Subtitle (Name)
     const nameText = (state.name && state.name.trim()) ? `A Celebration of ${state.name.trim()}` : 'A Celebration of Life';
-    if (state.template === 'editorial') {
-      drawFitText(nameText, 600, 330, 880, 32, '"Playfair Display", Georgia, serif', 'italic 600', palette.secondary);
-    } else {
-      drawFitText(nameText, 600, 330, 880, 28, '"Plus Jakarta Sans", sans-serif', '600', palette.secondary);
-    }
+    const fontSub = state.template === 'editorial' ? '"Playfair Display", Georgia, serif' : '"Plus Jakarta Sans", sans-serif';
+    const weightSub = state.template === 'editorial' ? 'italic 600' : '600';
+    drawFitText(nameText, centerX, contentTop + 180, posterW - 160, 30, fontSub, weightSub, palette.secondary);
 
-    // Decorative Horizontal Divider
+    // Horizontal Divider
     ctx.strokeStyle = palette.border;
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(350, 375);
-    ctx.lineTo(850, 375);
+    ctx.moveTo(centerX - 250, contentTop + 225);
+    ctx.lineTo(centerX + 250, contentTop + 225);
     ctx.stroke();
 
     // 4. Hero Age Section
+    const ageSectionY = contentTop + (250 * scaleY) + 30;
     ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';
     ctx.letterSpacing = '6px';
     ctx.fillStyle = palette.accent;
-    ctx.fillText('CHRONOLOGICAL AGE', 600, 425);
+    ctx.fillText('CHRONOLOGICAL AGE', centerX, ageSectionY + 30);
     ctx.letterSpacing = '0px';
 
-    // Prominent Hero Years
+    // Large Hero Years
     const yearsStr = String(metrics.years);
-    if (state.template === 'luxury-dark') {
-      ctx.font = '900 190px "Cinzel", Georgia, serif';
-      ctx.fillStyle = palette.primary;
-    } else if (state.template === 'editorial') {
-      ctx.font = '800 200px "Playfair Display", Georgia, serif';
-      ctx.fillStyle = palette.primary;
-    } else if (state.template === 'colorful') {
-      ctx.font = '800 200px "Space Grotesk", sans-serif';
-      ctx.fillStyle = palette.primary;
-    } else {
-      ctx.font = '800 200px "Plus Jakarta Sans", sans-serif';
-      ctx.fillStyle = palette.primary;
-    }
-    ctx.fillText(yearsStr, 600, 610);
+    ctx.font = `800 ${Math.round(190 * Math.min(1, scaleY))}px ${fontH}`;
+    ctx.fillStyle = palette.primary;
+    ctx.fillText(yearsStr, centerX, ageSectionY + (200 * scaleY));
 
     // Units subtitle
     const unitsStr = `YEARS • ${metrics.months} MONTHS • ${metrics.days} DAYS`;
-    ctx.font = '800 28px "Plus Jakarta Sans", sans-serif';
+    ctx.font = '800 26px "Plus Jakarta Sans", sans-serif';
     ctx.letterSpacing = '3px';
     ctx.fillStyle = palette.secondary;
-    ctx.fillText(unitsStr, 600, 675);
+    ctx.fillText(unitsStr, centerX, ageSectionY + (260 * scaleY));
     ctx.letterSpacing = '0px';
 
     // 5. Highlight Strip (Next Birthday & Milestone)
-    const stripY = 725;
-    const stripW = 960;
+    const stripW = Math.min(posterW - 80, 960);
     const stripH = 110;
-    const stripX = 600 - (stripW / 2);
+    const stripX = centerX - (stripW / 2);
+    const stripY = ageSectionY + (320 * scaleY);
 
-    drawRoundedRect(
-      stripX,
-      stripY,
-      stripW,
-      stripH,
-      20,
-      palette.statCardBg,
-      palette.statCardBorder,
-      2
-    );
+    drawRoundedRect(stripX, stripY, stripW, stripH, 20, palette.statCardBg, palette.statCardBorder, 2);
 
-    // Left Item: Next Birthday
     const leftCenterX = stripX + (stripW / 4);
     ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
     ctx.letterSpacing = '3px';
@@ -1123,15 +1376,13 @@ document.addEventListener('DOMContentLoaded', function () {
     ctx.fillStyle = palette.text;
     ctx.fillText(metrics.nextBdayText, leftCenterX, stripY + 84);
 
-    // Divider Line
     ctx.strokeStyle = palette.statCardBorder;
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(600, stripY + 20);
-    ctx.lineTo(600, stripY + stripH - 20);
+    ctx.moveTo(centerX, stripY + 20);
+    ctx.lineTo(centerX, stripY + stripH - 20);
     ctx.stroke();
 
-    // Right Item: Next Milestone
     const rightCenterX = stripX + (3 * stripW / 4);
     ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
     ctx.letterSpacing = '3px';
@@ -1144,15 +1395,14 @@ document.addEventListener('DOMContentLoaded', function () {
     ctx.fillText(`${metrics.milestone.age}th Birthday`, rightCenterX, stripY + 84);
 
     // 6. Statistics Grid (4 Cards: 2 rows x 2 cols)
-    const gridY = 875;
-    const cardW = 465;
-    const cardH = 180;
-    const gapX = 30;
-    const gapY = 24;
+    const gapX = 24;
+    const gapY = Math.round(20 * scaleY);
+    const cardW = (stripW - gapX) / 2;
+    const cardH = Math.round(180 * scaleY);
+    const gridY = stripY + stripH + (30 * scaleY);
 
-    const col1X = 600 - (stripW / 2);
+    const col1X = stripX;
     const col2X = col1X + cardW + gapX;
-
     const row1Y = gridY;
     const row2Y = gridY + cardH + gapY;
 
@@ -1164,35 +1414,22 @@ document.addEventListener('DOMContentLoaded', function () {
     ];
 
     statItems.forEach(item => {
-      drawRoundedRect(
-        item.x,
-        item.y,
-        cardW,
-        cardH,
-        20,
-        palette.statCardBg,
-        palette.statCardBorder,
-        1.5
-      );
-
+      drawRoundedRect(item.x, item.y, cardW, cardH, 20, palette.statCardBg, palette.statCardBorder, 1.5);
       const cx = item.x + (cardW / 2);
 
-      // Stat Value
-      ctx.fillStyle = palette.primary;
-      drawFitText(item.num, cx, item.y + 85, cardW - 40, 48, '"Plus Jakarta Sans", sans-serif', '800', palette.primary);
+      drawFitText(item.num, cx, item.y + (cardH * 0.5), cardW - 30, 46, '"Plus Jakarta Sans", sans-serif', '800', palette.primary);
 
-      // Stat Label
-      ctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
+      ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
       ctx.letterSpacing = '3px';
       ctx.fillStyle = palette.accent;
-      ctx.fillText(item.label, cx, item.y + 130);
+      ctx.fillText(item.label, cx, item.y + (cardH * 0.78));
       ctx.letterSpacing = '0px';
     });
 
     // 7. Footer Stamp & Brand
     ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
     ctx.fillStyle = state.template === 'luxury-dark' ? 'rgba(212, 175, 55, 0.7)' : 'rgba(100, 116, 139, 0.85)';
-    ctx.fillText(`Born ${metrics.formattedBirthDate} • myagenow.today`, 600, 1360);
+    ctx.fillText(`Born ${metrics.formattedBirthDate} • myagenow.today`, centerX, H - margin - 35);
 
     return canvas;
   }
@@ -1200,80 +1437,93 @@ document.addEventListener('DOMContentLoaded', function () {
   // --- Download PNG Action ---
   if (downloadPosterPngBtn) {
     downloadPosterPngBtn.addEventListener('click', function () {
-      const canvas = renderPosterToCanvas();
-      if (!canvas) {
-        showPosterError('Please check your date of birth input.');
-        return;
-      }
+      downloadPosterPngBtn.disabled = true;
+      const originalText = downloadPosterPngBtn.innerHTML;
+      downloadPosterPngBtn.innerHTML = `<span>Rendering PNG...</span>`;
 
-      const cleanName = (state.name || 'personal').toLowerCase().replace(/[^a-z0-9]/g, '-');
-      const filename = `myagenow-age-poster-${cleanName}.png`;
+      setTimeout(() => {
+        const canvas = renderPosterToCanvas();
+        if (!canvas) {
+          showPosterError('Please check your date of birth input.');
+          downloadPosterPngBtn.disabled = false;
+          downloadPosterPngBtn.innerHTML = originalText;
+          return;
+        }
 
-      canvas.toBlob(function (blob) {
-        if (!blob) return;
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        const cleanName = (state.name || 'personal').toLowerCase().replace(/[^a-z0-9]/g, '-');
+        const filename = `myagenow-age-poster-${cleanName}-${state.size}.png`;
 
-        // Visual feedback
-        const origNodes = Array.from(downloadPosterPngBtn.childNodes).map(n => n.cloneNode(true));
-        const origLabel = downloadPosterPngBtn.getAttribute('aria-label') || 'Download high-res PNG';
+        canvas.toBlob(function (blob) {
+          downloadPosterPngBtn.disabled = false;
+          downloadPosterPngBtn.innerHTML = originalText;
 
-        downloadPosterPngBtn.textContent = '✓ Poster Downloaded!';
-        downloadPosterPngBtn.classList.add('is-success');
-        if (posterActionStatus) posterActionStatus.textContent = 'High-resolution age poster PNG downloaded';
+          if (!blob) return;
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-        setTimeout(() => {
-          downloadPosterPngBtn.replaceChildren(...origNodes);
-          downloadPosterPngBtn.setAttribute('aria-label', origLabel);
-          downloadPosterPngBtn.classList.remove('is-success');
-          if (posterActionStatus) posterActionStatus.textContent = '';
-        }, 2500);
-      }, 'image/png');
+          downloadPosterPngBtn.classList.add('is-success');
+          if (posterActionStatus) posterActionStatus.textContent = 'High-resolution age poster PNG downloaded';
+          showToast(`✓ Downloaded ${filename}!`);
+
+          setTimeout(() => {
+            downloadPosterPngBtn.classList.remove('is-success');
+            if (posterActionStatus) posterActionStatus.textContent = '';
+          }, 2500);
+        }, 'image/png');
+      }, 50);
     });
   }
 
   // --- Share Poster Action ---
   if (sharePosterBtn) {
     sharePosterBtn.addEventListener('click', function () {
-      const canvas = renderPosterToCanvas();
-      if (!canvas) {
-        showPosterError('Please check your date of birth input.');
-        return;
-      }
+      sharePosterBtn.disabled = true;
+      const originalText = sharePosterBtn.innerHTML;
+      sharePosterBtn.innerHTML = `<span>Preparing...</span>`;
 
-      const cleanName = (state.name || 'personal').toLowerCase().replace(/[^a-z0-9]/g, '-');
-      const filename = `myagenow-age-poster-${cleanName}.png`;
+      setTimeout(() => {
+        const canvas = renderPosterToCanvas();
+        sharePosterBtn.disabled = false;
+        sharePosterBtn.innerHTML = originalText;
 
-      canvas.toBlob(function (blob) {
-        if (!blob) return;
-
-        const file = new File([blob], filename, { type: 'image/png' });
-        const shareTitle = `${state.title || 'Life in Numbers'} - ${state.name || 'Age Poster'}`;
-        const shareText = `Check out my personal age poster generated on MyAgeNow!`;
-
-        if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-          navigator.share({
-            title: shareTitle,
-            text: shareText,
-            files: [file]
-          }).catch(() => {});
-        } else if (navigator.share) {
-          navigator.share({
-            title: shareTitle,
-            text: shareText,
-            url: window.location.href
-          }).catch(() => {});
-        } else {
-          // Graceful fallback: trigger download
-          if (downloadPosterPngBtn) downloadPosterPngBtn.click();
+        if (!canvas) {
+          showPosterError('Please check your date of birth input.');
+          return;
         }
-      }, 'image/png');
+
+        const cleanName = (state.name || 'personal').toLowerCase().replace(/[^a-z0-9]/g, '-');
+        const filename = `myagenow-age-poster-${cleanName}-${state.size}.png`;
+
+        canvas.toBlob(function (blob) {
+          if (!blob) return;
+
+          const file = new File([blob], filename, { type: 'image/png' });
+          const shareTitle = `${state.title || 'Life in Numbers'} - ${state.name || 'Age Poster'}`;
+          const shareText = `Check out my personal age poster generated on MyAgeNow!`;
+
+          if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+            navigator.share({
+              title: shareTitle,
+              text: shareText,
+              files: [file]
+            }).then(() => showToast('✓ Poster shared!')).catch(() => {});
+          } else if (navigator.share) {
+            navigator.share({
+              title: shareTitle,
+              text: shareText,
+              url: window.location.href
+            }).then(() => showToast('✓ Poster link shared!')).catch(() => {});
+          } else {
+            if (downloadPosterPngBtn) downloadPosterPngBtn.click();
+          }
+        }, 'image/png');
+      }, 50);
     });
   }
 
