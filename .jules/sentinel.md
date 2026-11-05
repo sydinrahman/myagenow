@@ -1,5 +1,10 @@
 # Sentinel Journal - Security Learnings
 
+## 2026-11-06 - Standardizing CSP connect-src for Google Analytics 4 Telemetry
+**Vulnerability:** Google Analytics 4 (GA4) transmits diagnostic pings and telemetry beacons to `https://*.doubleclick.net`. When CSP `connect-src` meta tags allow `https://*.google-analytics.com` but omit `https://*.doubleclick.net`, modern browsers block GA4 beacon requests with CSP violation errors, degrading telemetry reporting and generating security policy warnings.
+**Learning:** Adding new subpages with complete CSP directives can create drift where older pages omit secondary analytics endpoints. Inconsistent CSP directives across static pages result in disparate security postures and fragmented telemetry delivery.
+**Prevention:** Maintain a uniform Content Security Policy template across all static HTML documents and enforce automated audits to verify all third-party telemetry endpoints are consistently declared in `connect-src`.
+
 ## 2026-11-05 - Consistent Framing and Clickjacking Security Headers Across New Generator Pages
 **Vulnerability:** Adding new interactive web tools or landing pages without carrying over standard security defense headers (such as `X-Frame-Options: DENY`) leaves specific entry points vulnerable to inconsistent browser security policies and clickjacking risks compared to the rest of the application.
 **Learning:** During feature additions and template rollouts, security meta tags present on the primary application pages (`index.html`, blog posts, legal pages) were inadvertently omitted from new generator sub-pages (`age-poster-generator.html` and `birthday-card-generator.html`).
