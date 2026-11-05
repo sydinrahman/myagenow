@@ -29,3 +29,7 @@
 ## 2026-11-20 - Clean Print Media Stylesheet for Document & Poster Generators
 **Learning:** In utility and document generator web apps offering a "Print" action button, omitting `@media print` rules forces the entire page chrome (headers, footers, form inputs, toolbars, FAQs) into the print preview and physical paper output. Applying a concise `@media print` stylesheet that hides UI chrome while applying `page-break-inside: avoid;`, `break-inside: avoid;`, and `print-color-adjust: exact;` cleanly isolates the generated document for printing and PDF export.
 **Action:** Always provide dedicated `@media print` rules whenever print actions or printable cards/posters are present, suppressing UI controls and preserving exact background colors/borders.
+
+## 2026-11-25 - Search Input Keyboard Escape Dismissal & Focus Continuity
+**Learning:** When pairing a client-side search input with a dynamic clear button, keyboard users frequently attempt to clear search queries by pressing `Escape`. Capturing the `Escape` keydown event on both the search input and the clear button clears the query, re-filters the article list, and maintains keyboard focus on the search input, avoiding unexpected loss of focus or tedious manual backspacing.
+**Action:** Always bind `Escape` key handling to search inputs and their corresponding clear buttons to clear active queries and return focus smoothly.
