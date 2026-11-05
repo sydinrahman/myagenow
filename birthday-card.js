@@ -430,24 +430,39 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // Template Buttons Click Handling
-  templateButtons.forEach(btn => {
-    btn.addEventListener('click', function () {
-      const selectedTpl = btn.getAttribute('data-template');
-      if (!selectedTpl || !TEMPLATE_CONFIG[selectedTpl]) return;
+  // Template Buttons Click & Roving Keyboard Navigation Handling
+  function selectTemplate(btn, shouldFocus = false) {
+    const selectedTpl = btn.getAttribute('data-template');
+    if (!selectedTpl || !TEMPLATE_CONFIG[selectedTpl]) return;
 
-      state.template = selectedTpl;
-      // Default to first palette of new template
-      state.colorId = TEMPLATE_CONFIG[selectedTpl].palettes[0].id;
+    state.template = selectedTpl;
+    state.colorId = TEMPLATE_CONFIG[selectedTpl].palettes[0].id;
 
-      templateButtons.forEach(b => {
-        const isCurrent = b === btn;
-        b.classList.toggle('active', isCurrent);
-        b.setAttribute('aria-checked', String(isCurrent));
-      });
+    templateButtons.forEach(b => {
+      const isCurrent = b === btn;
+      b.classList.toggle('active', isCurrent);
+      b.setAttribute('aria-checked', String(isCurrent));
+      b.setAttribute('tabindex', isCurrent ? '0' : '-1');
+    });
 
-      renderColorPalettes();
-      updateCardPreview();
+    renderColorPalettes();
+    updateCardPreview();
+    if (shouldFocus) btn.focus();
+  }
+
+  templateButtons.forEach((btn, idx) => {
+    btn.addEventListener('click', () => selectTemplate(btn, false));
+    btn.addEventListener('keydown', (e) => {
+      let nextIdx = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        nextIdx = (idx + 1) % templateButtons.length;
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        nextIdx = (idx - 1 + templateButtons.length) % templateButtons.length;
+      }
+      if (nextIdx !== null) {
+        e.preventDefault();
+        selectTemplate(templateButtons[nextIdx], true);
+      }
     });
   });
 
@@ -494,6 +509,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const isMin = b.getAttribute('data-template') === 'minimal';
         b.classList.toggle('active', isMin);
         b.setAttribute('aria-checked', String(isMin));
+        b.setAttribute('tabindex', isMin ? '0' : '-1');
       });
 
       presetButtons.forEach(b => {
