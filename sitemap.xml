@@ -2,100 +2,114 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://myagenow.today/</loc>
-  </url>
-  <url>
-    <loc>https://myagenow.today/age-poster-generator.html</loc>
     <lastmod>2026-11-15</lastmod>
   </url>
   <url>
-    <loc>https://myagenow.today/birthday-card-generator.html</loc>
+    <loc>https://myagenow.today/age-poster-generator</loc>
     <lastmod>2026-11-15</lastmod>
   </url>
   <url>
-    <loc>https://myagenow.today/blog.html</loc>
+    <loc>https://myagenow.today/birthday-card-generator</loc>
+    <lastmod>2026-11-15</lastmod>
   </url>
   <url>
-    <loc>https://myagenow.today/blog/how-to-find-your-next-birthdays-day-of-the-week.html</loc>
-    <lastmod>2026-11-04</lastmod>
+    <loc>https://myagenow.today/blog</loc>
+    <lastmod>2026-11-15</lastmod>
   </url>
   <url>
-    <loc>https://myagenow.today/blog/how-old-will-i-be-in-2050.html</loc>
-    <lastmod>2026-11-04</lastmod>
+    <loc>https://myagenow.today/about</loc>
+    <lastmod>2026-11-15</lastmod>
   </url>
   <url>
-    <loc>https://myagenow.today/blog/how-to-calculate-age.html</loc>
+    <loc>https://myagenow.today/contact</loc>
+    <lastmod>2026-11-15</lastmod>
   </url>
   <url>
-    <loc>https://myagenow.today/blog/how-old-am-i.html</loc>
+    <loc>https://myagenow.today/privacy</loc>
+    <lastmod>2026-11-15</lastmod>
   </url>
   <url>
-    <loc>https://myagenow.today/blog/how-many-days-until-my-birthday.html</loc>
+    <loc>https://myagenow.today/terms</loc>
+    <lastmod>2026-11-15</lastmod>
   </url>
   <url>
-    <loc>https://myagenow.today/blog/calculate-age-between-two-dates.html</loc>
+    <loc>https://myagenow.today/blog/age-in-days</loc>
+    <lastmod>2026-10-10</lastmod>
   </url>
   <url>
-    <loc>https://myagenow.today/blog/how-many-months-old-am-i.html</loc>
+    <loc>https://myagenow.today/blog/animal-years-dog-cat-age-calculator</loc>
+    <lastmod>2026-10-31</lastmod>
   </url>
   <url>
-    <loc>https://myagenow.today/blog/how-many-seconds-have-you-been-alive.html</loc>
-    <lastmod>2026-10-23</lastmod>
+    <loc>https://myagenow.today/blog/calculate-age-between-two-dates</loc>
+    <lastmod>2026-10-08</lastmod>
   </url>
   <url>
-    <loc>https://myagenow.today/blog/age-in-days.html</loc>
-  </url>
-  <url>
-    <loc>https://myagenow.today/blog/what-day-was-i-born.html</loc>
-  </url>
-  <url>
-    <loc>https://myagenow.today/blog/zodiac-by-birthday.html</loc>
-  </url>
-  <url>
-    <loc>https://myagenow.today/blog/leap-year-birthday.html</loc>
-  </url>
-  <url>
-    <loc>https://myagenow.today/blog/calculate-age-excel-google-sheets.html</loc>
-    <lastmod>2026-10-27</lastmod>
-  </url>
-  <url>
-    <loc>https://myagenow.today/blog/how-different-cultures-calculate-age.html</loc>
-    <lastmod>2026-10-28</lastmod>
-  </url>
-  <url>
-    <loc>https://myagenow.today/blog/the-math-behind-leap-years.html</loc>
-    <lastmod>2026-10-27</lastmod>
-  </url>
-  <url>
-    <loc>https://myagenow.today/blog/calculate-age-difference-between-two-people.html</loc>
+    <loc>https://myagenow.today/blog/calculate-age-difference-between-two-people</loc>
     <lastmod>2026-10-29</lastmod>
   </url>
   <url>
-    <loc>https://myagenow.today/blog/how-to-calculate-age-sql.html</loc>
+    <loc>https://myagenow.today/blog/calculate-age-excel-google-sheets</loc>
+    <lastmod>2026-10-27</lastmod>
+  </url>
+  <url>
+    <loc>https://myagenow.today/blog/how-different-cultures-calculate-age</loc>
+    <lastmod>2026-10-28</lastmod>
+  </url>
+  <url>
+    <loc>https://myagenow.today/blog/how-many-days-until-my-birthday</loc>
+    <lastmod>2026-10-07</lastmod>
+  </url>
+  <url>
+    <loc>https://myagenow.today/blog/how-many-months-old-am-i</loc>
+    <lastmod>2026-10-09</lastmod>
+  </url>
+  <url>
+    <loc>https://myagenow.today/blog/how-many-seconds-have-you-been-alive</loc>
+    <lastmod>2026-10-23</lastmod>
+  </url>
+  <url>
+    <loc>https://myagenow.today/blog/how-old-am-i</loc>
+    <lastmod>2026-10-06</lastmod>
+  </url>
+  <url>
+    <loc>https://myagenow.today/blog/how-old-will-i-be-in-2050</loc>
+    <lastmod>2026-11-04</lastmod>
+  </url>
+  <url>
+    <loc>https://myagenow.today/blog/how-to-calculate-age-sql</loc>
     <lastmod>2026-10-30</lastmod>
   </url>
   <url>
-    <loc>https://myagenow.today/blog/animal-years-dog-cat-age-calculator.html</loc>
+    <loc>https://myagenow.today/blog/how-to-calculate-age</loc>
+    <lastmod>2026-10-03</lastmod>
+  </url>
+  <url>
+    <loc>https://myagenow.today/blog/how-to-find-your-next-birthdays-day-of-the-week</loc>
+    <lastmod>2026-11-04</lastmod>
+  </url>
+  <url>
+    <loc>https://myagenow.today/blog/how-to-make-an-age-poster-online-for-free</loc>
     <lastmod>2026-10-31</lastmod>
   </url>
   <url>
-    <loc>https://myagenow.today/blog/how-to-make-an-age-poster-online-for-free.html</loc>
+    <loc>https://myagenow.today/blog/leap-year-birthday</loc>
+    <lastmod>2026-10-25</lastmod>
+  </url>
+  <url>
+    <loc>https://myagenow.today/blog/the-math-behind-leap-years</loc>
+    <lastmod>2026-10-27</lastmod>
+  </url>
+  <url>
+    <loc>https://myagenow.today/blog/what-day-was-i-born</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://myagenow.today/blog/what-is-an-age-poster</loc>
     <lastmod>2026-10-31</lastmod>
   </url>
   <url>
-    <loc>https://myagenow.today/blog/what-is-an-age-poster.html</loc>
-    <lastmod>2026-10-31</lastmod>
-  </url>
-
-  <url>
-    <loc>https://myagenow.today/privacy.html</loc>
-  </url>
-  <url>
-    <loc>https://myagenow.today/terms.html</loc>
-  </url>
-  <url>
-    <loc>https://myagenow.today/about.html</loc>
-  </url>
-  <url>
-    <loc>https://myagenow.today/contact.html</loc>
+    <loc>https://myagenow.today/blog/zodiac-by-birthday</loc>
+    <lastmod>2026-10-18</lastmod>
   </url>
 </urlset>

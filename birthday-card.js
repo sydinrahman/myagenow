@@ -556,7 +556,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Copy Message to Clipboard
   if (copyCardMsgBtn) {
     copyCardMsgBtn.addEventListener('click', function () {
-      const fullCopyText = `🎂 Happy Birthday ${state.recipient}!\n\n${state.message}\n\n${state.sender ? state.sender : ''}\n\nMade with https://myagenow.today/birthday-card-generator.html`.trim();
+      const fullCopyText = `🎂 Happy Birthday ${state.recipient}!\n\n${state.message}\n\n${state.sender ? state.sender : ''}\n\nMade with https://myagenow.today/birthday-card-generator`.trim();
       navigator.clipboard.writeText(fullCopyText).then(() => {
         const origNodes = Array.from(copyCardMsgBtn.childNodes).map(n => n.cloneNode(true));
         const origLabel = copyCardMsgBtn.getAttribute('aria-label') || 'Copy message';
@@ -886,7 +886,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // 11. Watermark
     ctx.font = '600 20px "Plus Jakarta Sans", sans-serif';
     ctx.fillStyle = state.template === 'luxury' ? 'rgba(212, 175, 55, 0.6)' : 'rgba(100, 116, 139, 0.7)';
-    ctx.fillText('myagenow.today', 600, 1420);
+    ctx.fillText('Made with myagenow.today', 600, 1420);
 
     return canvas;
   }

@@ -19,24 +19,33 @@
     <meta name="description" content="Learn how to calculate the exact difference between two dates in years, months, and days." />
     <meta name="keywords" content="calculate age between two dates, date difference calculator, age on specific date, time between dates" />
     <meta name="author" content="myagenow" />
-    <link rel="canonical" href="https://myagenow.today/blog/calculate-age-between-two-dates.html" />
+    <link rel="canonical" href="https://myagenow.today/blog/calculate-age-between-two-dates" />
     <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:title" content="How to Calculate Age Between Two Dates | myagenow" />
     <meta property="og:description" content="Learn how to calculate the exact difference between two dates in years, months, and days." />
     <meta property="og:type" content="article" />
-    <meta property="og:url" content="https://myagenow.today/blog/calculate-age-between-two-dates.html" />
-    <meta property="og:image" content="https://myagenow.today/og-image.svg" />
+    <meta property="og:url" content="https://myagenow.today/blog/calculate-age-between-two-dates" />
+    <meta property="og:image" content="https://myagenow.today/og-image.png" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="How to Calculate Age Between Two Dates | myagenow" />
     <meta name="twitter:description" content="Learn how to calculate the exact difference between two dates in years, months, and days." />
-    <meta name="twitter:image" content="https://myagenow.today/og-image.svg" />
+    <meta name="twitter:image" content="https://myagenow.today/og-image.png" />
 
     <!-- Structured Data -->
-    <script type="application/ld+json">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../navigation.js" defer></script>
+      <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -52,20 +61,40 @@
         "name": "myagenow",
         "url": "https://myagenow.today/"
       }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://myagenow.today/blog/calculate-age-between-two-dates#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://myagenow.today/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://myagenow.today/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to Calculate Age Between Two Dates",
+          "item": "https://myagenow.today/blog/calculate-age-between-two-dates"
+        }
+      ]
     }
+  ]
+}
     </script>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../styles.css" />
-    <script src="../navigation.js" defer></script>
   </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <header class="site-header">
       <div class="container">
-        <a href="../index.html" class="brand" aria-label="myagenow home">
+        <a href="/" class="brand" aria-label="myagenow home">
           <span class="brand-mark" aria-hidden="true">M</span>
           <span class="brand-name">myagenow</span>
         </a>
@@ -82,15 +111,15 @@
               </svg>
             </button>
             <div class="nav-dropdown-menu" role="menu" aria-label="Tools submenu">
-              <a href="../age-poster-generator.html" class="nav-dropdown-item" role="menuitem">Age Poster Generator</a>
-              <a href="../birthday-card-generator.html" class="nav-dropdown-item" role="menuitem">Birthday Card Generator</a>
+              <a href="/age-poster-generator" class="nav-dropdown-item" role="menuitem">Age Poster Generator</a>
+              <a href="/birthday-card-generator" class="nav-dropdown-item" role="menuitem">Birthday Card Generator</a>
             </div>
           </div>
-          <a href="../index.html#features">Features</a>
-          <a href="../index.html#how-it-works">How It Works</a>
-          <a href="../index.html#faq">FAQ</a>
-          <a href="../blog.html" class="active">Blog</a>
-          <a href="../about.html">About</a>
+          <a href="/#features">Features</a>
+          <a href="/#how-it-works">How It Works</a>
+          <a href="/#faq">FAQ</a>
+          <a href="/blog" class="active">Blog</a>
+          <a href="/about">About</a>
         </nav>
       </div>
     </header>
@@ -98,6 +127,13 @@
           <main id="main-content" tabindex="-1" class="page-shell">
       <div class="legal-container">
         <article class="blog-post-card">
+          <nav class="article-breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span class="sep">&rsaquo;</span>
+            <a href="/blog">Blog</a>
+            <span class="sep">&rsaquo;</span>
+            <span aria-current="page">How to Calculate Age Between Two Dates</span>
+          </nav>
           <header class="blog-post-header">
             <div class="badge-pill">
               <span class="dot" aria-hidden="true"></span>
@@ -154,9 +190,9 @@
               Explore our other helpful tools and guides:
             </p>
             <ul>
-              <li>Learn step-by-step principles in <a href="how-to-calculate-age.html">How to Calculate Your Exact Age</a>.</li>
-              <li>Find your current age today with <a href="how-old-am-i.html">How Old Am I? Calculate Your Exact Age</a>.</li>
-              <li>Discover your total lifespan in days with <a href="age-in-days.html">How Many Days Have You Been Alive?</a>.</li>
+              <li>Learn step-by-step principles in <a href="/blog/how-to-calculate-age">How to Calculate Your Exact Age</a>.</li>
+              <li>Find your current age today with <a href="/blog/how-old-am-i">How Old Am I? Calculate Your Exact Age</a>.</li>
+              <li>Discover your total lifespan in days with <a href="/blog/age-in-days">How Many Days Have You Been Alive?</a>.</li>
             </ul>
 
             <h2>Calculate Custom Target Dates Instantly</h2>
@@ -171,12 +207,12 @@
                 Want to know your exact age down to years, months, and days? Check your lifetime stats, total days lived, and upcoming birthday countdown 100% privately in your browser.
               </p>
               <div class="blog-cta-actions">
-                <a href="../index.html" class="primary-btn inline-btn">
+                <a href="/" class="primary-btn inline-btn">
                   <span>Calculate Exact Age</span>
                   <span aria-hidden="true">&rarr;</span>
                 </a>
-                <a href="../index.html#features" class="secondary-pill-btn">
-                  <span>Date Difference &amp; Milestones &rarr;</span>
+                <a href="/birthday-card-generator" class="secondary-pill-btn">
+                  <span>Create Birthday Card &rarr;</span>
                 </a>
               </div>
             </div>
@@ -192,11 +228,11 @@
                   <img src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=1200&q=80" alt="Desk with calendar and notebook for calculating exact age" class="blog-card-img" loading="lazy" width="600" height="338" />
                 </div>
                 <div class="blog-card-badge">Calculators &amp; Math</div>
-                <h4><a href="how-to-calculate-age.html">How to Calculate Your Exact Age</a></h4>
+                <h4><a href="/blog/how-to-calculate-age">How to Calculate Your Exact Age</a></h4>
                 <p>Learn step-by-step how to calculate your exact age in years, months, and days using standard calendar math rules.</p>
                 <div class="blog-card-meta">
                   <span class="blog-card-date">October 3, 2026</span>
-                  <a href="how-to-calculate-age.html" class="blog-card-link">Read article &rarr;</a>
+                  <a href="/blog/how-to-calculate-age" class="blog-card-link">Read article &rarr;</a>
                 </div>
               </article>
 
@@ -205,11 +241,11 @@
                   <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" alt="Spreadsheet data on laptop screen showing date formulas and calculations" class="blog-card-img" loading="lazy" width="600" height="338" />
                 </div>
                 <div class="blog-card-badge">Calculators &amp; Math</div>
-                <h4><a href="calculate-age-excel-google-sheets.html">How to Accurately Calculate Someone's Age in Excel or Google Sheets</a></h4>
+                <h4><a href="/blog/calculate-age-excel-google-sheets">How to Accurately Calculate Someone's Age in Excel or Google Sheets</a></h4>
                 <p>Learn the right formulas to calculate age in Excel and Google Sheets, with exact years, months and days, plus fi...</p>
                 <div class="blog-card-meta">
                   <span class="blog-card-date">October 27, 2026</span>
-                  <a href="calculate-age-excel-google-sheets.html" class="blog-card-link">Read article &rarr;</a>
+                  <a href="/blog/calculate-age-excel-google-sheets" class="blog-card-link">Read article &rarr;</a>
                 </div>
               </article>
 
@@ -218,11 +254,11 @@
                   <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" alt="Two friends sitting together looking at a laptop calculating time and age differences" class="blog-card-img" loading="lazy" width="600" height="338" />
                 </div>
                 <div class="blog-card-badge">Calculators &amp; Math</div>
-                <h4><a href="calculate-age-difference-between-two-people.html">How to Calculate the Age Difference Between Two People</a></h4>
+                <h4><a href="/blog/calculate-age-difference-between-two-people">How to Calculate the Age Difference Between Two People</a></h4>
                 <p>Learn how to calculate the exact age difference between two people in years, months, and days step-by-step, incl...</p>
                 <div class="blog-card-meta">
                   <span class="blog-card-date">October 29, 2026</span>
-                  <a href="calculate-age-difference-between-two-people.html" class="blog-card-link">Read article &rarr;</a>
+                  <a href="/blog/calculate-age-difference-between-two-people" class="blog-card-link">Read article &rarr;</a>
                 </div>
               </article>
               </div>
@@ -232,36 +268,93 @@
       </div>
     </main>
 
-    <footer class="site-footer">
+        <footer class="site-footer">
       <div class="container">
         <div class="footer-grid">
           <div class="footer-brand-col">
-            <a href="../index.html" class="brand" aria-label="myagenow home">
+            <a href="/" class="brand" aria-label="myagenow home">
               <span class="brand-mark" aria-hidden="true">M</span>
               <span class="brand-name">myagenow</span>
             </a>
-            <p class="footer-desc">Free, private and accurate age and birthday tools.</p>
+            <p class="footer-desc">Free, private, and accurate age and birthday tools.</p>
           </div>
 
           <div class="footer-col">
             <span class="footer-col-title">Tools</span>
-            <a href="../age-poster-generator.html">Age Poster Generator</a>
-            <a href="../birthday-card-generator.html">Birthday Card Generator</a>
+            <a href="/">Age Calculator</a>
+            <a href="/age-poster-generator">Age Poster Generator</a>
+            <a href="/birthday-card-generator">Birthday Card Generator</a>
           </div>
 
           <div class="footer-col">
             <span class="footer-col-title">Resources</span>
-            <a href="../index.html#how-it-works">How It Works</a>
-            <a href="../index.html#faq">FAQ</a>
-            <a href="../blog.html">Blog</a>
+            <a href="/#how-it-works">How It Works</a>
+            <a href="/#faq">FAQ</a>
+            <a href="/blog">All Guides &amp; Articles</a>
           </div>
 
           <div class="footer-col">
             <span class="footer-col-title">Company</span>
-            <a href="../about.html">About</a>
-            <a href="../contact.html">Contact</a>
-            <a href="../privacy.html">Privacy Policy</a>
-            <a href="../terms.html">Terms</a>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/terms">Terms of Service</a>
+          </div>
+        </div>
+
+        <div class="footer-guides-wrap">
+          <div class="footer-guides-header">
+            <span class="footer-guides-title">Explore All Guides by Category</span>
+          </div>
+          <div class="footer-guides-grid">
+            <div class="footer-guide-cat">
+              <details open>
+                <summary>Calculators & Math</summary>
+                <div class="footer-guide-links">
+                  <a href="/blog/how-to-calculate-age">How to Calculate Your Exact Age</a>
+                  <a href="/blog/calculate-age-between-two-dates">How to Calculate Age Between Two Dates</a>
+                  <a href="/blog/calculate-age-excel-google-sheets">How to Accurately Calculate Someone's Age in Excel or Google Sheets</a>
+                  <a href="/blog/calculate-age-difference-between-two-people">How to Calculate the Age Difference Between Two People</a>
+                  <a href="/blog/how-to-calculate-age-sql">How to Calculate Age in SQL Databases: MySQL, PostgreSQL &amp; SQL Server</a>
+                  <a href="/blog/animal-years-dog-cat-age-calculator">Animal Years: How Do We Actually Calculate Dog and Cat Ages?</a>
+                  <a href="/blog/how-old-will-i-be-in-2050">How Old Will I Be in 2050? (and Other Future-Age Questions)</a>
+                </div>
+              </details>
+            </div>
+            <div class="footer-guide-cat">
+              <details open>
+                <summary>Life Milestones</summary>
+                <div class="footer-guide-links">
+                  <a href="/blog/how-many-days-until-my-birthday">How Many Days Until My Birthday?</a>
+                  <a href="/blog/how-many-months-old-am-i">How Many Months Old Am I?</a>
+                  <a href="/blog/age-in-days">How Many Days Have You Been Alive?</a>
+                  <a href="/blog/how-many-seconds-have-you-been-alive">How Many Seconds Have You Been Alive?</a>
+                </div>
+              </details>
+            </div>
+            <div class="footer-guide-cat">
+              <details open>
+                <summary>Time & Astronomy</summary>
+                <div class="footer-guide-links">
+                  <a href="/blog/what-day-was-i-born">What Day of the Week Was I Born?</a>
+                  <a href="/blog/zodiac-by-birthday">What Is Your Zodiac Sign Based on Your Birthday?</a>
+                  <a href="/blog/leap-year-birthday">How Does a Leap Year Affect Your Birthday?</a>
+                  <a href="/blog/the-math-behind-leap-years">The Math Behind Leap Years: Why Our Calendar Needs Adjusting</a>
+                  <a href="/blog/how-to-find-your-next-birthdays-day-of-the-week">How to Find Your Next Birthday's Day of the Week</a>
+                </div>
+              </details>
+            </div>
+            <div class="footer-guide-cat">
+              <details open>
+                <summary>Guides & FAQs</summary>
+                <div class="footer-guide-links">
+                  <a href="/blog/how-old-am-i">How Old Am I? Calculate Your Exact Age</a>
+                  <a href="/blog/how-different-cultures-calculate-age">How Different Cultures Around the World Calculate Age Traditionally</a>
+                  <a href="/blog/how-to-make-an-age-poster-online-for-free">How to Make an Age Poster Online for Free</a>
+                  <a href="/blog/what-is-an-age-poster">What Is an Age Poster? Ideas and Examples</a>
+                </div>
+              </details>
+            </div>
           </div>
         </div>
 

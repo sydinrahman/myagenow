@@ -1119,6 +1119,48 @@ label {
   width: 100%;
 }
 
+.share-social-row {
+  display: flex;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.social-share-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.social-share-btn.whatsapp-share {
+  background: #25d366;
+  color: #ffffff;
+}
+
+.social-share-btn.whatsapp-share:hover {
+  background: #1ebc59;
+  color: #ffffff;
+}
+
+.social-share-btn.facebook-share {
+  background: #1877f2;
+  color: #ffffff;
+}
+
+.social-share-btn.facebook-share:hover {
+  background: #1465cc;
+  color: #ffffff;
+}
+
 .action-btn.secondary-btn {
   padding: 0.55rem 0.5rem;
   font-size: 0.82rem;
@@ -2287,6 +2329,118 @@ label {
 .footer-col a:hover,
 .footer-col a:focus-visible {
   color: var(--primary);
+}
+
+/* Categorized Guides Section in Footer */
+.footer-guides-wrap {
+  padding-top: 2rem;
+  margin-top: 2rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.footer-guides-header {
+  margin-bottom: 1.25rem;
+}
+
+.footer-guides-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+.footer-guides-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+
+.footer-guide-cat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-cat-heading {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.footer-guide-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.footer-guide-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  transition: color 0.15s ease;
+}
+
+.footer-guide-links a:hover,
+.footer-guide-links a:focus-visible {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .footer-guides-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-guides-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .footer-guide-cat details {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+    padding-bottom: 0.5rem;
+  }
+
+  .footer-guide-cat summary {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    padding: 0.4rem 0;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-guide-cat summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .footer-guide-cat summary::after {
+    content: "+";
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--muted);
+    transition: transform 0.2s ease;
+  }
+
+  .footer-guide-cat details[open] summary::after {
+    content: "−";
+  }
+
+  .footer-guide-cat .footer-guide-links {
+    padding: 0.5rem 0 0.5rem 0.5rem;
+  }
 }
 
 .footer-bottom {
