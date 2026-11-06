@@ -629,7 +629,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Footer
     if (posterDateStampVal) {
-      posterDateStampVal.textContent = `Born ${metrics.formattedBirthDate} • myagenow.today`;
+      posterDateStampVal.textContent = `Born ${metrics.formattedBirthDate} • Made with myagenow.today`;
     }
 
     // Update Template Specific Decorations
@@ -1226,7 +1226,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // 7. Footer Stamp & Brand
     ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
     ctx.fillStyle = state.template === 'luxury-dark' ? 'rgba(212, 175, 55, 0.7)' : 'rgba(100, 116, 139, 0.85)';
-    ctx.fillText(`Born ${metrics.formattedBirthDate} • myagenow.today`, 600, 1360);
+    ctx.fillText(`Born ${metrics.formattedBirthDate} • Made with myagenow.today`, 600, 1360);
 
     return canvas;
   }

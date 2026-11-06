@@ -1,0 +1,17 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "myagenow.vercel.app"
+        }
+      ],
+      "destination": "https://myagenow.today/$1",
+      "permanent": true
+    }
+  ]
+}
