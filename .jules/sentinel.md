@@ -1,5 +1,10 @@
 # Sentinel Journal - Security Learnings
 
+## 2026-11-06 - Input Boundary & DoS Protection Across Generator Tools
+**Vulnerability:** Newly created interactive generator tools (`birthday-card-generator.html` / `birthday-card.js`) accepted date inputs without length bounds (`isoStr.length > 20`) or calendar range validation (1900-2100), leaving regular expressions exposed to oversized input strings and allowing out-of-bounds dates to corrupt client-side turning age calculations. Furthermore, recipient names consisting purely of punctuation/symbols collapsed into consecutive dashes during PNG file export without falling back to a clean default name.
+**Learning:** Hardening measures implemented on the core calculator (`script.js`) and poster generator (`age-poster.js`) were omitted in newer generator modules developed independently. Feature expansion often introduces inconsistencies where defensive validation patterns are not replicated across new endpoints.
+**Prevention:** Establish a standard input validation contract for all date-parsing utilities across tools, ensuring strict length limits (`<= 20`), calendar year boundaries (`1900-2100`), input element `min`/`max` attributes, and sanitized export filename fallbacks are uniformly enforced.
+
 ## 2026-11-06 - Standardizing CSP connect-src for Google Analytics 4 Telemetry
 **Vulnerability:** Google Analytics 4 (GA4) transmits diagnostic pings and telemetry beacons to `https://*.doubleclick.net`. When CSP `connect-src` meta tags allow `https://*.google-analytics.com` but omit `https://*.doubleclick.net`, modern browsers block GA4 beacon requests with CSP violation errors, degrading telemetry reporting and generating security policy warnings.
 **Learning:** Adding new subpages with complete CSP directives can create drift where older pages omit secondary analytics endpoints. Inconsistent CSP directives across static pages result in disparate security postures and fragmented telemetry delivery.
