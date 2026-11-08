@@ -1,5 +1,10 @@
 # Sentinel Journal - Security Learnings
 
+## 2026-11-08 - Delivering Clickjacking and Framing Controls via HTTP Response Headers
+**Vulnerability:** Modern web browsers completely ignore `<meta http-equiv="X-Frame-Options">` tags and Content Security Policy `frame-ancestors` directives declared in HTML document `<meta>` tags. Without HTTP-level headers, the site remained vulnerable to clickjacking and frame embedding attacks despite meta tag presence.
+**Learning:** Static site hosting platforms like Vercel serve raw files unless custom headers are declared in deployment configurations like `vercel.json`. HTML `<meta>` tags provide defense-in-depth for certain policies (like basic CSP and referrer), but critical protections like `X-Frame-Options` and `Permissions-Policy` require true HTTP response headers.
+**Prevention:** Always declare global HTTP security response headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, and `Permissions-Policy`) in hosting configuration files (`vercel.json`) alongside HTML `<head>` meta tags.
+
 ## 2026-11-06 - Standardizing CSP connect-src for Google Analytics 4 Telemetry
 **Vulnerability:** Google Analytics 4 (GA4) transmits diagnostic pings and telemetry beacons to `https://*.doubleclick.net`. When CSP `connect-src` meta tags allow `https://*.google-analytics.com` but omit `https://*.doubleclick.net`, modern browsers block GA4 beacon requests with CSP violation errors, degrading telemetry reporting and generating security policy warnings.
 **Learning:** Adding new subpages with complete CSP directives can create drift where older pages omit secondary analytics endpoints. Inconsistent CSP directives across static pages result in disparate security postures and fragmented telemetry delivery.
