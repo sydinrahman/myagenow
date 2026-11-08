@@ -928,11 +928,22 @@ document.addEventListener('DOMContentLoaded', function () {
     ctx.fillStyle = '#64748b';
     ctx.fillText('Exact & Private Age Calculation — myagenow.today', 600, 560);
 
-    // Download trigger
-    const link = document.createElement('a');
-    link.download = `myagenow-age-card-${res.years}y${res.months}m${res.days}d.png`;
-    link.href = canvas.toDataURL('image/png');
-    link.click();
+    // ⚡ Optimization: Use canvas.toBlob with URL.createObjectURL instead of canvas.toDataURL to delegate PNG encoding
+    // to a background thread, preventing main-thread execution freezes and eliminating ~400KB base64 string allocations
+    const filename = `myagenow-age-card-${res.years}y${res.months}m${res.days}d.png`;
+    canvas.toBlob(function (blob) {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = url;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(function () {
+        URL.revokeObjectURL(url);
+      }, 1000);
+    }, 'image/png');
   }
 
   if (printBtn) {
