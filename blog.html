@@ -133,11 +133,11 @@
             <button type="button" id="clear-search-btn" class="clear-search-btn hidden" aria-label="Clear search">&times;</button>
           </div>
           <div class="category-pills" role="tablist" aria-label="Filter by category">
-            <button type="button" class="category-pill active" data-category="all" role="tab" aria-selected="true">All Topics</button>
-            <button type="button" class="category-pill" data-category="Calculators &amp; Math" data-slug="calculators-math" role="tab" aria-selected="false">Calculators &amp; Math</button>
-            <button type="button" class="category-pill" data-category="Life Milestones" data-slug="life-milestones" role="tab" aria-selected="false">Life Milestones</button>
-            <button type="button" class="category-pill" data-category="Time &amp; Astronomy" data-slug="time-astronomy" role="tab" aria-selected="false">Time &amp; Astronomy</button>
-            <button type="button" class="category-pill" data-category="Guides &amp; FAQs" data-slug="guides-faqs" role="tab" aria-selected="false">Guides &amp; FAQs</button>
+            <button type="button" class="category-pill active" data-category="all" role="tab" aria-selected="true" tabindex="0">All Topics</button>
+            <button type="button" class="category-pill" data-category="Calculators &amp; Math" data-slug="calculators-math" role="tab" aria-selected="false" tabindex="-1">Calculators &amp; Math</button>
+            <button type="button" class="category-pill" data-category="Life Milestones" data-slug="life-milestones" role="tab" aria-selected="false" tabindex="-1">Life Milestones</button>
+            <button type="button" class="category-pill" data-category="Time &amp; Astronomy" data-slug="time-astronomy" role="tab" aria-selected="false" tabindex="-1">Time &amp; Astronomy</button>
+            <button type="button" class="category-pill" data-category="Guides &amp; FAQs" data-slug="guides-faqs" role="tab" aria-selected="false" tabindex="-1">Guides &amp; FAQs</button>
           </div>
         </section>
 
@@ -620,6 +620,7 @@
             const isMatch = (pillCat.toLowerCase() === categoryName.toLowerCase());
             p.classList.toggle('active', isMatch);
             p.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+            p.setAttribute('tabindex', isMatch ? '0' : '-1');
           });
         }
 
@@ -688,10 +689,24 @@
           });
         }
 
-        pills.forEach(function(pill) {
+        pills.forEach(function(pill, idx) {
           pill.addEventListener('click', function() {
             const cat = this.getAttribute('data-category');
             setCategory(cat, true);
+          });
+          pill.addEventListener('keydown', function(e) {
+            let nextIdx = null;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+              nextIdx = (idx + 1) % pills.length;
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+              nextIdx = (idx - 1 + pills.length) % pills.length;
+            }
+            if (nextIdx !== null) {
+              e.preventDefault();
+              const nextPill = pills[nextIdx];
+              setCategory(nextPill.getAttribute('data-category'), true);
+              nextPill.focus();
+            }
           });
         });
 
