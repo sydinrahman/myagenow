@@ -468,12 +468,14 @@ document.addEventListener('DOMContentLoaded', function () {
       state.colorId = tplConfig.palettes[0].id;
     }
 
-    tplConfig.palettes.forEach(palette => {
+    tplConfig.palettes.forEach((palette, idx) => {
       const btn = document.createElement('button');
+      const isSelected = palette.id === state.colorId;
       btn.type = 'button';
-      btn.className = `color-swatch-btn ${palette.id === state.colorId ? 'active' : ''}`;
+      btn.className = `color-swatch-btn ${isSelected ? 'active' : ''}`;
       btn.setAttribute('role', 'radio');
-      btn.setAttribute('aria-checked', String(palette.id === state.colorId));
+      btn.setAttribute('aria-checked', String(isSelected));
+      btn.setAttribute('tabindex', isSelected ? '0' : '-1');
       btn.setAttribute('data-color', palette.id);
       btn.setAttribute('title', palette.label);
 
@@ -492,23 +494,44 @@ document.addEventListener('DOMContentLoaded', function () {
       btn.appendChild(label);
 
       btn.addEventListener('click', function () {
-        state.colorId = palette.id;
-        updatePaletteSelectionUI();
-        updatePosterPreview();
-        updateShareableURL();
+        selectPalette(palette.id, false);
+      });
+
+      btn.addEventListener('keydown', function (e) {
+        const buttons = posterColorPaletteContainer.querySelectorAll('.color-swatch-btn');
+        let nextIdx = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+          nextIdx = (idx + 1) % buttons.length;
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          nextIdx = (idx - 1 + buttons.length) % buttons.length;
+        }
+        if (nextIdx !== null && buttons[nextIdx]) {
+          e.preventDefault();
+          const targetColor = buttons[nextIdx].getAttribute('data-color');
+          selectPalette(targetColor, true);
+        }
       });
 
       posterColorPaletteContainer.appendChild(btn);
     });
   }
 
-  function updatePaletteSelectionUI() {
+  function selectPalette(colorId, shouldFocus = false) {
+    state.colorId = colorId;
+    updatePaletteSelectionUI(shouldFocus);
+    updatePosterPreview();
+    updateShareableURL();
+  }
+
+  function updatePaletteSelectionUI(shouldFocus = false) {
     if (!posterColorPaletteContainer) return;
     const buttons = posterColorPaletteContainer.querySelectorAll('.color-swatch-btn');
     buttons.forEach(btn => {
       const isSelected = btn.getAttribute('data-color') === state.colorId;
       btn.classList.toggle('active', isSelected);
       btn.setAttribute('aria-checked', String(isSelected));
+      btn.setAttribute('tabindex', isSelected ? '0' : '-1');
+      if (isSelected && shouldFocus) btn.focus();
     });
   }
 
