@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   // --- Live Preview DOM Elements ---
   const agePosterRender = document.getElementById('age-poster-render');
+  const posterBrandKicker = agePosterRender ? agePosterRender.querySelector('.poster-brand-kicker') : null;
   const posterDecorations = document.getElementById('poster-decorations');
   const posterTitleVal = document.getElementById('poster-title-val');
   const posterSubtitleVal = document.getElementById('poster-subtitle-val');
@@ -542,6 +543,11 @@ document.addEventListener('DOMContentLoaded', function () {
   let cachedPosterDob = null;
   let cachedPosterMetrics = null;
 
+  // ⚡ Optimization: Guard CSS class assignment and style.setProperty mutations behind a cache key.
+  // Setting 11 dynamic CSS variables and re-assigning className on every keystroke forces CSSOM updates
+  // and style invalidation across the preview subtree even when the theme/palette hasn't changed.
+  let renderedPosterThemeKey = null;
+
   // Update Poster Preview DOM
   function updatePosterPreview() {
     if (!agePosterRender) return;
@@ -579,24 +585,27 @@ document.addEventListener('DOMContentLoaded', function () {
     const tplConfig = TEMPLATE_CONFIG[state.template];
     const currentPalette = tplConfig.palettes.find(p => p.id === state.colorId) || tplConfig.palettes[0];
 
-    // Set classes & CSS variables
-    agePosterRender.className = `age-poster template-${state.template} theme-${state.colorId}`;
-    agePosterRender.style.setProperty('--poster-primary', currentPalette.primary);
-    agePosterRender.style.setProperty('--poster-secondary', currentPalette.secondary);
-    agePosterRender.style.setProperty('--poster-accent', currentPalette.accent);
-    agePosterRender.style.setProperty('--poster-bg', currentPalette.bg);
-    agePosterRender.style.setProperty('--poster-card-bg', currentPalette.cardBg);
-    agePosterRender.style.setProperty('--poster-border', currentPalette.border);
-    agePosterRender.style.setProperty('--poster-text', currentPalette.text);
-    agePosterRender.style.setProperty('--poster-stat-card-bg', currentPalette.statCardBg);
-    agePosterRender.style.setProperty('--poster-stat-card-border', currentPalette.statCardBorder);
-    agePosterRender.style.setProperty('--poster-font-heading', tplConfig.fontHeading);
-    agePosterRender.style.setProperty('--poster-font-body', tplConfig.fontBody);
+    // ⚡ Optimization: Only mutate CSS custom properties and className when template or color theme actually changes
+    const currentThemeKey = `${state.template}:${state.colorId}`;
+    if (renderedPosterThemeKey !== currentThemeKey) {
+      renderedPosterThemeKey = currentThemeKey;
+      agePosterRender.className = `age-poster template-${state.template} theme-${state.colorId}`;
+      agePosterRender.style.setProperty('--poster-primary', currentPalette.primary);
+      agePosterRender.style.setProperty('--poster-secondary', currentPalette.secondary);
+      agePosterRender.style.setProperty('--poster-accent', currentPalette.accent);
+      agePosterRender.style.setProperty('--poster-bg', currentPalette.bg);
+      agePosterRender.style.setProperty('--poster-card-bg', currentPalette.cardBg);
+      agePosterRender.style.setProperty('--poster-border', currentPalette.border);
+      agePosterRender.style.setProperty('--poster-text', currentPalette.text);
+      agePosterRender.style.setProperty('--poster-stat-card-bg', currentPalette.statCardBg);
+      agePosterRender.style.setProperty('--poster-stat-card-border', currentPalette.statCardBorder);
+      agePosterRender.style.setProperty('--poster-font-heading', tplConfig.fontHeading);
+      agePosterRender.style.setProperty('--poster-font-body', tplConfig.fontBody);
+    }
 
-    // Kicker & Title
-    const kickerEl = agePosterRender.querySelector('.poster-brand-kicker');
-    if (kickerEl) {
-      kickerEl.textContent = tplConfig.kicker;
+    // Kicker & Title using pre-cached DOM element
+    if (posterBrandKicker && posterBrandKicker.textContent !== tplConfig.kicker) {
+      posterBrandKicker.textContent = tplConfig.kicker;
     }
 
     const titleText = (state.title && state.title.trim()) ? state.title.trim() : 'LIFE IN NUMBERS';
@@ -881,6 +890,7 @@ document.addEventListener('DOMContentLoaded', function () {
       state.template = 'minimal-blue';
       state.colorId = 'cobalt';
       renderedPosterTemplate = null;
+      renderedPosterThemeKey = null;
       cachedPosterDob = null;
       cachedPosterMetrics = null;
 
