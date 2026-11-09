@@ -439,7 +439,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
   if (showAgeToggle) {
     showAgeToggle.addEventListener('change', function () {
-      state.showAge = showAgeToggle.checked;
+      const isChecked = showAgeToggle.checked;
+      state.showAge = isChecked;
+      showAgeToggle.setAttribute('aria-expanded', String(isChecked));
       const { turningAge } = getCachedCardDateInfo(bdayDateInput ? bdayDateInput.value : '');
       if (state.showAge && turningAge) {
         if (calculatedAgeText && ageCalcPreview) {
@@ -545,7 +547,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
       if (recipientInput) recipientInput.value = state.recipient;
       if (bdayDateInput) bdayDateInput.value = '';
-      if (showAgeToggle) showAgeToggle.checked = false;
+      if (showAgeToggle) {
+        showAgeToggle.checked = false;
+        showAgeToggle.setAttribute('aria-expanded', 'false');
+      }
       if (ageCalcPreview) ageCalcPreview.classList.add('hidden');
       if (bdayMessageInput) bdayMessageInput.value = state.message;
       if (senderNameInput) senderNameInput.value = state.sender;

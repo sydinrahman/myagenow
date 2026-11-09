@@ -37,3 +37,7 @@
 ## 2026-12-02 - WAI-ARIA Tablist Roving Tabindex in Category Filters
 **Learning:** When category filter buttons are marked as `role="tablist"` and `role="tab"` to switch views or filter content, failing to manage roving tabindex leaves all tabs in the standard tab sequence (`tabindex="0"`). This breaks the expected tablist navigation pattern where the whole tablist is a single tab stop (`tabindex="0"` on the active tab, `tabindex="-1"` on inactive peers) traversable via directional arrow keys with wrap-around.
 **Action:** For tablist filter navigation, initialize and dynamically synchronize roving `tabindex` with `aria-selected` and wire arrow key event listeners (`ArrowRight`/`ArrowDown`/`ArrowLeft`/`ArrowUp`) to activate and focus adjacent tabs with wrap-around.
+
+## 2026-12-09 - Accessible Checkbox Disclosure Synchronization with aria-controls & aria-expanded
+**Learning:** When a form checkbox functions as a disclosure toggle controlling the visibility of an auxiliary badge or preview section, omitting `aria-controls` and dynamic `aria-expanded` attributes deprives assistive tech users of knowing which element is controlled or whether its content is currently expanded. Initializing `aria-controls="[id]"` and `aria-expanded="false"`, then synchronizing `aria-expanded` on `change` and form reset events provides clear, accessible disclosure state feedback.
+**Action:** Always link toggle checkboxes to their controlled preview containers via `aria-controls` and dynamically update `aria-expanded` on state changes and resets.
