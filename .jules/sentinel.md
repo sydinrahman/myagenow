@@ -1,5 +1,10 @@
 # Sentinel Journal - Security Learnings
 
+## 2026-11-15 - Enforcing HTTPS and Preventing Downgrade Attacks with HSTS in Hosting Configurations
+**Vulnerability:** Without an explicit HTTP `Strict-Transport-Security` (HSTS) response header, initial user requests or external link transitions over unencrypted HTTP (or insecure networks) are vulnerable to man-in-the-middle (MITM) attacks and SSL-stripping before any application-level redirect takes place. Furthermore, HTML `<meta http-equiv="Strict-Transport-Security">` tags are explicitly ignored by modern browsers as an invalid delivery mechanism for HSTS.
+**Learning:** Static hosting environments must configure transport security at the edge/server response header level. Setting `Strict-Transport-Security` with a robust `max-age` (e.g. 2 years / `63072000`), `includeSubDomains`, and `preload` guarantees that modern browsers strictly enforce HTTPS connections prior to sending any network traffic.
+**Prevention:** Always declare `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload` in hosting headers configuration (`vercel.json`) alongside other baseline security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, and `Permissions-Policy`).
+
 ## 2026-11-08 - Delivering Clickjacking and Framing Controls via HTTP Response Headers
 **Vulnerability:** Modern web browsers completely ignore `<meta http-equiv="X-Frame-Options">` tags and Content Security Policy `frame-ancestors` directives declared in HTML document `<meta>` tags. Without HTTP-level headers, the site remained vulnerable to clickjacking and frame embedding attacks despite meta tag presence.
 **Learning:** Static site hosting platforms like Vercel serve raw files unless custom headers are declared in deployment configurations like `vercel.json`. HTML `<meta>` tags provide defense-in-depth for certain policies (like basic CSP and referrer), but critical protections like `X-Frame-Options` and `Permissions-Policy` require true HTTP response headers.
