@@ -121,11 +121,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
   function parseISODate(isoStr) {
     if (!isoStr || typeof isoStr !== 'string') return null;
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(isoStr.trim())) return null;
-    const parts = isoStr.split('-');
+    // 🔒 Security: Fast input length limit to mitigate ReDoS and buffer allocation risks
+    if (isoStr.length > 20) return null;
+    const trimmed = isoStr.trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return null;
+    const parts = trimmed.split('-');
     const year = parseInt(parts[0], 10);
     const month = parseInt(parts[1], 10) - 1;
     const day = parseInt(parts[2], 10);
+
+    // 🔒 Security: Enforce calendar year boundaries (1900-2100) to prevent tampering & invalid date values
+    if (year < 1900 || year > 2100 || month < 0 || month > 11 || day < 1 || day > 31) {
+      return null;
+    }
+
     const d = new Date(year, month, day);
     if (d.getFullYear() === year && d.getMonth() === month && d.getDate() === day) {
       return d;
@@ -422,6 +431,10 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   if (bdayDateInput) {
+    // 🔒 Security: Ensure date input conforms to calendar boundaries
+    bdayDateInput.setAttribute('min', '1900-01-01');
+    bdayDateInput.setAttribute('max', '2100-12-31');
+
     bdayDateInput.addEventListener('input', function () {
       state.bdayDate = bdayDateInput.value;
       const { turningAge } = getCachedCardDateInfo(state.bdayDate);
