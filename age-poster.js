@@ -436,13 +436,17 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // Error Handling UI
-  function showPosterError(msg) {
+  function showPosterError(msg, shouldFocus = false) {
     if (posterErrorBox && posterErrorMessage) {
       posterErrorMessage.textContent = msg;
       posterErrorBox.classList.remove('hidden');
     }
     if (posterDobInput) {
       posterDobInput.setAttribute('aria-invalid', 'true');
+      posterDobInput.setAttribute('aria-describedby', 'poster-error-message poster-dob-helper');
+      if (shouldFocus) {
+        posterDobInput.focus();
+      }
     }
   }
 
@@ -452,6 +456,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     if (posterDobInput) {
       posterDobInput.removeAttribute('aria-invalid');
+      posterDobInput.setAttribute('aria-describedby', 'poster-dob-helper');
     }
   }
 
@@ -1269,7 +1274,7 @@ document.addEventListener('DOMContentLoaded', function () {
     downloadPosterPngBtn.addEventListener('click', function () {
       const canvas = renderPosterToCanvas();
       if (!canvas) {
-        showPosterError('Please check your date of birth input.');
+        showPosterError('Please check your date of birth input.', true);
         return;
       }
 
@@ -1310,7 +1315,7 @@ document.addEventListener('DOMContentLoaded', function () {
     sharePosterBtn.addEventListener('click', function () {
       const canvas = renderPosterToCanvas();
       if (!canvas) {
-        showPosterError('Please check your date of birth input.');
+        showPosterError('Please check your date of birth input.', true);
         return;
       }
 
