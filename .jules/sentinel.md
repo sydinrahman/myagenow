@@ -1,5 +1,10 @@
 # Sentinel Journal - Security Learnings
 
+## 2026-11-20 - Uniform Date Parser Input Length Caps and Calendar Range Bounds Across Client Tools
+**Vulnerability:** Interactive generator tools parsing user date strings (`parseISODate`) without pre-regex length bounds (`isoStr.length > 20`) or numeric year restrictions (`1900-2100`) introduce ReDoS/CPU exhaustion risks from arbitrarily long strings and accept invalid or out-of-range dates, leading to UI desynchronization and potential buffer or rendering bugs.
+**Learning:** When developing multiple interactive generators (`script.js`, `age-poster.js`, `birthday-card.js`), validation routines can easily drift if defensive boundaries applied to one tool are not standardized across all parallel parsers and HTML inputs (`min="1900-01-01"` / `max="2100-12-31"`).
+**Prevention:** Always enforce a uniform defense-in-depth date parsing template across all interactive scripts: reject inputs exceeding 20 characters before running regular expressions, enforce year constraints (`year >= 1900 && year <= 2100`), and mirror those bounds on corresponding `<input type="date">` attributes.
+
 ## 2026-11-15 - Enforcing HTTPS and Preventing Downgrade Attacks with HSTS in Hosting Configurations
 **Vulnerability:** Without an explicit HTTP `Strict-Transport-Security` (HSTS) response header, initial user requests or external link transitions over unencrypted HTTP (or insecure networks) are vulnerable to man-in-the-middle (MITM) attacks and SSL-stripping before any application-level redirect takes place. Furthermore, HTML `<meta http-equiv="Strict-Transport-Security">` tags are explicitly ignored by modern browsers as an invalid delivery mechanism for HSTS.
 **Learning:** Static hosting environments must configure transport security at the edge/server response header level. Setting `Strict-Transport-Security` with a robust `max-age` (e.g. 2 years / `63072000`), `includeSubDomains`, and `preload` guarantees that modern browsers strictly enforce HTTPS connections prior to sending any network traffic.
