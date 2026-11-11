@@ -595,6 +595,15 @@ document.addEventListener('DOMContentLoaded', function () {
       renderColorPalettes();
       updateCardPreview();
       if (recipientInput) recipientInput.focus();
+
+      if (cardActionStatus) {
+        cardActionStatus.textContent = 'Birthday card reset to default';
+        setTimeout(() => {
+          if (cardActionStatus && cardActionStatus.textContent === 'Birthday card reset to default') {
+            cardActionStatus.textContent = '';
+          }
+        }, 2500);
+      }
     });
   }
 

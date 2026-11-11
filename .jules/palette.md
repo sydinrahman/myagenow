@@ -41,3 +41,7 @@
 ## 2026-12-09 - Accessible Checkbox Disclosure Synchronization with aria-controls & aria-expanded
 **Learning:** When a form checkbox functions as a disclosure toggle controlling the visibility of an auxiliary badge or preview section, omitting `aria-controls` and dynamic `aria-expanded` attributes deprives assistive tech users of knowing which element is controlled or whether its content is currently expanded. Initializing `aria-controls="[id]"` and `aria-expanded="false"`, then synchronizing `aria-expanded` on `change` and form reset events provides clear, accessible disclosure state feedback.
 **Action:** Always link toggle checkboxes to their controlled preview containers via `aria-controls` and dynamically update `aria-expanded` on state changes and resets.
+
+## 2026-12-16 - Accessible Character Counter and Form Reset Announcer
+**Learning:** In interactive customizers with character-limited text inputs, omitting the counter element ID from `aria-describedby` hides the constraint and current length from assistive technologies on focus. Pairing `aria-describedby="[helper-id] [counter-id]"` with `aria-live="polite"` and `aria-atomic="true"` on the counter communicates character limits, while dispatching status announcements to polite live regions on form resets prevents silent resets for non-sighted users.
+**Action:** Always include character counter element IDs in form field `aria-describedby` alongside helper notes and announce reset actions via polite status live regions.
