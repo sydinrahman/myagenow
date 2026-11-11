@@ -1284,7 +1284,8 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
 
-      const cleanName = (state.name || 'personal').toLowerCase().replace(/[^a-z0-9]/g, '-');
+      // 🔒 Security: Sanitize filename by stripping non-alphanumeric chars, enforcing length limits, and providing safe fallback
+      const cleanName = (state.name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 30) || 'personal';
       const filename = `myagenow-age-poster-${cleanName}.png`;
 
       canvas.toBlob(function (blob) {
