@@ -163,7 +163,7 @@
             <div class="form-group">
               <label for="dob-input">Date of Birth <span class="required">*</span></label>
               <div class="date-field">
-                <input id="dob-input" name="dob" type="date" aria-required="true" aria-describedby="dob-helper" placeholder="Select your date of birth" />
+                <input id="dob-input" name="dob" type="date" min="1900-01-01" aria-required="true" aria-describedby="dob-helper" placeholder="Select your date of birth" />
                 <span class="field-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="4" width="18" height="18" rx="2"></rect>
@@ -187,7 +187,7 @@
                 <button class="inline-action" id="today-quick-select" type="button" aria-label="Set target date to today" title="Set target date to today">Use Today</button>
               </div>
               <div class="date-field">
-                <input id="target-date-input" name="target-date" type="date" />
+                <input id="target-date-input" name="target-date" type="date" min="1900-01-01" max="2100-12-31" />
                 <span class="field-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="4" width="18" height="18" rx="2"></rect>
