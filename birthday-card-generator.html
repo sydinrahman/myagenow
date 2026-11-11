@@ -333,7 +333,7 @@
               <div class="form-group">
                 <div class="label-row">
                   <label for="birthday-message">Personalized Message</label>
-                  <span class="character-count" id="char-counter">0 / 280</span>
+                  <span class="character-count" id="char-counter" aria-live="polite" aria-atomic="true">0 / 280</span>
                 </div>
 
                 <div class="preset-pills-wrap" aria-label="Quick message presets">
@@ -353,7 +353,7 @@
                   name="birthday-message"
                   rows="4"
                   maxlength="280"
-                  aria-describedby="msg-helper"
+                  aria-describedby="msg-helper char-counter"
                   placeholder="Write your heartfelt birthday wishes..."
                 >Wishing you a year filled with wonderful adventures, endless laughter, and boundless joy. May all your dreams take flight this year! Happy Birthday!</textarea>
                 <span class="form-note" id="msg-helper">You can customize the message freely or click any example above to replace it.</span>
