@@ -952,4 +952,25 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
+  // ⚡ UI/UX: Preset Chips for 1-click test entry
+  const presetChips = document.querySelectorAll('.preset-chip');
+  presetChips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      const yearsAgo = parseInt(chip.getAttribute('data-years'), 10);
+      if (!isNaN(yearsAgo)) {
+        const d = new Date();
+        d.setFullYear(d.getFullYear() - yearsAgo);
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        if (dobInput) {
+          dobInput.value = `${yyyy}-${mm}-${dd}`;
+          presetChips.forEach(c => c.classList.remove('is-active'));
+          chip.classList.add('is-active');
+          performCalculation(true);
+        }
+      }
+    });
+  });
+
 });
