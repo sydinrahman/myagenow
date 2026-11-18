@@ -37,6 +37,8 @@ document.addEventListener('DOMContentLoaded', function () {
   const dayMilestoneProgressbar = document.getElementById('day-milestone-progressbar');
   const dayMilestoneBarfill = document.getElementById('day-milestone-barfill');
   const dayMilestoneSub = document.getElementById('day-milestone-sub');
+  const dayMilestoneStart = document.getElementById('day-milestone-start');
+  const dayMilestoneEnd = document.getElementById('day-milestone-end');
   const resMilestonesGrid = document.getElementById('res-milestones-grid');
   const resultsSection = document.getElementById('age-results');
 
@@ -472,6 +474,12 @@ document.addEventListener('DOMContentLoaded', function () {
 
       if (dayMilestoneBadge) {
         dayMilestoneBadge.textContent = `${result.overallPercentToTarget}% to ${formatNumber(result.nextDayMilestone)} Days`;
+      }
+      if (dayMilestoneStart) {
+        dayMilestoneStart.textContent = `${formatNumber(result.prevDayMilestone)} Days`;
+      }
+      if (dayMilestoneEnd) {
+        dayMilestoneEnd.textContent = `${formatNumber(result.nextDayMilestone)} Days`;
       }
       if (dayMilestoneProgressbar) {
         dayMilestoneProgressbar.setAttribute('aria-valuenow', String(result.overallPercentToTarget));
