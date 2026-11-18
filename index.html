@@ -16,7 +16,6 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.google-analytics.com https://api.producthunt.com https://images.unsplash.com https://plus.unsplash.com; frame-src 'none'; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.doubleclick.net; object-src 'none'; base-uri 'self'; form-action 'self';" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-    <meta http-equiv="X-Frame-Options" content="DENY" />
     <title>myagenow – Calculate Your Exact Age</title>
     <meta
       name="description"
@@ -24,69 +23,79 @@
     />
     <meta name="keywords" content="age calculator, exact age, birthday countdown, date of birth, age in years months days, zodiac calculator, milestones" />
     <meta name="author" content="myagenow" />
-    <link rel="canonical" href="https://myagenow.today/" />
+    <link rel="canonical" href="https://www.myagenow.today/" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:title" content="myagenow – Calculate Your Exact Age" />
     <meta property="og:description" content="Use myagenow to find your exact age in years, months, and days, see your next birthday countdown, zodiac sign, and life milestones." />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://myagenow.today/" />
-    <meta property="og:image" content="https://myagenow.today/og-image.png" />
+    <meta property="og:url" content="https://www.myagenow.today/" />
+    <meta property="og:image" content="https://www.myagenow.today/og-image.png" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="myagenow – Calculate Your Exact Age" />
     <meta name="twitter:description" content="Calculate your exact age in years, months, and days with zero data tracking." />
-    <meta name="twitter:image" content="https://myagenow.today/og-image.png" />
+    <meta name="twitter:image" content="https://www.myagenow.today/og-image.png" />
 
     <!-- Structured Data -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
-      "@graph": [
+      "@type": "WebApplication",
+      "@id": "https://www.myagenow.today/#webapp",
+      "name": "myagenow",
+      "url": "https://www.myagenow.today/",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "All",
+      "browserRequirements": "Requires JavaScript",
+      "description": "Free, private, instant exact age calculator calculating years, months, days, zodiac sign, and milestone countdowns entirely client-side."
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.myagenow.today/#faq",
+      "mainEntity": [
         {
-          "@type": "WebApplication",
-          "@id": "https://myagenow.today/#webapp",
-          "name": "myagenow",
-          "url": "https://myagenow.today/",
-          "applicationCategory": "UtilityApplication",
-          "operatingSystem": "All",
-          "browserRequirements": "Requires JavaScript",
-          "description": "Free, private, instant exact age calculator calculating years, months, days, zodiac sign, and milestone countdowns entirely client-side."
+          "@type": "Question",
+          "name": "How does an age calculator work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It calculates the calendar difference between your date of birth and the target date (today by default), breaking the duration down into completed calendar years, months, and remainder days according to the Gregorian calendar system."
+          }
         },
         {
-          "@type": "FAQPage",
-          "@id": "https://myagenow.today/#faq",
-          "mainEntity": [
-            {
-              "@type": "Question",
-              "name": "How does an age calculator work?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "It calculates the calendar difference between your date of birth and the target date (today by default), breaking the duration down into completed calendar years, months, and remainder days according to the Gregorian calendar system."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Is this age calculator completely free?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "Yes, 100% free with no registration, subscription, or software downloads required."
-              }
-            },
-            {
-              "@type": "Question",
-              "name": "Does the website store or share my birth date?",
-              "acceptedAnswer": {
-                "@type": "Answer",
-                "text": "No. All calculations run strictly client-side directly inside your web browser. No dates of birth or personal data are ever sent to, recorded, or stored on our servers."
-              }
-            }
-          ]
+          "@type": "Question",
+          "name": "Is this age calculator completely free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, 100% free with no registration, subscription, or software downloads required."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the website store or share my birth date?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. All calculations run strictly client-side directly inside your web browser. No dates of birth or personal data are ever sent to, recorded, or stored on our servers."
+          }
         }
       ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://www.myagenow.today/#organization",
+      "name": "myagenow",
+      "url": "https://www.myagenow.today/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.myagenow.today/og-image.png"
+      }
     }
+  ]
+}
     </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
