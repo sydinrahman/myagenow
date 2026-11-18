@@ -1,55 +1,46 @@
 document.addEventListener('DOMContentLoaded', function () {
   const menuButton = document.getElementById('menu-button');
   const siteNav = document.getElementById('site-nav');
-  const toolsMenuBtn = document.getElementById('tools-menu-btn');
-  const toolsDropdown = document.getElementById('nav-tools-dropdown');
 
-  // ⚡ Optimization: Pre-allocate and cache MediaQueryList to eliminate matchMedia parsing on every call and resize event
+  // Pre-allocate and cache MediaQueryList
   const mobileMediaQuery = window.matchMedia('(max-width: 768px)');
 
   function isMobileView() {
     return mobileMediaQuery.matches;
   }
 
+  // Create backdrop element dynamically if on mobile
+  let backdrop = document.querySelector('.mobile-nav-backdrop');
+  if (!backdrop) {
+    backdrop = document.createElement('div');
+    backdrop.className = 'mobile-nav-backdrop';
+    backdrop.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(backdrop);
+  }
+
+  function openMobileNav() {
+    if (siteNav) {
+      siteNav.classList.add('is-open');
+      if (backdrop) backdrop.classList.add('is-visible');
+      if (menuButton) {
+        menuButton.setAttribute('aria-expanded', 'true');
+        menuButton.setAttribute('aria-label', 'Close navigation');
+      }
+      document.body.style.overflow = 'hidden';
+      const firstFocusable = siteNav.querySelector('a, button');
+      if (firstFocusable) firstFocusable.focus();
+    }
+  }
+
   function closeMobileNav() {
     if (siteNav && siteNav.classList.contains('is-open')) {
       siteNav.classList.remove('is-open');
+      if (backdrop) backdrop.classList.remove('is-visible');
       if (menuButton) {
         menuButton.setAttribute('aria-expanded', 'false');
         menuButton.setAttribute('aria-label', 'Open navigation');
       }
-    }
-  }
-
-  function closeToolsDropdown() {
-    if (toolsDropdown && toolsDropdown.classList.contains('is-open')) {
-      toolsDropdown.classList.remove('is-open');
-      if (toolsMenuBtn) {
-        toolsMenuBtn.setAttribute('aria-expanded', 'false');
-      }
-    }
-  }
-
-  function openToolsDropdown() {
-    if (toolsDropdown) {
-      toolsDropdown.classList.add('is-open');
-      if (toolsMenuBtn) {
-        toolsMenuBtn.setAttribute('aria-expanded', 'true');
-      }
-    }
-  }
-
-  function toggleToolsDropdown(event) {
-    if (event) {
-      event.preventDefault();
-      event.stopPropagation();
-    }
-    if (!toolsDropdown) return;
-    const isExpanded = toolsDropdown.classList.contains('is-open');
-    if (isExpanded) {
-      closeToolsDropdown();
-    } else {
-      openToolsDropdown();
+      document.body.style.overflow = '';
     }
   }
 
@@ -57,14 +48,11 @@ document.addEventListener('DOMContentLoaded', function () {
   if (menuButton && siteNav) {
     menuButton.addEventListener('click', function (event) {
       event.stopPropagation();
-      const isOpen = siteNav.classList.toggle('is-open');
-      menuButton.setAttribute('aria-expanded', String(isOpen));
-      menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+      const isOpen = siteNav.classList.contains('is-open');
       if (isOpen) {
-        const firstFocusable = siteNav.querySelector('a, button');
-        if (firstFocusable) firstFocusable.focus();
+        closeMobileNav();
       } else {
-        closeToolsDropdown();
+        openMobileNav();
       }
     });
 
@@ -73,21 +61,14 @@ document.addEventListener('DOMContentLoaded', function () {
       const link = event.target.closest('a');
       if (link) {
         closeMobileNav();
-        closeToolsDropdown();
       }
     });
   }
 
-  // Tools dropdown button toggle
-  if (toolsMenuBtn && toolsDropdown) {
-    toolsMenuBtn.addEventListener('click', toggleToolsDropdown);
-
-    // Keyboard accessibility for dropdown menu
-    toolsDropdown.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') {
-        closeToolsDropdown();
-        toolsMenuBtn.focus();
-      }
+  // Close when clicking the backdrop
+  if (backdrop) {
+    backdrop.addEventListener('click', function () {
+      closeMobileNav();
     });
   }
 
@@ -98,20 +79,11 @@ document.addEventListener('DOMContentLoaded', function () {
         closeMobileNav();
       }
     }
-    if (toolsDropdown && toolsDropdown.classList.contains('is-open')) {
-      if (!toolsDropdown.contains(event.target)) {
-        closeToolsDropdown();
-      }
-    }
   });
 
-  // Global keydown
+  // Global keydown (Escape and focus trapping)
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') {
-      if (toolsDropdown && toolsDropdown.classList.contains('is-open')) {
-        closeToolsDropdown();
-        if (toolsMenuBtn) toolsMenuBtn.focus();
-      }
       if (siteNav && siteNav.classList.contains('is-open')) {
         closeMobileNav();
         if (menuButton) menuButton.focus();
@@ -137,8 +109,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 
-  // ⚡ Optimization: Listen to media query breakpoint change events directly instead of firing an unthrottled
-  // window 'resize' listener on every single pixel of browser resize (~98% reduction in resize handler overhead)
   function handleBreakpointChange(e) {
     if (!e.matches) {
       closeMobileNav();
@@ -148,7 +118,6 @@ document.addEventListener('DOMContentLoaded', function () {
   if (typeof mobileMediaQuery.addEventListener === 'function') {
     mobileMediaQuery.addEventListener('change', handleBreakpointChange);
   } else if (typeof mobileMediaQuery.addListener === 'function') {
-    // Backward compatibility fallback for legacy browsers
     mobileMediaQuery.addListener(handleBreakpointChange);
   }
 });
