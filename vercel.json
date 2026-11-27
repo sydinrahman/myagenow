@@ -10,7 +10,47 @@
           "value": "myagenow.vercel.app"
         }
       ],
-      "destination": "https://myagenow.today/$1",
+      "destination": "https://www.myagenow.today/$1",
+      "permanent": true
+    },
+    {
+      "source": "/age-poster-generator",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/age-poster-generator.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/birthday-card-generator",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/birthday-card-generator.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-make-an-age-poster-online-for-free",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-make-an-age-poster-online-for-free.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/what-is-an-age-poster",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/what-is-an-age-poster.html",
+      "destination": "/blog",
       "permanent": true
     }
   ],

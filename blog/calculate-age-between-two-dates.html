@@ -149,54 +149,109 @@
           </figure>
 
           <div class="blog-post-content">
+          <details class="toc-box" open>
+            <summary>
+              <span>On This Page (Table of Contents)</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <ol class="toc-list">
+              <li><a href="#what-is-date-difference">Understanding Chronological Date Duration</a></li>
+              <li><a href="#practical-use-cases">Practical Real-World Applications</a></li>
+              <li><a href="#step-by-step-borrowing-method">The Exact Gregorian Date Subtraction Algorithm</a></li>
+              <li><a href="#worked-example-tenure">Worked Demonstration: Calculating Job Tenure</a></li>
+              <li><a href="#excel-datedif-flaw">The Excel DATEDIF Bug and Common Software Pitfalls</a></li>
+              <li><a href="#frequently-asked-questions">Frequently Asked Questions (FAQ)</a></li>
+            </ol>
+          </details>
+
             <p>
-              Calculating age is usually done relative to today's date. However, there are many situations where you need to calculate someone's age on a specific date in the past or future—such as determining your age on your graduation day, retirement date, or historical event.
+              Calculating age is commonly thought of as finding how long someone has lived between their birth date and today. However, many practical scenarios require calculating the <strong>exact duration between two historical or future calendar dates</strong>—such as determining job tenure between start and resignation dates, measuring legal statutory limitation windows, or tracking project lifecycles.
+            </p>
+            <p>
+              Because months contain different numbers of days (28, 29, 30, or 31) and leap years occur every four years, subtracting two dates requires applying standard Gregorian calendar borrow logic. Below is a complete guide to calculating date differences accurately by hand or in software.
             </p>
 
-            <h2>Common Use Cases for Date-to-Date Calculations</h2>
+            <h2 id="what-is-date-difference">Understanding Chronological Date Duration</h2>
             <p>
-              Calculating the exact duration between two dates is essential for:
+              When measuring duration between two dates (Start Date and End Date), results can be expressed in two distinct ways:
             </p>
             <ul>
-              <li><strong>Historical &amp; Ancestry Research:</strong> Finding exact lifespan durations for genealogy records.</li>
-              <li><strong>Retirement &amp; Career Planning:</strong> Knowing your exact age when reaching pension eligibility or service milestones.</li>
-              <li><strong>Event Planning:</strong> Determining how old a child will be on the first day of school or an upcoming family vacation.</li>
+              <li><strong>Calendar Breakdown (Years, Months, Days):</strong> Reflects human calendar milestones (e.g., 3 years, 4 months, and 12 days). This method respects calendar boundaries and varying month lengths.</li>
+              <li><strong>Absolute Day Count:</strong> The total continuous 24-hour periods elapsed between the two dates (e.g., 1,230 days). Useful in banking interest calculations, scientific studies, and supply chain timelines.</li>
             </ul>
 
-            <h2>The Step-by-Step Formula</h2>
+            <h2 id="practical-use-cases">Practical Real-World Applications</h2>
             <p>
-              To find the difference between a <strong>Start Date</strong> and an <strong>End Date</strong>:
+              Measuring exact duration between two dates is standard in several industries:
             </p>
+            <ul>
+              <li><strong>Employment &amp; Pension Accrual:</strong> Severance benefits, vesting schedules, and vacation accrual are tied to exact years, months, and days of service.</li>
+              <li><strong>Tenancy &amp; Lease Agreements:</strong> Calculating prorated rent when a tenant moves in on the 14th of a 31-day month vs a 30-day month.</li>
+              <li><strong>Legal Statutes of Limitation:</strong> Civil lawsuits and tax audits require precise date counting to determine if an action was filed within statutory deadlines.</li>
+              <li><strong>Pediatric &amp; Veterinary Records:</strong> Monitoring infant developmental milestones or veterinary age between consultation dates.</li>
+            </ul>
 
-            <h3>1. Calculate Years</h3>
-            <p>Subtract the start year from the end year. Adjust down by 1 if the end month/day precedes the start month/day in the calendar year.</p>
+            <h2 id="step-by-step-borrowing-method">The Exact Gregorian Date Subtraction Algorithm</h2>
+            <p>
+              To calculate the difference manually between <strong>Start Date (YYYY-MM-DD)</strong> and <strong>End Date (YYYY-MM-DD)</strong>:
+            </p>
+            <ol>
+              <li><strong>Subtract Days:</strong> If End Day &ge; Start Day, compute <code>Days = End Day - Start Day</code>. If End Day &lt; Start Day, borrow 1 month from End Month and add the exact number of days in the month preceding the End Month.</li>
+              <li><strong>Subtract Months:</strong> If adjusted End Month &ge; Start Month, compute <code>Months = End Month - Start Month</code>. If adjusted End Month &lt; Start Month, borrow 1 year (12 months) from End Year.</li>
+              <li><strong>Subtract Years:</strong> Compute <code>Years = Adjusted End Year - Start Year</code>.</li>
+            </ol>
 
-            <h3>2. Calculate Months &amp; Days</h3>
-            <p>Adjust for uneven month lengths (28, 29, 30, or 31 days) when borrowing days from the previous month.</p>
-
+            <h2 id="worked-example-tenure">Worked Demonstration: Calculating Job Tenure</h2>
+            <p>
+              Let us calculate the exact duration of an employee's service who started on <strong>September 18, 2021</strong> and resigned on <strong>April 5, 2026</strong>.
+            </p>
             <div class="blog-callout">
-              <h3>Example Date Difference Calculation</h3>
+              <h3>Step-by-Step Calculation:</h3>
               <p>
-                <strong>Start Date (Birth Date):</strong> June 20, 1995<br />
-                <strong>End Date (Target Event):</strong> January 1, 2030<br />
-                <strong>Age on Target Date:</strong> 34 Years, 6 Months, and 12 Days.
+                <strong>Start Date:</strong> 2021-09-18 (Year: 2021, Month: 09, Day: 18)<br />
+                <strong>End Date:</strong> 2026-04-05 (Year: 2026, Month: 04, Day: 05)
               </p>
+              <ol>
+                <li>
+                  <strong>Days:</strong> End day (5) &lt; Start day (18). We borrow 1 month from April (Month 4 becomes Month 3, March). The month preceding April is March, which has 31 days. Add 31 to 5: <code>5 + 31 = 36 days</code>. Now subtract: <code>36 - 18 = 18 Days</code>.
+                </li>
+                <li>
+                  <strong>Months:</strong> Adjusted End Month is 3 (March); Start Month is 9 (September). Since 3 &lt; 9, borrow 1 year from 2026 (2026 becomes 2025). Add 12 to 3: <code>3 + 12 = 15 months</code>. Now subtract: <code>15 - 9 = 6 Months</code>.
+                </li>
+                <li>
+                  <strong>Years:</strong> Adjusted End Year is 2025. Subtract start year: <code>2025 - 2021 = 4 Years</code>.
+                </li>
+              </ol>
+              <p><strong>Total Duration:</strong> 4 Years, 6 Months, and 18 Days.</p>
             </div>
 
-            <h2>Related Calculators &amp; Guides</h2>
+            <h2 id="excel-datedif-flaw">The Excel DATEDIF Bug and Common Software Pitfalls</h2>
             <p>
-              Explore our other helpful tools and guides:
+              Many professionals use Microsoft Excel's undocumented <code>=DATEDIF(start_date, end_date, "MD")</code> function to calculate remaining days between two dates. However, Microsoft explicitly warns that the <code>"MD"</code> parameter has a known bug that can return negative numbers or incorrect day counts when evaluating dates across months of different lengths.
             </p>
-            <ul>
-              <li>Learn step-by-step principles in <a href="/blog/how-to-calculate-age">How to Calculate Your Exact Age</a>.</li>
-              <li>Find your current age today with <a href="/blog/how-old-am-i">How Old Am I? Calculate Your Exact Age</a>.</li>
-              <li>Discover your total lifespan in days with <a href="/blog/age-in-days">How Many Days Have You Been Alive?</a>.</li>
-            </ul>
+            <p>
+              To learn the robust, error-free formula for spreadsheets, review our tutorial on <a href="/blog/calculate-age-excel-google-sheets">how to calculate age in Excel and Google Sheets</a>.
+            </p>
 
-            <h2>Calculate Custom Target Dates Instantly</h2>
-            <p>
-              With <strong>myagenow</strong>, you can check the box to <em>"Calculate age on a specific future or past date"</em> and find the exact difference between any two dates instantly!
-            </p>
+            <h2 id="frequently-asked-questions">Frequently Asked Questions (FAQ)</h2>
+            <div class="faq-item" style="margin-bottom: 1rem;">
+              <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">Does the calculation include both the start date and end date?</h3>
+              <p>
+                Standard calendar subtraction is exclusive of the start date and inclusive of the end date (measuring full elapsed days). If your contract specifies that both the start and end dates are full working days (inclusive-inclusive), you add 1 day to the final day count.
+              </p>
+            </div>
+            <div class="faq-item" style="margin-bottom: 1rem;">
+              <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">How does calculating age between two dates differ from comparing two people's ages?</h3>
+              <p>
+                Calculating the duration between two dates measures a single elapsed timeline. Comparing two people's ages involves finding the difference between two birth dates on a common reference point. See our guide on <a href="/blog/calculate-age-difference-between-two-people">calculating age difference between two people</a>.
+              </p>
+            </div>
+            <div class="faq-item" style="margin-bottom: 1rem;">
+              <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">How do leap days affect the duration between two dates?</h3>
+              <p>
+                If the interval spans across February 29 in a leap year (e.g. 2024 or 2028), that additional day is naturally incorporated into the day count when borrowing from February.
+              </p>
+            </div>
 
             <!-- Standardized CTA Callout -->
             <div class="blog-cta-wrap" id="cta-callout">

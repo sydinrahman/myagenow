@@ -149,48 +149,137 @@
           </figure>
 
           <div class="blog-post-content">
+          <details class="toc-box" open>
+            <summary>
+              <span>On This Page (Table of Contents)</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <ol class="toc-list">
+              <li><a href="#how-birthday-countdown-works">How the Birthday Countdown Algorithm Works</a></li>
+              <li><a href="#leap-year-countdown-rules">Handling Leap Years and February 29th Birthdays</a></li>
+              <li><a href="#month-by-month-day-table">Days Remaining by Month: Quick Calendar Reference</a></li>
+              <li><a href="#worked-example-countdown">Worked Example: Calculating Days Left to Birthday</a></li>
+              <li><a href="#party-planning-timeline">Milestone Planning by Day Count</a></li>
+              <li><a href="#frequently-asked-questions">Frequently Asked Questions (FAQ)</a></li>
+            </ol>
+          </details>
+
             <p>
-              Whether you are planning a trip, organizing a party, or simply excited to celebrate another trip around the sun, counting down the days to your birthday is always exciting. But how do you accurately figure out how many days, weeks, or months are left until your next birthday?
+              Looking forward to your next birthday? Whether you are counting down the days to a milestone 21st, 30th, or 50th birthday, planning a vacation, or organizing an anniversary party, knowing <strong>exactly how many days are left until your next birthday</strong> helps you organize and plan ahead.
+            </p>
+            <p>
+              While finding the day count is intuitive, varying month lengths (28, 29, 30, and 31 days) and whether your countdown traverses a leap year can easily cause manual calculations to be off by one or two days. Below is the complete mathematical countdown formula, leap day rules, and planning milestones.
             </p>
 
-            <h2>How Birthday Countdowns Work</h2>
+            <h2 id="how-birthday-countdown-works">How the Birthday Countdown Algorithm Works</h2>
             <p>
-              To calculate how many days remain until your next birthday:
+              To determine how many days remain until your upcoming birthday:
             </p>
             <ol>
-              <li>Determine your birthday in the current calendar year.</li>
-              <li>If that date has already passed this year, set your target date to your birthday in the next calendar year.</li>
-              <li>Count the exact number of days between today's date and that target birthday date.</li>
+              <li>
+                <strong>Determine Next Birthday Year:</strong> Compare today's date with your birthday this calendar year. If today's date has passed your birthday (or today is your birthday), your next birthday occurs in <code>Current Year + 1</code>. If your birthday has not yet occurred this year, your next birthday is in <code>Current Year</code>.
+              </li>
+              <li>
+                <strong>Sum Remaining Days in the Current Month:</strong> Subtract today's day number from the total days in the current month.
+              </li>
+              <li>
+                <strong>Sum Days in Intervening Full Months:</strong> Add the exact number of calendar days in each full month lying between the current month and your birth month.
+              </li>
+              <li>
+                <strong>Add Birth Day of Target Month:</strong> Add the birth day number to the running total.
+              </li>
             </ol>
 
-            <div class="blog-callout">
-              <h3>Example Birthday Countdown Calculation</h3>
-              <p>
-                <strong>Today's Date:</strong> October 7, 2026<br />
-                <strong>Next Birthday:</strong> December 25, 2026<br />
-                <strong>Days Remaining:</strong> 79 Days (or 11 Weeks and 2 Days).
-              </p>
-            </div>
-
-            <h2>Special Case: Leap Year Birthdays (February 29)</h2>
+            <h2 id="leap-year-countdown-rules">Handling Leap Years and February 29th Birthdays</h2>
             <p>
-              If you were born on a leap day (February 29), calculating your next birthday requires special consideration during non-leap years. To learn how leap years affect your age and birthday calculations, check out our guide on <a href="/blog/leap-year-birthday">How Does a Leap Year Affect Your Birthday?</a>.
-            </p>
-
-            <h2>More Fun Birthday Insights</h2>
-            <p>
-              While waiting for your upcoming birthday, you can also discover other fun facts about your birth date:
+              A leap year inserts February 29 into the calendar, directly affecting the countdown:
             </p>
             <ul>
-              <li>Find out what day of the week you were born on with <a href="/blog/what-day-was-i-born">What Day of the Week Was I Born?</a>.</li>
-              <li>Learn about your astrological placement in <a href="/blog/zodiac-by-birthday">What Is Your Zodiac Sign Based on Your Birthday?</a>.</li>
-              <li>Check your current age down to the day using <a href="/blog/how-old-am-i">How Old Am I? Calculate Your Exact Age</a>.</li>
+              <li><strong>If your countdown crosses February:</strong> If the upcoming February is in a leap year (e.g. 2028, 2032), you must add 29 days for February instead of 28.</li>
+              <li><strong>If you were born on February 29:</strong> In common 365-day years, you celebrate on either February 28 or March 1. The countdown algorithm defaults to March 1 during non-leap years, and precisely targets February 29 during leap years. Read more in our guide on <a href="/blog/leap-year-birthday">how leap years affect birthdays</a>.</li>
             </ul>
 
-            <h2>Get Your Instant Birthday Countdown</h2>
+            <h2 id="month-by-month-day-table">Days Remaining by Month: Quick Calendar Reference</h2>
             <p>
-              Instead of manually counting calendar pages, let <strong>myagenow</strong> display your exact birthday countdown, day-count progress, and zodiac details in milliseconds!
+              Keep this calendar month-length table handy when adding days manually:
             </p>
+            <div class="table-responsive">
+              <table class="data-table" style="width: 100%; border-collapse: collapse; margin: 1rem 0;">
+                <thead>
+                  <tr style="background: var(--surface-muted); text-align: left; border-bottom: 2px solid var(--border);">
+                    <th style="padding: 0.65rem 0.85rem;">Month</th>
+                    <th style="padding: 0.65rem 0.85rem;">Standard Days</th>
+                    <th style="padding: 0.65rem 0.85rem;">Leap Year Days</th>
+                    <th style="padding: 0.65rem 0.85rem;">Quarter</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">January</td><td style="padding: 0.5rem 0.85rem;">31</td><td style="padding: 0.5rem 0.85rem;">31</td><td style="padding: 0.5rem 0.85rem;">Q1</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">February</td><td style="padding: 0.5rem 0.85rem;">28</td><td style="padding: 0.5rem 0.85rem;">29</td><td style="padding: 0.5rem 0.85rem;">Q1</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">March</td><td style="padding: 0.5rem 0.85rem;">31</td><td style="padding: 0.5rem 0.85rem;">31</td><td style="padding: 0.5rem 0.85rem;">Q1</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">April</td><td style="padding: 0.5rem 0.85rem;">30</td><td style="padding: 0.5rem 0.85rem;">30</td><td style="padding: 0.5rem 0.85rem;">Q2</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">May</td><td style="padding: 0.5rem 0.85rem;">31</td><td style="padding: 0.5rem 0.85rem;">31</td><td style="padding: 0.5rem 0.85rem;">Q2</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">June</td><td style="padding: 0.5rem 0.85rem;">30</td><td style="padding: 0.5rem 0.85rem;">30</td><td style="padding: 0.5rem 0.85rem;">Q2</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">July</td><td style="padding: 0.5rem 0.85rem;">31</td><td style="padding: 0.5rem 0.85rem;">31</td><td style="padding: 0.5rem 0.85rem;">Q3</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">August</td><td style="padding: 0.5rem 0.85rem;">31</td><td style="padding: 0.5rem 0.85rem;">31</td><td style="padding: 0.5rem 0.85rem;">Q3</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">September</td><td style="padding: 0.5rem 0.85rem;">30</td><td style="padding: 0.5rem 0.85rem;">30</td><td style="padding: 0.5rem 0.85rem;">Q3</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">October</td><td style="padding: 0.5rem 0.85rem;">31</td><td style="padding: 0.5rem 0.85rem;">31</td><td style="padding: 0.5rem 0.85rem;">Q4</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">November</td><td style="padding: 0.5rem 0.85rem;">30</td><td style="padding: 0.5rem 0.85rem;">30</td><td style="padding: 0.5rem 0.85rem;">Q4</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">December</td><td style="padding: 0.5rem 0.85rem;">31</td><td style="padding: 0.5rem 0.85rem;">31</td><td style="padding: 0.5rem 0.85rem;">Q4</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="worked-example-countdown">Worked Example: Calculating Days Left to Birthday</h2>
+            <p>
+              Suppose today is <strong>March 10, 2026</strong>, and your birthday is <strong>July 24</strong>:
+            </p>
+            <div class="blog-callout">
+              <ol>
+                <li><strong>Remaining in March:</strong> March has 31 days. <code>31 - 10 = 21 days remaining</code>.</li>
+                <li><strong>Full Intervening Months:</strong>
+                  <ul>
+                    <li>April: 30 days</li>
+                    <li>May: 31 days</li>
+                    <li>June: 30 days</li>
+                    <li>Subtotal intervening: <code>30 + 31 + 30 = 91 days</code>.</li>
+                  </ul>
+                </li>
+                <li><strong>Target Month (July):</strong> 24 days.</li>
+                <li><strong>Total Countdown:</strong> <code>21 + 91 + 24 = 136 Days until your birthday</code>.</li>
+              </ol>
+            </div>
+
+            <h2 id="party-planning-timeline">Milestone Planning by Day Count</h2>
+            <p>
+              Event organizers and party planners use these day benchmarks:
+            </p>
+            <ul>
+              <li><strong>100 Days Out:</strong> Perfect time to reserve popular event venues, block travel dates for out-of-town guests, or book flights.</li>
+              <li><strong>60 Days Out:</strong> Send formal invitations or RSVPs and confirm caterers.</li>
+              <li><strong>30 Days Out:</strong> Finalize guest lists, order custom cakes or decor, and plan activities.</li>
+              <li><strong>7 Days Out:</strong> Final headcount confirmation and preparation checklists.</li>
+            </ul>
+
+            <h2 id="frequently-asked-questions">Frequently Asked Questions (FAQ)</h2>
+            <div class="faq-item" style="margin-bottom: 1rem;">
+              <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">Does the countdown include today?</h3>
+              <p>
+                Standard countdowns measure full 24-hour periods remaining until midnight of your birthday. If your birthday is tomorrow, the countdown reads "1 day left."
+              </p>
+            </div>
+            <div class="faq-item" style="margin-bottom: 1rem;">
+              <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">What day of the week will my next birthday fall on?</h3>
+              <p>
+                Each year, your birthday shifts forward by 1 day of the week (e.g. from Tuesday to Wednesday) during common years, or by 2 days if crossing a leap day. Learn how to determine this with our guide on <a href="/blog/how-to-find-your-next-birthdays-day-of-the-week">finding your next birthday's day of the week</a>.
+              </p>
+            </div>
+            <div class="faq-item" style="margin-bottom: 1rem;">
+              <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">How can I see my exact birthday countdown live?</h3>
+              <p>
+                Enter your birth date on the <a href="/">myagenow homepage</a> to view an instant live countdown alongside your milestone progress bar.
+              </p>
+            </div>
 
             <!-- Standardized CTA Callout -->
             <div class="blog-cta-wrap" id="cta-callout">
