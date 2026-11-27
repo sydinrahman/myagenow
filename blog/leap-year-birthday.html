@@ -149,38 +149,117 @@
           </figure>
 
           <div class="blog-post-content">
+          <details class="toc-box" open>
+            <summary>
+              <span>On This Page (Table of Contents)</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <ol class="toc-list">
+              <li><a href="#what-is-a-leap-day">What Is a Leap Day and Why Does It Exist?</a></li>
+              <li><a href="#legal-birthday-feb-29">When Do Leap Year Babies Legally Turn 18 and 21?</a></li>
+              <li><a href="#odds-of-feb-29-birth">Mathematical Odds of Being Born on February 29th</a></li>
+              <li><a href="#digital-systems-glitches">How Computer Databases & ID Systems Handle Leap Days</a></li>
+              <li><a href="#upcoming-leap-years-table">Upcoming Leap Years Calendar (2028–2052)</a></li>
+              <li><a href="#frequently-asked-questions">Frequently Asked Questions (FAQ)</a></li>
+            </ol>
+          </details>
+
             <p>
-              A leap year contains 366 days instead of the standard 365 days. An extra intercalary day—<strong>February 29</strong>—is added to keep our astronomical calendar in alignment with Earth's orbit around the Sun.
+              Being born on <strong>February 29th</strong> makes you part of one of the rarest birthday cohorts in the world: the "leaplings" (or "leapers"). Because a leap year only occurs once every four years, people born on this date often joke that they are only a quarter of their real age!
+            </p>
+            <p>
+              However, having a leap day birthday also raises practical and legal questions: When do you officially turn 18 or 21 in common years? Does your driver's license renew on February 28 or March 1? How do government databases process February 29 birth dates? Below is the complete guide to the mathematics, legalities, and facts of leap year birthdays.
             </p>
 
-            <h2>The 3 Rules for Identifying a Leap Year</h2>
+            <h2 id="what-is-a-leap-day">What Is a Leap Day and Why Does It Exist?</h2>
             <p>
-              According to the Gregorian calendar system:
+              A leap day is an extra day inserted at the end of February to keep our calendar synchronized with Earth's orbit around the Sun:
             </p>
-
             <ul>
-              <li>Every year divisible by 4 is a leap year (e.g., 2020, 2024, 2028).</li>
-              <li><strong>Exception:</strong> Century years divisible by 100 are NOT leap years (e.g., 1900, 2100).</li>
-              <li><strong>Exception to the Exception:</strong> Century years divisible by 400 ARE leap years (e.g., 1600, 2000, 2400).</li>
+              <li><strong>The Solar Year (Tropical Year):</strong> Earth takes approximately <strong>365.2422 solar days</strong> (365 days, 5 hours, 48 minutes, and 46 seconds) to complete one revolution around the Sun.</li>
+              <li><strong>The Calendar Drift:</strong> If our calendar had exactly 365 days every year, the unaccounted 0.2422 day (~6 hours) would accumulate. After 100 years, the calendar would be off by approximately 24 days, causing seasons to gradually drift backward through the months.</li>
+              <li><strong>The Gregorian Leap Rule:</strong> To correct this, an extra day is added every year divisible by 4. To correct slight over-adjustments, century years (ending in 00) are NOT leap years unless they are also divisible by 400 (e.g., 2000 was a leap year; 1900 was not; 2100 will not be). Learn the astronomical equations in our guide on <a href="/blog/the-math-behind-leap-years">the math behind leap years</a>.</li>
             </ul>
 
-            <h2>When Do "Leaplings" Celebrate Their Birthday?</h2>
+            <h2 id="legal-birthday-feb-29">When Do Leap Year Babies Legally Turn 18 and 21?</h2>
             <p>
-              People born on February 29th (often called "leaplings") face a unique question during non-leap years. In common years with only 28 days in February, legal jurisdictions and individuals generally celebrate on one of two days:
+              During common 365-day years, when does a February 29 baby legally attain the rights of adulthood or alcohol purchase? The answer depends on legal jurisdiction:
             </p>
+            <ul>
+              <li><strong>United Kingdom &amp; Common Law:</strong> Under Section 9 of the Family Law Reform Act 1969, an individual attains a particular age on the first moment of the relevant anniversary of their birth. When born on February 29, the legal anniversary in a common year is officially <strong>March 1</strong>.</li>
+              <li><strong>United States:</strong> Most US states follow the English Common Law rule: if a person was born on February 29, they do not complete a full year until the 365th day has concluded, meaning legal adulthood begins on <strong>March 1</strong>. However, some state statutes (such as Indiana and Michigan) explicitly define February 28 as the statutory anniversary for license expiration.</li>
+              <li><strong>Social &amp; Family Celebrations:</strong> Most leaplings celebrate informally on either February 28 (the final day of February) or March 1 (the day after February 28).</li>
+            </ul>
 
+            <h2 id="odds-of-feb-29-birth">Mathematical Odds of Being Born on February 29th</h2>
+            <p>
+              What are the statistical chances of a baby being born on a leap day?
+            </p>
             <div class="blog-callout">
-              <h3>February 28th vs. March 1st</h3>
               <p>
-                <strong>February 28th:</strong> Celebrating on the last day of February maintains the birth month.<br />
-                <strong>March 1st:</strong> In many legal codes, official age advancement for February 29th births occurs on March 1st in non-leap years because 365 full days have elapsed.
+                In a standard 4-year cycle, there are <code>(3 &times; 365) + 366 = 1,461 total days</code>.<br />
+                Only 1 of those 1,461 days is February 29th.<br />
+                The mathematical probability is <code>1 / 1,461 &approx; 0.000684</code>, or approximately <strong>1 in 1,461 (0.0684%)</strong>.
+              </p>
+              <p style="margin: 0; font-size: 0.9rem; color: var(--text-soft);">
+                Out of approximately 8 billion people on Earth, only about 5 million are leaplings.
               </p>
             </div>
 
-            <h2>How myagenow Handles Leap Years</h2>
+            <h2 id="digital-systems-glitches">How Computer Databases &amp; ID Systems Handle Leap Days</h2>
             <p>
-              Our exact age algorithm dynamically checks whether a target or birth year is a leap year. For February 29th birth dates during common years, birthday countdowns evaluate accurately to February 28th to ensure your age readout remains 100% precise.
+              Poorly coded software systems historically struggled with February 29:
             </p>
+            <ul>
+              <li><strong>Date Validation Errors:</strong> Naive input validators that hardcode <code>day &le; 28</code> for month 2 reject valid February 29 dates unless leap year verification logic is explicitly included.</li>
+              <li><strong>Insurance &amp; Financial Software:</strong> Legacy COBOL and banking systems occasionally fail annual interest routines when encountering a birth date that does not exist in 3 out of 4 calendar years.</li>
+              <li><strong>Cloud Architecture Best Practices:</strong> Modern standards (ISO 8601) and frameworks (Unix epoch timestamp parsing) handle February 29 seamlessly by calculating milliseconds since January 1, 1970.</li>
+            </ul>
+
+            <h2 id="upcoming-leap-years-table">Upcoming Leap Years Calendar (2028–2052)</h2>
+            <p>
+              Leap day babies can look forward to upcoming true birthday celebrations in these years:
+            </p>
+            <div class="table-responsive">
+              <table class="data-table" style="width: 100%; border-collapse: collapse; margin: 1rem 0;">
+                <thead>
+                  <tr style="background: var(--surface-muted); text-align: left; border-bottom: 2px solid var(--border);">
+                    <th style="padding: 0.65rem 0.85rem;">Upcoming Leap Year</th>
+                    <th style="padding: 0.65rem 0.85rem;">Feb 29 Day of the Week</th>
+                    <th style="padding: 0.65rem 0.85rem;">Quadrennial Milestone</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;"><strong>2028</strong></td><td style="padding: 0.5rem 0.85rem;">Tuesday</td><td style="padding: 0.5rem 0.85rem;">Summer Olympics year (Los Angeles)</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;"><strong>2032</strong></td><td style="padding: 0.5rem 0.85rem;">Sunday</td><td style="padding: 0.5rem 0.85rem;">Weekend celebration year</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;"><strong>2036</strong></td><td style="padding: 0.5rem 0.85rem;">Friday</td><td style="padding: 0.5rem 0.85rem;">Weekend celebration year</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;"><strong>2040</strong></td><td style="padding: 0.5rem 0.85rem;">Wednesday</td><td style="padding: 0.5rem 0.85rem;">Mid-century countdown milestone</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;"><strong>2044</strong></td><td style="padding: 0.5rem 0.85rem;">Monday</td><td style="padding: 0.5rem 0.85rem;">New week celebration</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;"><strong>2048</strong></td><td style="padding: 0.5rem 0.85rem;">Saturday</td><td style="padding: 0.5rem 0.85rem;">Prime Saturday birthday celebration</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;"><strong>2052</strong></td><td style="padding: 0.5rem 0.85rem;">Thursday</td><td style="padding: 0.5rem 0.85rem;">Mid-21st century milestone</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="frequently-asked-questions">Frequently Asked Questions (FAQ)</h2>
+            <div class="faq-item" style="margin-bottom: 1rem;">
+              <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">What is someone born on February 29 called?</h3>
+              <p>
+                People born on leap day are affectionately referred to as <strong>leaplings</strong>, <strong>leapers</strong>, or <strong>leap year babies</strong>.
+              </p>
+            </div>
+            <div class="faq-item" style="margin-bottom: 1rem;">
+              <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">What is the Honour Society of Leap Year Day Babies?</h3>
+              <p>
+                The International Club for Leap Year Babies is a worldwide organization founded for people born on February 29th, with over 10,000 registered members globally sharing mutual experiences.
+              </p>
+            </div>
+            <div class="faq-item" style="margin-bottom: 1rem;">
+              <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">How does myagenow calculate exact age for February 29 birthdays?</h3>
+              <p>
+                Our algorithm accurately evaluates completed years on March 1 during common years, and marks your full birthday on February 29 during leap years. Try our <a href="/">Exact Age Calculator</a>.
+              </p>
+            </div>
 
             <!-- Standardized CTA Callout -->
             <div class="blog-cta-wrap" id="cta-callout">

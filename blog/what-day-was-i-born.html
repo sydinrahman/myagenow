@@ -149,52 +149,141 @@
           </figure>
 
           <div class="blog-post-content">
+          <details class="toc-box" open>
+            <summary>
+              <span>On This Page (Table of Contents)</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <ol class="toc-list">
+              <li><a href="#why-day-of-week-matters">Why People Want to Know the Day of the Week They Were Born</a></li>
+              <li><a href="#the-400-year-gregorian-cycle">The 400-Year Gregorian Calendar Mathematical Cycle</a></li>
+              <li><a href="#the-doomsday-rule">The "Doomsday Rule": Mental Math Shortcut for Any Date</a></li>
+              <li><a href="#zellers-congruence">Zeller's Congruence: The Universal Mathematical Equation</a></li>
+              <li><a href="#worked-example-day-born">Worked Example: Finding the Day for July 20, 1969</a></li>
+              <li><a href="#birth-day-frequency">Which Day of the Week Has the Most Births?</a></li>
+              <li><a href="#frequently-asked-questions">Frequently Asked Questions (FAQ)</a></li>
+            </ol>
+          </details>
+
             <p>
-              Have you ever wondered whether you were born on a energetic Monday, a restful Sunday, or a bustling Friday? Most people know their date of birth, but fewer know the exact day of the week they arrived into the world.
+              Everyone knows their date of birth, but surprisingly few people know the exact <strong>day of the week</strong> they arrived in the world. Were you born on a tranquil Sunday morning, a bustling Wednesday afternoon, or a lively Friday night?
+            </p>
+            <p>
+              Beyond nostalgia and baby book trivia, finding your day of birth illustrates the elegant mathematics of our 7-day cyclical calendar. Below is a complete guide explaining how the Gregorian calendar cycles work, how to use the famous "Doomsday Rule" mental math trick, and the statistical frequency of births by day of the week.
             </p>
 
-            <h2>How Do Algorithms Calculate the Day of the Week?</h2>
+            <h2 id="why-day-of-week-matters">Why People Want to Know the Day of the Week They Were Born</h2>
             <p>
-              Determining the day of the week for any past calendar date is based on mathematical algorithms such as <strong>Zeller's Congruence</strong> or the <strong>Doomsday Rule</strong>.
+              Interest in birth days spans several traditions and disciplines:
             </p>
+            <ul>
+              <li><strong>Cultural Traditions:</strong> In Ghanaian culture, children receive a traditional "day name" based on the day of the week they are born (e.g., Kofi for a Friday-born boy, Ama for a Saturday-born girl). In Thai culture, each day of the week has an associated color and symbolic Buddha posture.</li>
+              <li><strong>Folklore &amp; Rhymes:</strong> The traditional 19th-century nursery rhyme <em>"Monday's Child"</em> attributed personality traits based on birth days ("Monday's child is fair of face, Tuesday's child is full of grace...").</li>
+              <li><strong>Genealogy &amp; Archival Research:</strong> Verifying historical church registers, newspaper birth announcements, and family records.</li>
+            </ul>
 
+            <h2 id="the-400-year-gregorian-cycle">The 400-Year Gregorian Calendar Mathematical Cycle</h2>
             <p>
-              Because standard years have 365 days (52 weeks + 1 extra day), your birthday advances by 1 day of the week each non-leap year, and by 2 days following a leap year.
+              The Gregorian calendar repeats on an exact <strong>400-year cycle</strong>:
             </p>
+            <ul>
+              <li>Over 400 years, there are exactly 97 leap years (303 common years of 365 days + 97 leap years of 366 days).</li>
+              <li>Total days in 400 years = <code>(303 &times; 365) + (97 &times; 366) = 146,097 days</code>.</li>
+              <li>Remarkably, <code>146,097 / 7 = 20,871 exactly</code>, with zero remainder!</li>
+              <li>This mathematical certainty means the calendar repeats precisely every 400 years. October 15, 1626 fell on the exact same day of the week as October 15, 2026.</li>
+            </ul>
 
+            <h2 id="the-doomsday-rule">The "Doomsday Rule": Mental Math Shortcut for Any Date</h2>
+            <p>
+              Invented by legendary mathematician <strong>John Horton Conway</strong>, the <em>Doomsday Algorithm</em> allows anyone to calculate the day of the week for any date in history mentally:
+            </p>
+            <p>
+              In every year, several easy-to-remember dates always fall on the exact same day of the week (called the year's "Doomsday"):
+            </p>
+            <div class="table-responsive">
+              <table class="data-table" style="width: 100%; border-collapse: collapse; margin: 1rem 0;">
+                <thead>
+                  <tr style="background: var(--surface-muted); text-align: left; border-bottom: 2px solid var(--border);">
+                    <th style="padding: 0.65rem 0.85rem;">Month</th>
+                    <th style="padding: 0.65rem 0.85rem;">Doomsday Anchor Date</th>
+                    <th style="padding: 0.65rem 0.85rem;">Mnemonic / Memory Hook</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">January</td><td style="padding: 0.5rem 0.85rem;">January 3 (Jan 4 in Leap Year)</td><td style="padding: 0.5rem 0.85rem;">First week anchor</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">February</td><td style="padding: 0.5rem 0.85rem;">February 28 (Feb 29 in Leap Year)</td><td style="padding: 0.5rem 0.85rem;">Last day of February</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">April</td><td style="padding: 0.5rem 0.85rem;">4/4 (April 4)</td><td style="padding: 0.5rem 0.85rem;">Double even month</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">May</td><td style="padding: 0.5rem 0.85rem;">5/9 (May 9)</td><td style="padding: 0.5rem 0.85rem;">"Working 9 to 5 at 7-Eleven"</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">June</td><td style="padding: 0.5rem 0.85rem;">6/6 (June 6)</td><td style="padding: 0.5rem 0.85rem;">Double even month</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">July</td><td style="padding: 0.5rem 0.85rem;">7/11 (July 11)</td><td style="padding: 0.5rem 0.85rem;">"7-Eleven convenience store"</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">August</td><td style="padding: 0.5rem 0.85rem;">8/8 (August 8)</td><td style="padding: 0.5rem 0.85rem;">Double even month</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">September</td><td style="padding: 0.5rem 0.85rem;">9/5 (September 5)</td><td style="padding: 0.5rem 0.85rem;">"Working 9 to 5"</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">October</td><td style="padding: 0.5rem 0.85rem;">10/10 (October 10)</td><td style="padding: 0.5rem 0.85rem;">Double even month</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">November</td><td style="padding: 0.5rem 0.85rem;">11/7 (November 7)</td><td style="padding: 0.5rem 0.85rem;">"7-Eleven convenience store"</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">December</td><td style="padding: 0.5rem 0.85rem;">12/12 (December 12)</td><td style="padding: 0.5rem 0.85rem;">Double even month</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="zellers-congruence">Zeller's Congruence: The Universal Mathematical Equation</h2>
+            <p>
+              In computer science, Christian Zeller's 1882 formula calculates the day of the week algebraically for any date:
+            </p>
             <div class="blog-callout">
-              <h3>Practical Example</h3>
-              <p>
-                <strong>Date of Birth:</strong> January 15, 2002<br />
-                <strong>Calculation Result:</strong> Tuesday<br />
-                <strong>Fun Fact:</strong> People born on a Tuesday share their birth weekday with notable historical milestones!
+              <p style="font-family: monospace; font-size: 0.95rem; margin: 0 0 0.5rem;">
+                h = (q + &lfloor;13(m + 1)/5&rfloor; + K + &lfloor;K/4&rfloor; + &lfloor;J/4&rfloor; - 2J) mod 7
+              </p>
+              <p style="margin: 0; font-size: 0.85rem; color: var(--text-soft);">
+                Where <code>q</code> = day of month, <code>m</code> = month (March=3...January=13 of prev year), <code>K</code> = year of century, and <code>J</code> = zero-based century. The result <code>h</code> yields: 0=Saturday, 1=Sunday, 2=Monday, 3=Tuesday, 4=Wednesday, 5=Thursday, 6=Friday.
               </p>
             </div>
 
-            <h2>What Your Birth Weekday Tells You</h2>
+            <h2 id="worked-example-day-born">Worked Example: Finding the Day for July 20, 1969</h2>
             <p>
-              Knowing your birth weekday unlocks several fun insights:
+              Let us determine what day of the week Apollo 11 landed on the Moon (July 20, 1969):
+            </p>
+            <div class="blog-callout">
+              <ol>
+                <li>In 1969, the anchor Doomsday was <strong>Friday</strong>.</li>
+                <li>In July, the Doomsday anchor date is <strong>July 11</strong> (which fell on a Friday).</li>
+                <li>Add 7 days: July 18 was also a Friday.</li>
+                <li>Count forward: July 19 was Saturday, and <strong>July 20 was a Sunday</strong>.</li>
+              </ol>
+              <p><strong>Result:</strong> Neil Armstrong stepped onto the lunar surface on a <strong>Sunday</strong>.</p>
+            </div>
+
+            <h2 id="birth-day-frequency">Which Day of the Week Has the Most Births?</h2>
+            <p>
+              Statistically, are births evenly distributed across all seven days?
+            </p>
+            <p>
+              According to health statistics from the CDC (Centers for Disease Control and Prevention), births are <strong>not evenly distributed</strong>:
             </p>
             <ul>
-              <li><strong>Nursery Rhyme Traditions:</strong> Old traditions like <em>"Monday's Child"</em> assigned characteristics based on birth days.</li>
-              <li><strong>Birthday Day Shifts:</strong> You can predict which day of the week your future birthdays will fall on.</li>
-              <li><strong>Zodiac &amp; Astrological Connections:</strong> Pair your day of the week with your astrological sign from our <a href="/blog/zodiac-by-birthday">Zodiac Sign Guide</a>.</li>
+              <li><strong>Tuesday and Thursday:</strong> Have the highest birth rates globally.</li>
+              <li><strong>Saturday and Sunday:</strong> Have significantly lower birth rates (up to 25–30% fewer births).</li>
+              <li><strong>Reason:</strong> Modern obstetrics involves scheduled inductions and planned Cesarean deliveries, which hospitals overwhelmingly schedule during standard weekday operating hours rather than weekends.</li>
             </ul>
 
-            <h2>Related Articles &amp; Tools</h2>
-            <p>
-              Check out these additional tools and guides on <strong>myagenow</strong>:
-            </p>
-            <ul>
-              <li>Find how many days remain until your next birthday in <a href="/blog/how-many-days-until-my-birthday">How Many Days Until My Birthday?</a>.</li>
-              <li>Calculate your complete age in years, months, and days with <a href="/blog/how-old-am-i">How Old Am I? Calculate Your Exact Age</a>.</li>
-              <li>Learn how leap years shift weekdays in <a href="/blog/leap-year-birthday">How Does a Leap Year Affect Your Birthday?</a>.</li>
-            </ul>
-
-            <h2>Find Your Birth Weekday Instantly</h2>
-            <p>
-              Enter your date of birth into <strong>myagenow</strong> to reveal the exact day of the week you were born, along with your next birthday weekday, zodiac sign, and age in years, months, and days!
-            </p>
+            <h2 id="frequently-asked-questions">Frequently Asked Questions (FAQ)</h2>
+            <div class="faq-item" style="margin-bottom: 1rem;">
+              <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">What is my astrological zodiac sign based on my birthday?</h3>
+              <p>
+                Your birthday determines your astrological sun sign based on the celestial equinoxes and solstices. See our complete date reference table in <a href="/blog/zodiac-by-birthday">What Is Your Zodiac Sign Based on Your Birthday?</a>.
+              </p>
+            </div>
+            <div class="faq-item" style="margin-bottom: 1rem;">
+              <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">Why did Britain lose 11 days in September 1752?</h3>
+              <p>
+                When Britain adopted the Gregorian calendar in September 1752, they jumped from September 2 straight to September 14 to correct the 11-day drift of the ancient Julian calendar. Births recorded before September 1752 in British territories require Julian-to-Gregorian adjustment.
+              </p>
+            </div>
+            <div class="faq-item" style="margin-bottom: 1rem;">
+              <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">How can I instantly find what day I was born?</h3>
+              <p>
+                Simply enter your birth date into the <a href="/">myagenow calculator</a> to see your exact birth day of the week, total days lived, and zodiac sign in milliseconds.
+              </p>
+            </div>
 
             <!-- Standardized CTA Callout -->
             <div class="blog-cta-wrap" id="cta-callout">
