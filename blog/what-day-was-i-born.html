@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-5749BF37MP"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-5749BF37MP');
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2563eb" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://api.producthunt.com https://images.unsplash.com https://plus.unsplash.com; frame-src 'none'; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com https://*.doubleclick.net; object-src 'none'; base-uri 'self'; form-action 'self';" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+    <title>What Day of the Week Was I Born? | myagenow</title>
+    <meta name="description" content="Find out which day of the week you were born using your date of birth and learn how weekday calculation algorithms work." />
+    <meta name="keywords" content="what day of the week was i born, day born calculator, birth day of week, day of birth algorithm" />
+    <meta name="author" content="myagenow" />
+    <link rel="canonical" href="https://www.myagenow.today/blog/what-day-was-i-born" />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:title" content="What Day of the Week Was I Born? | myagenow" />
+    <meta property="og:description" content="Find out which day of the week you were born using your date of birth and learn how weekday calculation algorithms work." />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.myagenow.today/blog/what-day-was-i-born" />
+    <meta property="og:image" content="https://www.myagenow.today/og-image.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="What Day of the Week Was I Born? | myagenow" />
+    <meta name="twitter:description" content="Find out which day of the week you were born using your date of birth and learn how weekday calculation algorithms work." />
+    <meta name="twitter:image" content="https://www.myagenow.today/og-image.png" />
+
+    <!-- Structured Data -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../styles.css" />
+    <script src="../navigation.js" defer></script>
+      <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "What Day of the Week Was I Born?",
+      "description": "Find out which day of the week you were born using your date of birth and learn how weekday calculation algorithms work.",
+      "datePublished": "2026-10-10",
+      "author": {
+        "@type": "Organization",
+        "name": "myagenow"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "myagenow",
+        "url": "https://www.myagenow.today/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.myagenow.today/og-image.png"
+        }
+      },
+      "dateModified": "2026-10-10",
+      "image": "https://www.myagenow.today/og-image.png",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.myagenow.today/blog/what-day-was-i-born"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.myagenow.today/blog/what-day-was-i-born#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.myagenow.today/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.myagenow.today/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What Day of the Week Was I Born?",
+          "item": "https://www.myagenow.today/blog/what-day-was-i-born"
+        }
+      ]
+    }
+  ]
+}
+    </script>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header class="site-header">
+      <div class="container">
+        <a href="/" class="brand" aria-label="myagenow home">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span class="brand-name">myagenow</span>
+        </a>
+
+        <button class="menu-button" id="menu-button" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">
+          <span></span><span></span><span></span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+          <a href="/#features">Features</a>
+          <a href="/#how-it-works">How It Works</a>
+          <a href="/#faq">FAQ</a>
+          <a href="/blog" class="active">Blog</a>
+          <a href="/about">About</a>
+        </nav>
+      </div>
+    </header>
+
+          <main id="main-content" tabindex="-1" class="page-shell">
+      <div class="legal-container">
+        <article class="blog-post-card">
+          <nav class="article-breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span class="sep">&rsaquo;</span>
+            <a href="/blog">Blog</a>
+            <span class="sep">&rsaquo;</span>
+            <span aria-current="page">What Day of the Week Was I Born?</span>
+          </nav>
+          <header class="blog-post-header">
+            <div class="badge-pill">
+              <span class="dot" aria-hidden="true"></span>
+              Time &amp; Astronomy
+            </div>
+            <h1>What Day of the Week Was I Born?</h1>
+            <p class="blog-post-meta">
+              Published on <strong>October 10, 2026</strong> • By <strong>myagenow Team</strong>
+            </p>
+          </header>
+
+          <figure class="article-hero-media">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80" alt="Weekly calendar planner page for finding day of the week born" class="article-hero-img" loading="eager" width="1200" height="675" />
+            <figcaption class="article-hero-caption">Weekday math algorithms can instantly determine whether you were born on a Monday or Sunday.</figcaption>
+          </figure>
+
+          <div class="blog-post-content">
+          <details class="toc-box" open>
+            <summary>
+              <span>On This Page (Table of Contents)</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </summary>
+            <ol class="toc-list">
+              <li><a href="#why-day-of-week-matters">Why People Want to Know the Day of the Week They Were Born</a></li>
+              <li><a href="#the-400-year-gregorian-cycle">The 400-Year Gregorian Calendar Mathematical Cycle</a></li>
+              <li><a href="#the-doomsday-rule">The "Doomsday Rule": Mental Math Shortcut for Any Date</a></li>
+              <li><a href="#zellers-congruence">Zeller's Congruence: The Universal Mathematical Equation</a></li>
+              <li><a href="#worked-example-day-born">Worked Example: Finding the Day for July 20, 1969</a></li>
+              <li><a href="#birth-day-frequency">Which Day of the Week Has the Most Births?</a></li>
+              <li><a href="#frequently-asked-questions">Frequently Asked Questions (FAQ)</a></li>
+            </ol>
+          </details>
+
+            <p>
+              Everyone knows their date of birth, but surprisingly few people know the exact <strong>day of the week</strong> they arrived in the world. Were you born on a tranquil Sunday morning, a bustling Wednesday afternoon, or a lively Friday night?
+            </p>
+            <p>
+              Beyond nostalgia and baby book trivia, finding your day of birth illustrates the elegant mathematics of our 7-day cyclical calendar. Below is a complete guide explaining how the Gregorian calendar cycles work, how to use the famous "Doomsday Rule" mental math trick, and the statistical frequency of births by day of the week.
+            </p>
+
+            <h2 id="why-day-of-week-matters">Why People Want to Know the Day of the Week They Were Born</h2>
+            <p>
+              Interest in birth days spans several traditions and disciplines:
+            </p>
+            <ul>
+              <li><strong>Cultural Traditions:</strong> In Ghanaian culture, children receive a traditional "day name" based on the day of the week they are born (e.g., Kofi for a Friday-born boy, Ama for a Saturday-born girl). In Thai culture, each day of the week has an associated color and symbolic Buddha posture.</li>
+              <li><strong>Folklore &amp; Rhymes:</strong> The traditional 19th-century nursery rhyme <em>"Monday's Child"</em> attributed personality traits based on birth days ("Monday's child is fair of face, Tuesday's child is full of grace...").</li>
+              <li><strong>Genealogy &amp; Archival Research:</strong> Verifying historical church registers, newspaper birth announcements, and family records.</li>
+            </ul>
+
+            <h2 id="the-400-year-gregorian-cycle">The 400-Year Gregorian Calendar Mathematical Cycle</h2>
+            <p>
+              The Gregorian calendar repeats on an exact <strong>400-year cycle</strong>:
+            </p>
+            <ul>
+              <li>Over 400 years, there are exactly 97 leap years (303 common years of 365 days + 97 leap years of 366 days).</li>
+              <li>Total days in 400 years = <code>(303 &times; 365) + (97 &times; 366) = 146,097 days</code>.</li>
+              <li>Remarkably, <code>146,097 / 7 = 20,871 exactly</code>, with zero remainder!</li>
+              <li>This mathematical certainty means the calendar repeats precisely every 400 years. October 15, 1626 fell on the exact same day of the week as October 15, 2026.</li>
+            </ul>
+
+            <h2 id="the-doomsday-rule">The "Doomsday Rule": Mental Math Shortcut for Any Date</h2>
+            <p>
+              Invented by legendary mathematician <strong>John Horton Conway</strong>, the <em>Doomsday Algorithm</em> allows anyone to calculate the day of the week for any date in history mentally:
+            </p>
+            <p>
+              In every year, several easy-to-remember dates always fall on the exact same day of the week (called the year's "Doomsday"):
+            </p>
+            <div class="table-responsive">
+              <table class="data-table" style="width: 100%; border-collapse: collapse; margin: 1rem 0;">
+                <thead>
+                  <tr style="background: var(--surface-muted); text-align: left; border-bottom: 2px solid var(--border);">
+                    <th style="padding: 0.65rem 0.85rem;">Month</th>
+                    <th style="padding: 0.65rem 0.85rem;">Doomsday Anchor Date</th>
+                    <th style="padding: 0.65rem 0.85rem;">Mnemonic / Memory Hook</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">January</td><td style="padding: 0.5rem 0.85rem;">January 3 (Jan 4 in Leap Year)</td><td style="padding: 0.5rem 0.85rem;">First week anchor</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">February</td><td style="padding: 0.5rem 0.85rem;">February 28 (Feb 29 in Leap Year)</td><td style="padding: 0.5rem 0.85rem;">Last day of February</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">April</td><td style="padding: 0.5rem 0.85rem;">4/4 (April 4)</td><td style="padding: 0.5rem 0.85rem;">Double even month</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">May</td><td style="padding: 0.5rem 0.85rem;">5/9 (May 9)</td><td style="padding: 0.5rem 0.85rem;">"Working 9 to 5 at 7-Eleven"</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">June</td><td style="padding: 0.5rem 0.85rem;">6/6 (June 6)</td><td style="padding: 0.5rem 0.85rem;">Double even month</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">July</td><td style="padding: 0.5rem 0.85rem;">7/11 (July 11)</td><td style="padding: 0.5rem 0.85rem;">"7-Eleven convenience store"</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">August</td><td style="padding: 0.5rem 0.85rem;">8/8 (August 8)</td><td style="padding: 0.5rem 0.85rem;">Double even month</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">September</td><td style="padding: 0.5rem 0.85rem;">9/5 (September 5)</td><td style="padding: 0.5rem 0.85rem;">"Working 9 to 5"</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">October</td><td style="padding: 0.5rem 0.85rem;">10/10 (October 10)</td><td style="padding: 0.5rem 0.85rem;">Double even month</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">November</td><td style="padding: 0.5rem 0.85rem;">11/7 (November 7)</td><td style="padding: 0.5rem 0.85rem;">"7-Eleven convenience store"</td></tr>
+                  <tr style="border-bottom: 1px solid var(--border);"><td style="padding: 0.5rem 0.85rem;">December</td><td style="padding: 0.5rem 0.85rem;">12/12 (December 12)</td><td style="padding: 0.5rem 0.85rem;">Double even month</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h2 id="zellers-congruence">Zeller's Congruence: The Universal Mathematical Equation</h2>
+            <p>
+              In computer science, Christian Zeller's 1882 formula calculates the day of the week algebraically for any date:
+            </p>
+            <div class="blog-callout">
+              <p style="font-family: monospace; font-size: 0.95rem; margin: 0 0 0.5rem;">
+                h = (q + &lfloor;13(m + 1)/5&rfloor; + K + &lfloor;K/4&rfloor; + &lfloor;J/4&rfloor; - 2J) mod 7
+              </p>
+              <p style="margin: 0; font-size: 0.85rem; color: var(--text-soft);">
+                Where <code>q</code> = day of month, <code>m</code> = month (March=3...January=13 of prev year), <code>K</code> = year of century, and <code>J</code> = zero-based century. The result <code>h</code> yields: 0=Saturday, 1=Sunday, 2=Monday, 3=Tuesday, 4=Wednesday, 5=Thursday, 6=Friday.
+              </p>
+            </div>
+
+            <h2 id="worked-example-day-born">Worked Example: Finding the Day for July 20, 1969</h2>
+            <p>
+              Let us determine what day of the week Apollo 11 landed on the Moon (July 20, 1969):
+            </p>
+            <div class="blog-callout">
+              <ol>
+                <li>In 1969, the anchor Doomsday was <strong>Friday</strong>.</li>
+                <li>In July, the Doomsday anchor date is <strong>July 11</strong> (which fell on a Friday).</li>
+                <li>Add 7 days: July 18 was also a Friday.</li>
+                <li>Count forward: July 19 was Saturday, and <strong>July 20 was a Sunday</strong>.</li>
+              </ol>
+              <p><strong>Result:</strong> Neil Armstrong stepped onto the lunar surface on a <strong>Sunday</strong>.</p>
+            </div>
+
+            <h2 id="birth-day-frequency">Which Day of the Week Has the Most Births?</h2>
+            <p>
+              Statistically, are births evenly distributed across all seven days?
+            </p>
+            <p>
+              According to health statistics from the CDC (Centers for Disease Control and Prevention), births are <strong>not evenly distributed</strong>:
+            </p>
+            <ul>
+              <li><strong>Tuesday and Thursday:</strong> Have the highest birth rates globally.</li>
+              <li><strong>Saturday and Sunday:</strong> Have significantly lower birth rates (up to 25–30% fewer births).</li>
+              <li><strong>Reason:</strong> Modern obstetrics involves scheduled inductions and planned Cesarean deliveries, which hospitals overwhelmingly schedule during standard weekday operating hours rather than weekends.</li>
+            </ul>
+
+            <h2 id="frequently-asked-questions">Frequently Asked Questions (FAQ)</h2>
+            <div class="faq-item" style="margin-bottom: 1rem;">
+              <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">What is my astrological zodiac sign based on my birthday?</h3>
+              <p>
+                Your birthday determines your astrological sun sign based on the celestial equinoxes and solstices. See our complete date reference table in <a href="/blog/zodiac-by-birthday">What Is Your Zodiac Sign Based on Your Birthday?</a>.
+              </p>
+            </div>
+            <div class="faq-item" style="margin-bottom: 1rem;">
+              <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">Why did Britain lose 11 days in September 1752?</h3>
+              <p>
+                When Britain adopted the Gregorian calendar in September 1752, they jumped from September 2 straight to September 14 to correct the 11-day drift of the ancient Julian calendar. Births recorded before September 1752 in British territories require Julian-to-Gregorian adjustment.
+              </p>
+            </div>
+            <div class="faq-item" style="margin-bottom: 1rem;">
+              <h3 style="font-size: 1.05rem; margin-bottom: 0.35rem;">How can I instantly find what day I was born?</h3>
+              <p>
+                Simply enter your birth date into the <a href="/">myagenow calculator</a> to see your exact birth day of the week, total days lived, and zodiac sign in milliseconds.
+              </p>
+            </div>
+
+            <!-- Standardized CTA Callout -->
+            <div class="blog-cta-wrap" id="cta-callout">
+              <h3>Calculate Your Exact Age &amp; Life Milestones</h3>
+              <p>
+                Want to know your exact age down to years, months, and days? Check your lifetime stats, total days lived, and upcoming birthday countdown 100% privately in your browser.
+              </p>
+              <div class="blog-cta-actions">
+                <a href="/" class="primary-btn inline-btn">
+                  <span>Calculate Exact Age</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            </div>
+            <!-- Related Articles Section -->
+            <section class="related-articles-section" aria-label="Related articles">
+              <div class="related-articles-header">
+                <span class="dot" aria-hidden="true"></span>
+                <h3>Related Articles</h3>
+              </div>
+              <div class="related-articles-grid">
+              <article class="blog-card related-card">
+                <div class="blog-card-image-wrap">
+                  <img src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=1200&q=80" alt="Starlit night sky representing astrological zodiac signs" class="blog-card-img" loading="lazy" width="600" height="338" />
+                </div>
+                <div class="blog-card-badge">Time &amp; Astronomy</div>
+                <h4><a href="/blog/zodiac-by-birthday">What Is Your Zodiac Sign Based on Your Birthday?</a></h4>
+                <p>Find out how your birth date determines your astrological zodiac sign, tropical zodiac date ranges, and element...</p>
+                <div class="blog-card-meta">
+                  <span class="blog-card-date">October 18, 2026</span>
+                  <a href="/blog/zodiac-by-birthday" class="blog-card-link">Read article &rarr;</a>
+                </div>
+              </article>
+
+              <article class="blog-card related-card">
+                <div class="blog-card-image-wrap">
+                  <img src="https://images.unsplash.com/photo-1508921912186-1d1a45ebb3c1?auto=format&fit=crop&w=1200&q=80" alt="February calendar page highlighting leap year birthday" class="blog-card-img" loading="lazy" width="600" height="338" />
+                </div>
+                <div class="blog-card-badge">Time &amp; Astronomy</div>
+                <h4><a href="/blog/leap-year-birthday">How Does a Leap Year Affect Your Birthday?</a></h4>
+                <p>Learn how leap years work, how February 29th leap year birthdays are calculated in common years, and calendar ru...</p>
+                <div class="blog-card-meta">
+                  <span class="blog-card-date">October 25, 2026</span>
+                  <a href="/blog/leap-year-birthday" class="blog-card-link">Read article &rarr;</a>
+                </div>
+              </article>
+
+              <article class="blog-card related-card">
+                <div class="blog-card-image-wrap">
+                  <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80" alt="Calendar pages and pocket watch representing leap year math calculations" class="blog-card-img" loading="lazy" width="600" height="338" />
+                </div>
+                <div class="blog-card-badge">Time &amp; Astronomy</div>
+                <h4><a href="/blog/the-math-behind-leap-years">The Math Behind Leap Years: Why Our Calendar Needs Adjusting</a></h4>
+                <p>Discover the math behind leap years: tropical vs calendar years, Julian and Gregorian calendar rules, century ex...</p>
+                <div class="blog-card-meta">
+                  <span class="blog-card-date">October 27, 2026</span>
+                  <a href="/blog/the-math-behind-leap-years" class="blog-card-link">Read article &rarr;</a>
+                </div>
+              </article>
+              </div>
+            </section>
+          </div>
+        </article>
+      </div>
+    </main>
+
+        <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <a href="/" class="brand" aria-label="myagenow home">
+              <span class="brand-mark" aria-hidden="true">M</span>
+              <span class="brand-name">myagenow</span>
+            </a>
+            <p class="footer-desc">Free, private, and accurate age and birthday tools.</p>
+          </div>
+
+          <div class="footer-col">
+            <span class="footer-col-title">Tools</span>
+            <a href="/">Age Calculator</a>
+          </div>
+
+          <div class="footer-col">
+            <span class="footer-col-title">Resources</span>
+            <a href="/#how-it-works">How It Works</a>
+            <a href="/#faq">FAQ</a>
+            <a href="/blog">All Guides &amp; Articles</a>
+          </div>
+
+          <div class="footer-col">
+            <span class="footer-col-title">Company</span>
+            <a href="/about">About</a>
+            <a href="/contact">Contact</a>
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/terms">Terms of Service</a>
+          </div>
+        </div>
+
+        <div class="footer-guides-wrap">
+          <div class="footer-guides-header">
+            <span class="footer-guides-title">Explore All Guides by Category</span>
+          </div>
+          <div class="footer-guides-grid">
+            <div class="footer-guide-cat">
+              <details open>
+                <summary>Calculators & Math</summary>
+                <div class="footer-guide-links">
+                  <a href="/blog/how-to-calculate-age">How to Calculate Your Exact Age</a>
+                  <a href="/blog/calculate-age-between-two-dates">How to Calculate Age Between Two Dates</a>
+                  <a href="/blog/calculate-age-excel-google-sheets">How to Accurately Calculate Someone's Age in Excel or Google Sheets</a>
+                  <a href="/blog/calculate-age-difference-between-two-people">How to Calculate the Age Difference Between Two People</a>
+                  <a href="/blog/how-to-calculate-age-sql">How to Calculate Age in SQL Databases: MySQL, PostgreSQL &amp; SQL Server</a>
+                  <a href="/blog/animal-years-dog-cat-age-calculator">Animal Years: How Do We Actually Calculate Dog and Cat Ages?</a>
+                  <a href="/blog/how-old-will-i-be-in-2050">How Old Will I Be in 2050? (and Other Future-Age Questions)</a>
+                </div>
+              </details>
+            </div>
+            <div class="footer-guide-cat">
+              <details open>
+                <summary>Life Milestones</summary>
+                <div class="footer-guide-links">
+                  <a href="/blog/how-many-days-until-my-birthday">How Many Days Until My Birthday?</a>
+                  <a href="/blog/how-many-months-old-am-i">How Many Months Old Am I?</a>
+                  <a href="/blog/age-in-days">How Many Days Have You Been Alive?</a>
+                  <a href="/blog/how-many-seconds-have-you-been-alive">How Many Seconds Have You Been Alive?</a>
+                </div>
+              </details>
+            </div>
+            <div class="footer-guide-cat">
+              <details open>
+                <summary>Time & Astronomy</summary>
+                <div class="footer-guide-links">
+                  <a href="/blog/what-day-was-i-born">What Day of the Week Was I Born?</a>
+                  <a href="/blog/zodiac-by-birthday">What Is Your Zodiac Sign Based on Your Birthday?</a>
+                  <a href="/blog/leap-year-birthday">How Does a Leap Year Affect Your Birthday?</a>
+                  <a href="/blog/the-math-behind-leap-years">The Math Behind Leap Years: Why Our Calendar Needs Adjusting</a>
+                  <a href="/blog/how-to-find-your-next-birthdays-day-of-the-week">How to Find Your Next Birthday's Day of the Week</a>
+                </div>
+              </details>
+            </div>
+            <div class="footer-guide-cat">
+              <details open>
+                <summary>Guides & FAQs</summary>
+                <div class="footer-guide-links">
+                  <a href="/blog/how-old-am-i">How Old Am I? Calculate Your Exact Age</a>
+                  <a href="/blog/how-different-cultures-calculate-age">How Different Cultures Around the World Calculate Age Traditionally</a>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-copyright">© 2026 MyAgeNow. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,84 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "myagenow.vercel.app"
+        }
+      ],
+      "destination": "https://www.myagenow.today/$1",
+      "permanent": true
+    },
+    {
+      "source": "/age-poster-generator",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/age-poster-generator.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/birthday-card-generator",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/birthday-card-generator.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-make-an-age-poster-online-for-free",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-make-an-age-poster-online-for-free.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/what-is-an-age-poster",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/blog/what-is-an-age-poster.html",
+      "destination": "/blog",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        }
+      ]
+    }
+  ]
+}
