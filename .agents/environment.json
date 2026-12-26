@@ -1,0 +1,9 @@
+{
+  "install": "command -v node >/dev/null && command -v python3 >/dev/null && node --check script.js && node --check navigation.js && python3 -c \"import json, xml.etree.ElementTree as ET; [json.load(open(f)) for f in ('package.json', 'vercel.json', 'blog/topic-history.json')]; ET.parse('sitemap.xml')\"",
+  "terminals": [
+    {
+      "name": "Static Server",
+      "command": "python3 -m http.server 3000 --bind 127.0.0.1"
+    }
+  ]
+}
